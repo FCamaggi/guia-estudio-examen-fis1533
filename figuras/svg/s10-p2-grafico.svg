@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" style="max-width:621px" role="img" aria-label="Gráfico del módulo de B en función de r para el coaxial: crece como r al cuadrado hasta a, decae como 1 sobre r hasta b, cae a cero en c y es nulo afuera">
+<style>
+  :root {
+    --surface: #ffffff; --ink: #142030; --muted: #566273; --line: #d8dee7;
+    --accent: #1f4fd1; --accent-soft: #e7edfc; --copper: #a85a18; --copper-soft: #f8eee4;
+    --font-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #151c26; --ink: #e5eaf1; --muted: #9aa6b6; --line: #29323f;
+      --accent: #84a6ff; --accent-soft: #1b2640; --copper: #e2a26b; --copper-soft: #2a2119;
+    }
+  }
+  svg { background: var(--surface); font-family: var(--font-body); }
+  .w { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wk { stroke: var(--ink); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .m { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+  .md { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+  .a { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ad { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .c { stroke: var(--copper); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .cd { stroke: var(--copper); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+  .fld { stroke: var(--muted); stroke-width: 1.3; opacity: .38; }
+  .fldl { stroke: var(--muted); stroke-width: 1.4; opacity: .6; fill: none; }
+  .af { fill: var(--accent); } .cf { fill: var(--copper); } .wf, .inkf, .wkf { fill: var(--ink); }
+  .mf, .mdf { fill: var(--muted); } .fldlf { fill: var(--muted); opacity: .6; }
+  .adf { fill: var(--accent); } .cdf { fill: var(--copper); }
+  .soft { fill: var(--accent-soft); } .csoft { fill: var(--copper-soft); } .paperf { fill: var(--surface); }
+  .nostroke { stroke: none; } .nofill { fill: none; }
+  .s, .sa, .sc { font: italic 17px "Times New Roman", "STIX Two Text", serif; fill: var(--ink); }
+  .sa { fill: var(--accent); } .sc { fill: var(--copper); }
+  .t { font: 12.5px var(--font-body); fill: var(--muted); }
+  .tb { font: 600 14px var(--font-body); fill: var(--ink); }
+  .tc { font: 600 13px var(--font-body); fill: var(--copper); }
+  .ta { font: 600 13px var(--font-body); fill: var(--accent); }
+  .tw { font: 700 13px var(--font-body); fill: var(--surface); }
+  .gl-ink, .gl-acc, .gl-cop, .gl-mut, .gl-srf { fill: none; stroke-width: 1.2; stroke-linecap: round; }
+  .gl-ink { stroke: var(--ink); } .gl-acc { stroke: var(--accent); } .gl-cop { stroke: var(--copper); }
+  .gl-mut { stroke: var(--muted); } .gl-srf { stroke: var(--surface); }
+  .glf-ink { fill: var(--ink); } .glf-acc { fill: var(--accent); } .glf-cop { fill: var(--copper); }
+  .glf-mut { fill: var(--muted); } .glf-srf { fill: var(--surface); }
+  .sb { font-size: 72%; }
+</style>
+<line class="w" x1="70" y1="200" x2="408.0" y2="200.0"/><polygon class="inkf" points="414,200 408.0,203.0 408.0,197.0"/><line class="w" x1="70" y1="200" x2="70.0" y2="32.0"/><polygon class="inkf" points="70,26 73.0,32.0 67.0,32.0"/><line class="md" x1="173.125" y1="40" x2="173.125" y2="200"/><line class="md" x1="276.25" y1="40" x2="276.25" y2="200"/><line class="md" x1="327.812" y1="40" x2="327.812" y2="200"/><line class="md" x1="70" y1="54.5455" x2="400" y2="54.5455"/><line class="md" x1="70" y1="127.273" x2="400" y2="127.273"/><polyline class="a" points="70,200 72.6,199.9 75.2,199.6 77.7,199.2 80.3,198.5 82.9,197.7 85.5,196.7 88,195.5 90.6,194.2 93.2,192.6 95.8,190.9 98.4,189 100.9,186.9 103.5,184.6 106.1,182.2 108.7,179.5 111.2,176.7 113.8,173.7 116.4,170.5 119,167.2 121.6,163.6 124.1,159.9 126.7,156 129.3,151.9 131.9,147.6 134.5,143.2 137,138.5 139.6,133.7 142.2,128.7 144.8,123.5 147.3,118.2 149.9,112.6 152.5,106.9 155.1,101 157.7,94.9 160.2,88.6 162.8,82.2 165.4,75.5 168,68.7 170.5,61.7 173.1,54.5"/><polyline class="a" points="173.1,54.5 175.7,58.1 178.3,61.5 180.9,64.7 183.4,67.8 186,70.7 188.6,73.5 191.2,76.2 193.8,78.8 196.3,81.3 198.9,83.6 201.5,85.9 204.1,88.1 206.6,90.2 209.2,92.3 211.8,94.2 214.4,96.1 217,97.9 219.5,99.7 222.1,101.4 224.7,103 227.3,104.6 229.8,106.2 232.4,107.6 235,109.1 237.6,110.5 240.2,111.8 242.7,113.2 245.3,114.4 247.9,115.7 250.5,116.9 253,118.1 255.6,119.2 258.2,120.3 260.8,121.4 263.4,122.4 265.9,123.4 268.5,124.4 271.1,125.4 273.7,126.4 276.2,127.3"/><polyline class="a" points="276.2,127.3 277.5,129.3 278.8,131.4 280.1,133.4 281.4,135.4 282.7,137.4 284,139.4 285.3,141.4 286.6,143.4 287.9,145.3 289.1,147.2 290.4,149.2 291.7,151.1 293,153 294.3,154.8 295.6,156.7 296.9,158.6 298.2,160.4 299.5,162.2 300.7,164.1 302,165.9 303.3,167.7 304.6,169.5 305.9,171.2 307.2,173 308.5,174.8 309.8,176.5 311.1,178.3 312.3,180 313.6,181.7 314.9,183.4 316.2,185.1 317.5,186.8 318.8,188.5 320.1,190.2 321.4,191.8 322.7,193.5 323.9,195.1 325.2,196.8 326.5,198.4 327.8,200"/><polyline class="a" points="327.8,200 400,200"/><text class="s" x="418" y="205" text-anchor="start">r</text><text class="s" x="64" y="24" text-anchor="end">|B|</text><text class="s" x="173.125" y="216" text-anchor="middle">a</text><text class="s" x="276.25" y="216" text-anchor="middle">b</text><text class="s" x="327.812" y="216" text-anchor="middle">c</text><text class="s" x="62" y="58.5455" text-anchor="end">B(a)</text><text class="s" x="62" y="131.273" text-anchor="end">B(b)</text></svg>

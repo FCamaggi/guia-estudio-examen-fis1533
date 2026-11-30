@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 280" style="max-width:702px" role="img" aria-label="Arco semicircular de radio R en el semiplano superior con densidad lambda0 cos theta, positiva a la derecha y negativa a la izquierda; punto P sobre el eje y a distancia a mayor que R">
+<style>
+  :root {
+    --surface: #ffffff; --ink: #142030; --muted: #566273; --line: #d8dee7;
+    --accent: #1f4fd1; --accent-soft: #e7edfc; --copper: #a85a18; --copper-soft: #f8eee4;
+    --font-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #151c26; --ink: #e5eaf1; --muted: #9aa6b6; --line: #29323f;
+      --accent: #84a6ff; --accent-soft: #1b2640; --copper: #e2a26b; --copper-soft: #2a2119;
+    }
+  }
+  svg { background: var(--surface); font-family: var(--font-body); }
+  .w { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wk { stroke: var(--ink); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .m { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+  .md { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+  .a { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ad { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .c { stroke: var(--copper); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .cd { stroke: var(--copper); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+  .fld { stroke: var(--muted); stroke-width: 1.3; opacity: .38; }
+  .fldl { stroke: var(--muted); stroke-width: 1.4; opacity: .6; fill: none; }
+  .af { fill: var(--accent); } .cf { fill: var(--copper); } .wf, .inkf, .wkf { fill: var(--ink); }
+  .mf, .mdf { fill: var(--muted); } .fldlf { fill: var(--muted); opacity: .6; }
+  .adf { fill: var(--accent); } .cdf { fill: var(--copper); }
+  .soft { fill: var(--accent-soft); } .csoft { fill: var(--copper-soft); } .paperf { fill: var(--surface); }
+  .nostroke { stroke: none; } .nofill { fill: none; }
+  .s, .sa, .sc { font: italic 17px "Times New Roman", "STIX Two Text", serif; fill: var(--ink); }
+  .sa { fill: var(--accent); } .sc { fill: var(--copper); }
+  .t { font: 12.5px var(--font-body); fill: var(--muted); }
+  .tb { font: 600 14px var(--font-body); fill: var(--ink); }
+  .tc { font: 600 13px var(--font-body); fill: var(--copper); }
+  .ta { font: 600 13px var(--font-body); fill: var(--accent); }
+  .tw { font: 700 13px var(--font-body); fill: var(--surface); }
+  .gl-ink, .gl-acc, .gl-cop, .gl-mut, .gl-srf { fill: none; stroke-width: 1.2; stroke-linecap: round; }
+  .gl-ink { stroke: var(--ink); } .gl-acc { stroke: var(--accent); } .gl-cop { stroke: var(--copper); }
+  .gl-mut { stroke: var(--muted); } .gl-srf { stroke: var(--surface); }
+  .glf-ink { fill: var(--ink); } .glf-acc { fill: var(--accent); } .glf-cop { fill: var(--copper); }
+  .glf-mut { fill: var(--muted); } .glf-srf { fill: var(--surface); }
+  .sb { font-size: 72%; }
+</style>
+<line class="m" x1="15" y1="220" x2="180" y2="220"/><path class="c" d="M 290.0 220.0 A 110 110 0 0 0 180.0 110.0"/><path class="a" d="M 180.0 110.0 A 110 110 0 0 0 70.0 220.0"/><line class="md" x1="180" y1="220" x2="270.107" y2="156.907"/><line class="m" x1="156" y1="220" x2="156" y2="60"/><line class="m" x1="152" y1="220" x2="160" y2="220"/><line class="m" x1="152" y1="60" x2="160" y2="60"/><line class="m" x1="180" y1="220" x2="339.0" y2="220.0"/><polygon class="mf" points="345,220 339.0,223.0 339.0,217.0"/><line class="m" x1="180" y1="220" x2="180.0" y2="36.0"/><polygon class="mf" points="180,30 183.0,36.0 177.0,36.0"/><circle class="inkf" cx="270.1" cy="156.9" r="3.6"/><path class="m" d="M 214.0 220.0 A 34 34 0 0 0 207.9 200.5"/><circle class="inkf" cx="180" cy="60" r="4"/><text class="s" x="355" y="225" text-anchor="middle">x</text><text class="s" x="180" y="22" text-anchor="middle">y</text><text class="tc" x="301.29" y="199.219" text-anchor="middle">+</text><text class="tc" x="282.801" y="155.66" text-anchor="middle">+</text><text class="tc" x="249.34" y="122.199" text-anchor="middle">+</text><text class="ta" x="110.66" y="122.199" text-anchor="middle">−</text><text class="ta" x="77.1993" y="155.66" text-anchor="middle">−</text><text class="ta" x="58.7097" y="199.219" text-anchor="middle">−</text><text class="s" x="240.107" y="158.907" text-anchor="end">dq</text><text class="s" x="224.825" y="210.867" text-anchor="middle">θ</text><text class="s" x="226.787" y="176.438" text-anchor="end">R</text><text class="s" x="190" y="65" text-anchor="start">P</text><text class="s" x="148" y="145" text-anchor="end">a</text><text class="s" x="188" y="238" text-anchor="start">O</text><text class="s" x="372" y="70" text-anchor="start">λ(θ) = λ₀ cos θ</text><text class="t" x="372" y="100" text-anchor="start">0 ≤ θ ≤ π</text><text class="tc" x="372" y="128" text-anchor="start">θ &lt; π/2: carga +</text><text class="ta" x="372" y="152" text-anchor="start">θ &gt; π/2: carga −</text><text class="t" x="372" y="180" text-anchor="start">a &gt; R</text></svg>

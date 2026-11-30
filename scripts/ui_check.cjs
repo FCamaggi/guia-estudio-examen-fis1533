@@ -45,7 +45,7 @@ async function reload(page) {
   ctx.on("page", p => { p.on("pageerror", e => errs.push(e.message)); });
 
   /* ---------- S5a mobile shell ---------- */
-  for (const h of ["", "#u09-s2", "#s01", "#t01"]) {
+  for (const h of ["", "#u09-s2", "#s01", "#s12"]) {
     const p = await open(ctx, h, 390, 844);
     const o = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
     ok(o.sw <= o.cw, `390px no horizontal overflow ${h || "#r01"} (${o.sw} <= ${o.cw})`);

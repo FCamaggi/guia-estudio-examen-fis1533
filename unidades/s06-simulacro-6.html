@@ -1,0 +1,263 @@
+<!-- S6 · Simulacro de examen 6. Fragment loaded by scripts/build.py from unidades/manifest.json. -->
+<section class="unit" id="s06" data-num="S6" data-title="Simulacro de examen 6">
+  <header class="unit-head"><span class="unit-num">S6</span><h1>Simulacro de examen 6</h1><span class="unit-weight">150 min · 18 pts · sin calculadora</span></header>
+
+  <div class="simulacro" id="s06-sim" data-minutes="150" data-total="18">
+    <div class="sim-bar">
+      <div><span class="eb-lbl">Tiempo</span><span class="sim-time">2:30:00</span></div>
+      <div class="eb-btns"><button type="button" class="primary sim-start">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div>
+      <div class="eb-score"><span class="eb-lbl">Puntaje</span><span class="sim-pts">0 / 18</span><span class="sim-nota">nota 1,0</span></div>
+    </div>
+
+    <section class="sec" id="s06-instrucciones" data-block="mapa" data-title="Instrucciones">
+      <h2>Instrucciones</h2>
+      <p>Este simulacro reproduce el formato oficial del Examen 2026-2: cuatro problemas de desarrollo de 6 puntos cada uno, de los que respondes tres, para un total de 18 puntos en 150 minutos. Cada problema es una versión, marcada en su encabezado, de un problema que ya salió: la Ayudantía 29 (repaso del examen 2026-2), el Examen 2026-1 y la Ayudantía 28 de 2026-2. Los incisos que no estaban en el original dicen "(inciso nuevo)".</p>
+      <ul>
+        <li><b>Qué respondes:</b> <b>P3</b> (inducción de Faraday-Lenz) y <b>P4</b> (circuito RLC en corriente alterna) son <b>obligatorios</b>. Además eliges <b>uno</b> entre <b>P1</b> (materia de la I1: Gauss, conductores y dieléctricos) <b>o</b> <b>P2</b> (materia de la I2: circuito RC de corriente continua y energía del condensador).</li>
+        <li><b>Material:</b> sin calculadora, sin formulario y sin apuntes, como en el examen real. Los números están elegidos para calcularse a mano; las respuestas simbólicas valen completas.</li>
+        <li><b>Tiempo:</b> presiona <b>Iniciar</b> en la barra superior. Puedes pausar; el reloj se pone rojo en los últimos 10 minutos. Reparte unos 45 minutos por problema y deja 15 minutos para revisar signos y unidades.</li>
+        <li><b>Cómo autocorregirte:</b> resuelve todo en papel antes de abrir la pauta. Luego, en <a href="#s06-pauta">Pauta y corrección</a>, abre los pasos de cada problema y marca en su recuadro de puntaje <b>solo</b> los criterios que de verdad cumpliste en tu hoja (resultado y justificación; un resultado correcto sin el argumento que lo respalda no suma). Si respondiste P1 y P2, se cuenta solo el mejor de los dos.</li>
+        <li><b>Nota:</b> la barra calcula $\text{nota} = 1 + 6\cdot\dfrac{\text{puntaje}}{18}$; se aprueba con nota 4,0 (9 puntos).</li>
+      </ul>
+      <div class="trap"><b>Antes de empezar:</b> escribe en cada problema el sistema de coordenadas y la normal $\hat n$ que usas. La mitad de los puntos que se pierden en estos temas son signos (sentido de la corriente inducida, signo de la carga ligada, placa positiva del condensador, fase de la corriente) que se resuelven declarando la convención al inicio.</div>
+    </section>
+
+    <section class="sec" id="s06-enunciados" data-block="arquetipos" data-title="Enunciados">
+      <h2>Enunciados</h2>
+      <p>Constantes: $\varepsilon_0$ es la permitividad del vacío (F/m), $k = \dfrac{1}{4\pi\varepsilon_0}$, y $\mu_0 = 4\pi\times10^{-7}\ \text{T·m/A}$ es la permeabilidad del vacío.</p>
+
+      <h3 id="s06-e-p1">Problema 1 · materia I1 <span class="src">Versión casi literal de Ayudantía 29 P2 (repaso examen 2026-2)</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt">Una esfera conductora hueca, inicialmente neutra, tiene radio interior $a$ (m) y radio exterior $b$ (m), con $b \gt a$. En el centro de su cavidad se coloca una carga puntual $+q$ (C). Inicialmente la cavidad es vacío. Después, la cavidad se rellena completamente con un material dieléctrico lineal de constante dieléctrica $\kappa \gt 1$ (adimensional). Fuera de la esfera hay vacío. Aquí $r$ es la distancia al centro y $V(\infty) = 0$.</p>
+          <p class="stmt">a) <b>(2 pts.)</b> Determina el campo eléctrico $\vec E(r)$ en las regiones $r \lt a$, $a \lt r \lt b$ y $r \gt b$, antes y después de introducir el dieléctrico.<br>
+          b) <b>(1,5 pts.)</b> Determina la distribución de carga: la carga libre en las superficies $r = a$ y $r = b$ del conductor (con sus densidades) y, después de introducir el dieléctrico, la polarización $\vec P$ y la carga ligada del dieléctrico, con su signo, junto a la carga puntual y en $r = a$.<br>
+          c) <b>(1 pto.)</b> Determina el flujo eléctrico $\Phi_E$ a través de superficies gaussianas esféricas en cada región, antes y después. Explica por qué el flujo de $\vec E$ dentro de la cavidad cambia aunque la carga libre encerrada no cambie.<br>
+          d) <b>(1,5 pts.)</b> <i>(inciso nuevo)</i> Calcula el potencial del conductor antes y después, y el potencial $V(r)$ en la cavidad en ambos casos. Evalúa $V(a/2)$ antes y después. ¿Cambia el potencial del conductor al introducir el dieléctrico?</p>
+        </div>
+        <figure class="fig" data-fig="s06-p1-esfera"><figcaption>Corte por el centro: conductor neutro entre $a$ y $b$ (azul) con la carga $+q$ en el centro. (a) Cavidad vacía. (b) Cavidad llena con dieléctrico $\kappa$.</figcaption></figure>
+      </div>
+
+      <h3 id="s06-e-p2">Problema 2 · materia I2 <span class="src">Versionado de Examen 2026-1 P1B (= I2 2026-1 P1), con otros valores de resistencias</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt">Considera el circuito de la figura, alimentado por una fuente ideal $\mathcal{E}$ (V) en serie con un interruptor $S$ y la resistencia $R_6$. La fuente alimenta los nodos $a$ (arriba) y $d$ (abajo) de un puente en rombo: $R_1$ entre $a$ y $b$, $R_2$ entre $b$ y $d$, $R_3$ entre $a$ y $c$, $R_4$ entre $c$ y $d$. La rama central une $b$ con $c$ y contiene un condensador $C$ (F), junto a $b$, en serie con la resistencia $R_5$, junto a $c$. Las resistencias son $R_1 = R_4 = R_6 = R$ y $R_2 = R_3 = R_5 = 2R$ ($\Omega$).</p>
+          <p class="stmt">a) <b>(2 pts.)</b> Después de un largo tiempo con el interruptor cerrado, determina la corriente que circula por la batería y por cada una de las resistencias.<br>
+          b) <b>(1 pto.)</b> Determina la diferencia de potencial del condensador cuando está completamente cargado e indica cuál de sus placas (la del lado $b$ o la del lado de $R_5$) es la positiva.<br>
+          c) <b>(1 pto.)</b> Determina la energía almacenada en el condensador en el régimen estacionario. ¿Cómo cambia esa energía si entre las placas hay un material dieléctrico de constante dieléctrica $\kappa$?<br>
+          d) <b>(1,5 pts.)</b> En $t = 0$ se abre el interruptor (la batería se desconecta). Determina las ecuaciones para $q(t)$ y $\Delta V_C(t)$ en el condensador durante la descarga, con la carga inicial $q(0)$ obtenida de la parte b).<br>
+          e) <b>(0,5 pts.)</b> <i>(inciso nuevo)</i> ¿Cuánta energía se disipa en $R_5$ durante toda la descarga?</p>
+        </div>
+        <figure class="fig" data-fig="s06-p2-puente"><figcaption>Fuente $\mathcal{E}$ con interruptor $S$ y $R_6$; puente $a$–$b$–$d$–$c$ con la rama central $C$ en serie con $R_5$ entre $b$ y $c$.</figcaption></figure>
+      </div>
+
+      <h3 id="s06-e-p3">Problema 3 · obligatorio <span class="src">Versión casi literal de Ayudantía 28 P1 (2026-2)</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt">Cuatro alambres conductores rectos, paralelos a los ejes de coordenadas y ubicados en el plano $xy$, se mueven con rapidez constante $v$ (m/s) partiendo del origen en $t = 0$, como muestra la figura: los dos paralelos al eje $y$ se alejan en $\pm\hat x$ y los dos paralelos al eje $x$, en $\pm\hat y$. Los tramos entre las cuatro intersecciones forman una espira cuadrada. La resistencia por unidad de largo de cada alambre es $r$ ($\Omega$/m). Desprecia la autoinductancia y considera el campo magnético uniforme $\vec B = B_0\cos(\omega t)\,\hat z$ ($B_0$ en T, $\omega$ en rad/s).</p>
+          <p class="stmt">a) <b>(1 pto.)</b> Calcula el flujo magnético a través de la espira.<br>
+          b) <b>(1,5 pts.)</b> Determina la fem inducida en la espira e identifica qué parte se debe al cambio del área y qué parte al cambio del campo.<br>
+          c) <b>(1 pto.)</b> Encuentra la resistencia total del circuito en cualquier instante $t$.<br>
+          d) <b>(1 pto.)</b> Determina la corriente en el circuito en cualquier instante $t$.<br>
+          e) <b>(1,5 pts.)</b> <i>(inciso nuevo)</i> En el instante $t_1 = \dfrac{\pi}{2\omega}$ el campo magnético es nulo. Calcula la corriente en ese instante e indica su sentido (horario o antihorario, visto desde $+\hat z$), justificándolo con la ley de Lenz. ¿Por qué hay corriente si $\vec B = 0$ en ese instante?</p>
+        </div>
+        <figure class="fig" data-fig="s06-p3-alambres"><figcaption>En el instante $t$ los alambres están en $x = \pm vt$ e $y = \pm vt$: la espira es un cuadrado de lado $2vt$ centrado en el origen, dentro de un $\vec B$ uniforme que oscila.</figcaption></figure>
+      </div>
+
+      <h3 id="s06-e-p4">Problema 4 · obligatorio <span class="src">Versión de Ayudantía 28 P4 (2026-2) con parte numérica nueva</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt">El circuito de la figura tiene una fuente de voltaje $V(t) = V_0\cos(\omega t)$, una resistencia $R$ ($\Omega$), una inductancia $L$ (H) y dos condensadores $C_1$ y $C_2$, con $C_1 = C$ y $C_2 = 2C$ (F), todos en serie.</p>
+          <p class="stmt">a) <b>(1,5 pts.)</b> Encuentra la ecuación diferencial de segundo orden que satisface la corriente $I(t)$ del circuito.<br>
+          b) <b>(1,5 pts.)</b> Determina la impedancia equivalente $Z$ del sistema, su módulo y su ángulo de fase $\varphi$.<br>
+          c) <b>(1,5 pts.)</b> Encuentra la corriente en régimen permanente en función del tiempo. Además, determina el valor de $C$, en términos de $\omega$ y $L$, que maximiza la amplitud de la corriente.<br>
+          d) <b>(1,5 pts.)</b> <i>(inciso nuevo)</i> Con $V_0 = 10\ \text{V}$, $R = 5\ \Omega$, $L = 10\ \text{mH}$ y $\omega = 1000\ \text{rad/s}$: calcula el valor de $C$ de la parte c), la amplitud máxima de la corriente y la potencia media que entrega la fuente en ese caso. Si en cambio $C = 75\ \mu\text{F}$, calcula $Z$ y la amplitud de la corriente, e indica si la corriente adelanta o atrasa a la fuente.</p>
+        </div>
+        <figure class="fig" data-fig="s06-p4-rlc"><figcaption>Fuente alterna en serie con $R$, $C_1 = C$, $L$ y $C_2 = 2C$; una sola corriente $i(t)$ recorre el circuito.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="s06-pauta" data-block="practica" data-title="Pauta y corrección">
+      <h2>Pauta y corrección</h2>
+      <p>Abre los pasos solo después de terminar en papel. Cada paso indica su puntaje; el recuadro que sigue a cada problema repite esos criterios para que marques los que cumpliste. Recuerda: de P1 y P2 solo cuenta el mejor.</p>
+
+      <!-- ===================== P1 ===================== -->
+      <div class="prob" id="s06-p1" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P1</span><span class="ptitle">Carga puntual en una esfera conductora hueca, antes y después de llenar la cavidad con dieléctrico</span><span class="diff">dificultad 2/3</span><span class="src">Versión casi literal de Ayudantía 29 P2 (repaso examen 2026-2) · inciso d) nuevo</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt">Esfera conductora hueca y neutra, radios $a$ y $b$, con $+q$ en el centro; la cavidad, primero vacía, se llena con dieléctrico $\kappa$; $V(\infty) = 0$. a) $\vec E$ en las tres regiones, antes y después. b) Cargas libres en $r = a$ y $r = b$; $\vec P$ y cargas ligadas. c) Flujo eléctrico en cada región y por qué cambia en la cavidad. d) Potencial del conductor, $V(r)$ en la cavidad y $V(a/2)$, antes y después.</p>
+            <div class="given"><div><b>Datos</b> $q \gt 0$, $a$, $b$, $\kappa \gt 1$; conductor neutro; $V(\infty) = 0$</div><div><b>Piden</b> $\vec E$ (6 casos); $\sigma_f(a)$, $\sigma_f(b)$, $\vec P$, $q_b$; $\Phi_E$; $V_{\text{cond}}$, $V(r)$, $V(a/2)$</div></div>
+          </div>
+          <figure class="fig" data-fig="s06-p1-esfera"><figcaption>Las superficies gaussianas son esferas concéntricas de radio $r$ en cada región.</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> al llenar la cavidad con dieléctrico, ¿cambia la carga libre que encierra una esfera gaussiana de radio $r \lt a$? ¿Y la carga total? ¿Puede cambiar el campo fuera del conductor si su carga neta sigue siendo cero?</div>
+        <ol class="reveal">
+          <li class="hint">Con simetría esférica, en vacío usa $E\,4\pi r^2 = Q_{\text{enc}}/\varepsilon_0$; en el dieléctrico usa Gauss para $\vec D$, que solo cuenta carga libre: $D\,4\pi r^2 = Q_{\text{libre,enc}}$ y $\vec E = \vec D/(\kappa\varepsilon_0)$. Para la carga ligada, $\sigma_b = \vec P\cdot\hat n$ con $\hat n$ saliendo <b>del dieléctrico</b>.</li>
+          <li><span class="rl">Paso 1 · Antes: campo en la cavidad, $r \lt a$ (parte a, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> esfera gaussiana de radio $r \lt a$: $Q_{\text{enc}} = +q$, así que $E\,4\pi r^2 = \dfrac{q}{\varepsilon_0}$ y $\vec E = \dfrac{kq}{r^2}\hat r$.</p><p><b>Por qué:</b> por simetría $\vec E$ es radial y de módulo constante sobre la esfera; solo la carga puntual queda dentro.</p></li>
+          <li><span class="rl">Paso 2 · Antes: en el conductor y afuera (0,5 pts.)</span><p class="do"><b>Qué hago:</b> para $a \lt r \lt b$, $\vec E = 0$. Para $r \gt b$: el conductor tiene $-q$ en $r = a$ y $+q$ en $r = b$, así que $Q_{\text{enc}} = q - q + q = q$ y $\vec E = \dfrac{kq}{r^2}\hat r$.</p><p><b>Por qué:</b> en equilibrio electrostático el campo dentro del metal es nulo; el conductor neutro solo redistribuye su carga, no la cambia.</p></li>
+          <li><span class="rl">Paso 3 · Después: Gauss para $\vec D$ en la cavidad (0,5 pts.)</span><p class="do"><b>Qué hago:</b> esfera gaussiana de radio $r \lt a$ dentro del dieléctrico: $D\,4\pi r^2 = q$, así que $\vec D = \dfrac{q}{4\pi r^2}\hat r$, el mismo que antes.</p><p><b>Por qué:</b> la carga libre encerrada sigue siendo $q$; $\vec D$ no "ve" las cargas ligadas.</p></li>
+          <li><span class="rl">Paso 4 · Después: campo en las tres regiones (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $r \lt a$: $\vec E = \dfrac{\vec D}{\kappa\varepsilon_0} = \dfrac{kq}{\kappa r^2}\hat r$. $a \lt r \lt b$: $\vec E = 0$. $r \gt b$: $\vec E = \dfrac{kq}{r^2}\hat r$, igual que antes.</p><p><b>Por qué:</b> el dieléctrico reduce el campo en un factor $\kappa$ solo donde está. Afuera la carga libre total encerrada sigue siendo $q$ y el medio es vacío.</p></li>
+          <li><span class="rl">Paso 5 · Cargas libres en el conductor (parte b, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> una esfera gaussiana dentro del metal tiene $\vec D = \vec E = 0$, luego $q + q_{\text{int}} = 0$: $q_{\text{int}} = -q$ y, como el conductor es neutro, $q_{\text{ext}} = +q$:
+          $\sigma_f(a) = -\dfrac{q}{4\pi a^2}$, $\quad\sigma_f(b) = +\dfrac{q}{4\pi b^2}$, iguales antes y después.</p><p><b>Por qué:</b> Gauss para $\vec D$ dentro del metal (cuenta solo carga libre) y conservación de la carga del conductor; la simetría hace uniforme cada densidad.</p></li>
+          <li><span class="rl">Paso 6 · Polarización del dieléctrico (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\vec P = \varepsilon_0(\kappa - 1)\vec E = \dfrac{q}{4\pi r^2}\left(1 - \dfrac1\kappa\right)\hat r$. Su divergencia es nula para $r \gt 0$: $\rho_b = -\nabla\cdot\vec P = -\dfrac{1}{r^2}\dfrac{d}{dr}\left(r^2\cdot\dfrac{\text{cte}}{r^2}\right) = 0$.</p><p><b>Por qué:</b> en un dieléctrico lineal $\vec D = \varepsilon_0\vec E + \vec P = \kappa\varepsilon_0\vec E$. Sin carga ligada en volumen, solo queda carga ligada en las fronteras del dieléctrico.</p></li>
+          <li><span class="rl">Paso 7 · Cargas ligadas (0,5 pts.)</span><p class="do"><b>Qué hago:</b> frontera interior (una esfera diminuta de radio $r\to0$ alrededor de $+q$), con $\hat n = -\hat r$: $q_{b,\text{int}} = \displaystyle\lim_{r\to0}\left[-\frac{q}{4\pi r^2}\left(1 - \frac1\kappa\right)\right]4\pi r^2 = -q\left(1 - \frac1\kappa\right)$.
+          Frontera exterior $r = a$, con $\hat n = +\hat r$: $\sigma_b(a) = +\dfrac{q}{4\pi a^2}\left(1 - \dfrac1\kappa\right)$, es decir, $q_b(a) = +q\left(1 - \dfrac1\kappa\right)$.</p><p><b>Por qué:</b> las moléculas se orientan con su extremo negativo hacia $+q$ y el positivo hacia afuera. La carga ligada total es cero, como debe ser en un dieléctrico neutro. Comprobación: $q + q_{b,\text{int}} = \dfrac q\kappa$ da justamente el campo $\dfrac{kq}{\kappa r^2}$ del paso 4.</p></li>
+          <li><span class="rl">Paso 8 · Flujos por región (parte c, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\Phi_E = \oint\vec E\cdot d\vec A = E(r)\,4\pi r^2$.
+          Antes: $r \lt a$: $\Phi_E = \dfrac{q}{\varepsilon_0}$; $a \lt r \lt b$: $\Phi_E = 0$; $r \gt b$: $\Phi_E = \dfrac{q}{\varepsilon_0}$.
+          Después: $r \lt a$: $\Phi_E = \dfrac{q}{\kappa\varepsilon_0}$; $a \lt r \lt b$: $\Phi_E = 0$; $r \gt b$: $\Phi_E = \dfrac{q}{\varepsilon_0}$.</p><p><b>Por qué:</b> en cada región $E$ es constante sobre la esfera gaussiana y paralelo a $d\vec A$.</p></li>
+          <li><span class="rl">Paso 9 · Por qué cambia el flujo en la cavidad (0,5 pts.)</span><p class="do"><b>Qué hago:</b> el flujo de $\vec E$ cuenta <b>toda</b> la carga encerrada, libre y ligada: $\Phi_E = \dfrac{q + q_{b,\text{int}}}{\varepsilon_0} = \dfrac{q - q(1 - 1/\kappa)}{\varepsilon_0} = \dfrac{q}{\kappa\varepsilon_0}$. El flujo de $\vec D$, en cambio, sigue siendo $q$.</p><p><b>Por qué:</b> la esfera gaussiana de radio $r \lt a$ encierra la carga ligada negativa pegada a $+q$, pero no la positiva de $r = a$. Para $r \gt a$ ambas cargas ligadas quedan dentro y se cancelan.</p></li>
+          <li><span class="rl">Paso 10 · Potencial del conductor (parte d, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> para $r \ge b$ el campo es el de una carga puntual $q$, así que $V(r) = \dfrac{kq}{r}$ y $V_{\text{cond}} = V(b) = \dfrac{kq}{b}$, <b>antes y después</b>. Todo el conductor, incluida su superficie interior $r = a$, está a ese potencial.</p><p><b>Por qué:</b> $V(b) = -\displaystyle\int_\infty^b\vec E\cdot d\vec\ell$ y el campo exterior no cambió; el metal es un volumen equipotencial.</p></li>
+          <li><span class="rl">Paso 11 · Potencial en la cavidad y $V(a/2)$ (1 pto.)</span><p class="do"><b>Qué hago:</b> $V(r) = V(a) + \displaystyle\int_r^a E\,dr'$ con $V(a) = \dfrac{kq}{b}$.
+          Antes: $V(r) = \dfrac{kq}{b} + kq\left(\dfrac1r - \dfrac1a\right)$, así que $V(a/2) = kq\left(\dfrac1a + \dfrac1b\right)$.
+          Después: $V(r) = \dfrac{kq}{b} + \dfrac{kq}{\kappa}\left(\dfrac1r - \dfrac1a\right)$, así que $V(a/2) = kq\left(\dfrac{1}{\kappa a} + \dfrac1b\right)$.</p><p><b>Por qué:</b> $V(r) - V(a) = -\displaystyle\int_a^r E\,dr'$. El potencial del conductor no cambia (paso 10), pero la caída de potencial dentro de la cavidad se divide por $\kappa$: $V(a/2) - V(a)$ pasa de $\dfrac{kq}{a}$ a $\dfrac{kq}{\kappa a}$.</p></li>
+          <li class="final">$$\boxed{\text{Antes: } \vec E = \begin{cases}\dfrac{kq}{r^2}\hat r & r \lt a\\[2mm] 0 & a \lt r \lt b\\[2mm] \dfrac{kq}{r^2}\hat r & r \gt b\end{cases}\qquad \text{Después: } \vec E = \begin{cases}\dfrac{kq}{\kappa r^2}\hat r & r \lt a\\[2mm] 0 & a \lt r \lt b\\[2mm] \dfrac{kq}{r^2}\hat r & r \gt b\end{cases}}$$ $$\boxed{\sigma_f(a) = -\frac{q}{4\pi a^2},\quad \sigma_f(b) = +\frac{q}{4\pi b^2},\quad \vec P = \frac{q}{4\pi r^2}\left(1 - \frac1\kappa\right)\hat r,\quad q_{b,\text{int}} = -q\left(1 - \frac1\kappa\right),\quad q_b(a) = +q\left(1 - \frac1\kappa\right)}$$ $$\boxed{\Phi_E(r \lt a) = \frac{q}{\varepsilon_0}\to\frac{q}{\kappa\varepsilon_0},\quad \Phi_E(a \lt r \lt b) = 0,\quad \Phi_E(r \gt b) = \frac{q}{\varepsilon_0}}$$ $$\boxed{V_{\text{cond}} = \frac{kq}{b}\ \text{(no cambia)},\qquad V(a/2) = kq\left(\frac1a + \frac1b\right)\ \to\ kq\left(\frac{1}{\kappa a} + \frac1b\right)}$$</li>
+          <li class="check"><b>Verificación:</b> unidades: $[kq/r^2] = \text{N/C}$, $[q/r^2] = \text{C/m}^2$ para $D$, $P$ y $\sigma$, $[kq/r] = \text{V}$. Límite $\kappa = 1$: $\vec P = 0$, las cargas ligadas desaparecen y se recupera el caso "antes". Límite $\kappa\to\infty$: el campo en la cavidad tiende a cero y $V(a/2)\to V_{\text{cond}}$, como en un conductor. Signos: la carga ligada junto a $+q$ es negativa (apantalla) y la carga ligada total es $-q(1 - 1/\kappa) + q(1 - 1/\kappa) = 0$.</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p12">
+        <div class="sb-head"><span>Puntaje P1</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 1 · Antes: $\vec E = kq\hat r/r^2$ en la cavidad, con Gauss (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 2 · Antes: $\vec E = 0$ en el metal y $kq\hat r/r^2$ afuera, justificado (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 3 · Después: Gauss para $\vec D$, $D = q/(4\pi r^2)$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 4 · Después: $\vec E = kq\hat r/(\kappa r^2)$ en la cavidad; metal y exterior sin cambio (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 5 · $\sigma_f(a) = -q/(4\pi a^2)$ y $\sigma_f(b) = +q/(4\pi b^2)$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 6 · $\vec P = \frac{q}{4\pi r^2}(1 - 1/\kappa)\hat r$ y $\rho_b = 0$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 7 · Cargas ligadas $-q(1 - 1/\kappa)$ junto a $+q$ y $+q(1 - 1/\kappa)$ en $r = a$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 8 · Flujos en las tres regiones, antes y después (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 9 · Explica el cambio de flujo con la carga ligada encerrada (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 10 · $V_{\text{cond}} = kq/b$, igual antes y después (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 11 · $V(r)$ en la cavidad y $V(a/2)$ antes y después (1 pto.)</label>
+      </div>
+
+      <!-- ===================== P2 ===================== -->
+      <div class="prob" id="s06-p2" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P2</span><span class="ptitle">Puente con rama RC: régimen estacionario, energía del condensador y descarga</span><span class="diff">dificultad 2/3</span><span class="src">Versionado de Examen 2026-1 P1B (= I2 2026-1 P1) · inciso e) nuevo</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt">Fuente $\mathcal{E}$ con interruptor y $R_6$; puente $R_1$ ($a$–$b$), $R_2$ ($b$–$d$), $R_3$ ($a$–$c$), $R_4$ ($c$–$d$); rama central $C$ en serie con $R_5$ entre $b$ y $c$; $R_1 = R_4 = R_6 = R$, $R_2 = R_3 = R_5 = 2R$. a) Corrientes en régimen estacionario. b) $\Delta V_C$ y placa positiva. c) Energía; efecto de un dieléctrico $\kappa$. d) $q(t)$ y $\Delta V_C(t)$ al abrir el interruptor en $t = 0$. e) Energía disipada en $R_5$.</p>
+            <div class="given"><div><b>Datos</b> $\mathcal{E}$, $R$, $C$, $\kappa$; valores de $R_1$ a $R_6$</div><div><b>Piden</b> $I_{\text{bat}}$, $I_1$ a $I_6$; $\Delta V_C$; $U$, $U'$; $q(t)$, $\Delta V_C(t)$; $W_{R_5}$</div></div>
+          </div>
+          <figure class="fig" data-fig="s06-p2-puente"><figcaption>En régimen estacionario la rama $C$–$R_5$ no lleva corriente; al abrir $S$, la rama de la fuente queda abierta.</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> cuando el condensador está cargado, ¿por qué rama no circula corriente? Y al abrir el interruptor, ¿por qué resistencias pasa la corriente de descarga y cuáles quedan en serie o en paralelo vistas desde el condensador?</div>
+        <ol class="reveal">
+          <li class="hint">Régimen estacionario: un condensador cargado es un circuito abierto, así que el puente queda como dos ramas en paralelo ($R_1 + R_2$ y $R_3 + R_4$). En la descarga, mira el circuito desde los terminales de la rama central: entre $b$ y $c$ hay dos caminos, uno por $a$ y otro por $d$.</li>
+          <li><span class="rl">Paso 1 · Rama del condensador (parte a, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> después de un largo tiempo el condensador está completamente cargado: $I_5 = 0$.</p><p><b>Por qué:</b> en régimen estacionario $dq/dt = 0$; la rama central actúa como circuito abierto y $R_5$ no lleva corriente.</p></li>
+          <li><span class="rl">Paso 2 · Resistencia equivalente (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $R_1 + R_2 = R + 2R = 3R$ y $R_3 + R_4 = 2R + R = 3R$, en paralelo entre $a$ y $d$: $R_p = \dfrac{3R\cdot3R}{6R} = \dfrac{3R}{2}$. En serie con $R_6$: $R_{\text{eq}} = R + \dfrac{3R}{2} = \dfrac{5R}{2}$.</p><p><b>Por qué:</b> sin corriente en la rama central, $R_1$ y $R_2$ llevan la misma corriente (serie), igual que $R_3$ y $R_4$; ambas ramas tienen la misma diferencia de potencial $V_a - V_d$ (paralelo).</p></li>
+          <li><span class="rl">Paso 3 · Corriente de la batería (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $I_{\text{bat}} = I_6 = \dfrac{\mathcal{E}}{R_{\text{eq}}} = \dfrac{2\mathcal{E}}{5R}$.</p><p><b>Por qué:</b> la batería, el interruptor y $R_6$ están en serie con el puente.</p></li>
+          <li><span class="rl">Paso 4 · Corrientes en las ramas del puente (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $V_a - V_d = I_{\text{bat}}R_p = \dfrac{2\mathcal{E}}{5R}\cdot\dfrac{3R}{2} = \dfrac{3\mathcal{E}}{5}$, así que $I_1 = I_2 = \dfrac{3\mathcal{E}/5}{3R} = \dfrac{\mathcal{E}}{5R}$ e $I_3 = I_4 = \dfrac{\mathcal{E}}{5R}$.</p><p><b>Por qué:</b> las dos ramas tienen la misma resistencia, así que la corriente se reparte por mitades. Comprobación: $I_1 + I_3 = \dfrac{2\mathcal{E}}{5R} = I_{\text{bat}}$ (nodo $a$).</p></li>
+          <li><span class="rl">Paso 5 · Potenciales de $b$ y $c$ (parte b, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $V_b = V_a - I_1R_1 = V_a - \dfrac{\mathcal{E}}{5R}\cdot R = V_a - \dfrac{\mathcal{E}}{5}$; $V_c = V_a - I_3R_3 = V_a - \dfrac{\mathcal{E}}{5R}\cdot2R = V_a - \dfrac{2\mathcal{E}}{5}$.</p><p><b>Por qué:</b> al recorrer una resistencia en el sentido de la corriente el potencial baja $IR$.</p></li>
+          <li><span class="rl">Paso 6 · Diferencia de potencial del condensador (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\Delta V_C = V_b - V_c = \dfrac{2\mathcal{E}}{5} - \dfrac{\mathcal{E}}{5} = \dfrac{\mathcal{E}}{5}$. La placa del lado $b$ es la <b>positiva</b>.</p><p><b>Por qué:</b> como $I_5 = 0$, $R_5$ no tiene caída de potencial y la placa derecha del condensador está al potencial $V_c$. El puente no está equilibrado ($R_1R_4 = R^2 \ne R_2R_3 = 4R^2$), por eso $\Delta V_C \ne 0$.</p></li>
+          <li><span class="rl">Paso 7 · Energía almacenada (parte c, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $Q = C\,\Delta V_C = \dfrac{C\mathcal{E}}{5}$ y $U = \dfrac12C(\Delta V_C)^2 = \dfrac12C\left(\dfrac{\mathcal{E}}{5}\right)^2 = \dfrac{C\mathcal{E}^2}{50}$.</p><p><b>Por qué:</b> energía de un condensador, $U = \dfrac12C\Delta V^2 = \dfrac{Q^2}{2C}$.</p></li>
+          <li><span class="rl">Paso 8 · Con dieléctrico (0,5 pts.)</span><p class="do"><b>Qué hago:</b> la capacitancia pasa a $C' = \kappa C$. La diferencia de potencial sigue siendo $\dfrac{\mathcal{E}}{5}$, porque la fijan las resistencias (los pasos 1 a 6 no dependen de $C$). Entonces $U' = \dfrac12\kappa C\left(\dfrac{\mathcal{E}}{5}\right)^2 = \kappa U = \dfrac{\kappa C\mathcal{E}^2}{50}$: la energía <b>aumenta</b> en un factor $\kappa$ (y la carga, $Q' = \kappa Q$).</p><p><b>Por qué:</b> el condensador sigue conectado al circuito, que actúa como una fuente de voltaje fijo; con $\Delta V$ fijo, $U\propto C$.</p></li>
+          <li><span class="rl">Paso 9 · Resistencia vista por el condensador en la descarga (parte d, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> al abrir $S$ no circula corriente por $R_6$. Entre $b$ y $c$ hay dos caminos: por $a$, $R_1 + R_3 = 3R$, y por $d$, $R_2 + R_4 = 3R$; en paralelo dan $\dfrac{3R}{2}$. En serie con $R_5 = 2R$: $R_{\text{d}} = \dfrac{3R}{2} + 2R = \dfrac{7R}{2}$.</p><p><b>Por qué:</b> ahora $R_1$ y $R_3$ llevan la misma corriente (el nodo $a$ solo los une a ellos), igual que $R_2$ y $R_4$ en el nodo $d$. Fíjate que las parejas en serie cambian respecto del régimen de carga.</p></li>
+          <li><span class="rl">Paso 10 · Ecuación de la descarga (0,5 pts.)</span><p class="do"><b>Qué hago:</b> recorriendo la malla de descarga: $\dfrac qC - iR_{\text{d}} = 0$ con $i = -\dfrac{dq}{dt}$, es decir, $\dfrac{dq}{dt} + \dfrac{q}{R_{\text{d}}C} = 0$, con $\tau = R_{\text{d}}C = \dfrac{7RC}{2}$.</p><p><b>Por qué:</b> el condensador es la única fuente de la malla; la corriente que sale de su placa positiva hace disminuir $q$.</p></li>
+          <li><span class="rl">Paso 11 · $q(t)$ y $\Delta V_C(t)$ (0,5 pts.)</span><p class="do"><b>Qué hago:</b> separando variables con $q(0) = \dfrac{C\mathcal{E}}{5}$: $q(t) = \dfrac{C\mathcal{E}}{5}\,e^{-2t/(7RC)}$ y $\Delta V_C(t) = \dfrac{q}{C} = \dfrac{\mathcal{E}}{5}\,e^{-2t/(7RC)}$.</p><p><b>Por qué:</b> la carga de un condensador no salta, así que en $t = 0^+$ conserva la carga del régimen estacionario (parte b).</p></li>
+          <li><span class="rl">Paso 12 · Energía disipada en $R_5$ (parte e, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> durante toda la descarga se disipa la energía inicial $U = \dfrac{C\mathcal{E}^2}{50}$. La misma corriente $i(t)$ pasa por $R_5$ y por el equivalente $\dfrac{3R}{2}$, así que la potencia se reparte en proporción a las resistencias: $\dfrac{2R}{7R/2} = \dfrac47$. Entonces $W_{R_5} = \dfrac47\cdot\dfrac{C\mathcal{E}^2}{50} = \dfrac{2C\mathcal{E}^2}{175}$.</p><p><b>Por qué:</b> $P = i^2R$ con la misma $i$ en elementos en serie. Directo: $\displaystyle\int_0^\infty i^2R_{\text{d}}\,dt = \frac{q(0)^2}{C^2R_{\text{d}}^2}\cdot\frac{\tau}{2}\cdot R_{\text{d}} = \frac{q(0)^2}{2C} = U$.</p></li>
+          <li class="final">$$\boxed{I_5 = 0,\quad I_{\text{bat}} = I_6 = \frac{2\mathcal{E}}{5R},\quad I_1 = I_2 = I_3 = I_4 = \frac{\mathcal{E}}{5R}}$$ $$\boxed{\Delta V_C = V_b - V_c = \frac{\mathcal{E}}{5}\ \text{(placa del lado } b \text{ positiva)},\qquad U = \frac{C\mathcal{E}^2}{50},\qquad U' = \kappa U}$$ $$\boxed{\tau = \frac{7RC}{2},\qquad q(t) = \frac{C\mathcal{E}}{5}e^{-2t/(7RC)},\qquad \Delta V_C(t) = \frac{\mathcal{E}}{5}e^{-2t/(7RC)},\qquad W_{R_5} = \frac{2C\mathcal{E}^2}{175}}$$</li>
+          <li class="check"><b>Verificación:</b> unidades: $[\mathcal{E}/R] = \text{A}$, $[C\mathcal{E}^2] = \text{F·V}^2 = \text{J}$, $[RC] = \text{s}$. Malla $a$–$b$–$c$: $V_a - V_b = \dfrac{\mathcal{E}}{5}$ y $V_a - V_c = \dfrac{2\mathcal{E}}{5}$, coherentes con $V_b - V_c = \dfrac{\mathcal{E}}{5}$. Potencia: $\mathcal{E}I_{\text{bat}} = \dfrac{2\mathcal{E}^2}{5R}$ es igual a la suma de $I^2R$: $\dfrac{\mathcal{E}^2}{R}\left(\dfrac{4}{25} + \dfrac{1}{25}\cdot(1 + 2 + 2 + 1)\right) = \dfrac{10\mathcal{E}^2}{25R}$. Límites: $q(0) = \dfrac{C\mathcal{E}}{5}$ y $q\to0$ cuando $t\to\infty$.</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p12">
+        <div class="sb-head"><span>Puntaje P2</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 1 · $I_5 = 0$ en régimen estacionario, justificado (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 2 · $R_p = 3R/2$ y $R_{\text{eq}} = 5R/2$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 3 · $I_{\text{bat}} = I_6 = 2\mathcal{E}/(5R)$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 4 · $I_1 = I_2 = I_3 = I_4 = \mathcal{E}/(5R)$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 5 · $V_b$ y $V_c$ a partir de $V_a$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 6 · $\Delta V_C = \mathcal{E}/5$ con la placa del lado $b$ positiva (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 7 · $U = C\mathcal{E}^2/50$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 8 · $U' = \kappa U$ con $\Delta V$ fijo, justificado (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 9 · Resistencia de descarga $7R/2$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 10 · Ecuación $dq/dt + q/(R_{\text{d}}C) = 0$ y $\tau = 7RC/2$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 11 · $q(t)$ y $\Delta V_C(t)$ con $q(0) = C\mathcal{E}/5$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 12 · $W_{R_5} = \frac47 U = 2C\mathcal{E}^2/175$ (0,5 pts.)</label>
+      </div>
+
+      <!-- ===================== P3 ===================== -->
+      <div class="prob" id="s06-p3" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P3</span><span class="ptitle">Espira cuadrada que crece dentro de un campo que oscila: fem, resistencia y corriente</span><span class="diff">dificultad 2/3</span><span class="src">Versión casi literal de Ayudantía 28 P1 (2026-2) · inciso e) nuevo</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt">Cuatro alambres parten del origen en $t = 0$ y se alejan con rapidez $v$ en $\pm\hat x$ y $\pm\hat y$, formando un cuadrado; resistencia por unidad de largo $r$; $\vec B = B_0\cos(\omega t)\hat z$; sin autoinductancia. a) $\Phi_B(t)$. b) $\varepsilon(t)$ y sus dos contribuciones. c) $R(t)$. d) $I(t)$. e) Corriente y sentido en $t_1 = \pi/(2\omega)$, cuando $\vec B = 0$.</p>
+            <div class="given"><div><b>Datos</b> $v$, $r$ ($\Omega$/m), $B_0$, $\omega$</div><div><b>Piden</b> $\Phi_B(t)$, $\varepsilon(t)$, $R(t)$, $I(t)$; $I(t_1)$ y su sentido</div></div>
+          </div>
+          <figure class="fig" data-fig="s06-p3-alambres"><figcaption>Toma $\hat n = +\hat z$ (saliendo de la hoja): el sentido positivo de circulación es el antihorario.</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> aquí cambian a la vez el área y el campo. ¿Qué regla de derivación vas a necesitar? Y en un instante en que $B = 0$, ¿el flujo es cero? ¿Lo es su derivada?</div>
+        <ol class="reveal">
+          <li class="hint">Escribe $\Phi_B = B(t)\,A(t)$ con $A = (2vt)^2$ y deriva con la regla del producto. La resistencia crece con el perímetro del cuadrado. En la parte e) la corriente depende de $d\Phi_B/dt$, no de $\Phi_B$.</li>
+          <li><span class="rl">Paso 1 · Geometría y flujo (parte a, 1 pto.)</span><p class="do"><b>Qué hago:</b> en el instante $t$ los alambres están en $x = \pm vt$ e $y = \pm vt$: un cuadrado de lado $\ell = 2vt$. Con $\hat n = +\hat z$ y $\vec B$ uniforme: $\Phi_B(t) = B_0\cos(\omega t)\,(2vt)^2 = 4B_0v^2t^2\cos(\omega t)$.</p><p><b>Por qué:</b> con $\vec B$ uniforme y paralelo a $\hat n$, la integral de flujo es campo por área.</p></li>
+          <li><span class="rl">Paso 2 · Fem (parte b, 1 pto.)</span><p class="do"><b>Qué hago:</b> regla del producto: $\dfrac{d\Phi_B}{dt} = 4B_0v^2\left[2t\cos(\omega t) - \omega t^2\sin(\omega t)\right]$, así que $\varepsilon = -\dfrac{d\Phi_B}{dt} = -4B_0v^2t\left[2\cos(\omega t) - \omega t\sin(\omega t)\right]$.</p><p><b>Por qué:</b> ley de Faraday, $\varepsilon = -d\Phi_B/dt$, con $B$ y $A$ dependientes del tiempo.</p></li>
+          <li><span class="rl">Paso 3 · Las dos contribuciones y el signo (0,5 pts.)</span><p class="do"><b>Qué hago:</b> el término $-8B_0v^2t\cos(\omega t) = -B\,\dfrac{dA}{dt}$ viene del área que crece (fem de movimiento de los cuatro alambres) y el término $+4B_0v^2\omega t^2\sin(\omega t) = -A\,\dfrac{dB}{dt}$ viene del campo que cambia. Con $\hat n = +\hat z$, $\varepsilon \gt 0$ significa corriente antihoraria vista desde $+\hat z$.</p><p><b>Por qué:</b> Faraday incluye ambos efectos en una sola fórmula; la regla de la mano derecha con el pulgar en $\hat n$ fija el sentido positivo.</p></li>
+          <li><span class="rl">Paso 4 · Resistencia (parte c, 1 pto.)</span><p class="do"><b>Qué hago:</b> el perímetro del cuadrado es $4\ell = 8vt$, así que $R(t) = r\cdot8vt = 8rvt$.</p><p><b>Por qué:</b> solo los tramos entre las intersecciones forman el circuito; los extremos sueltos de los alambres no llevan corriente.</p></li>
+          <li><span class="rl">Paso 5 · Corriente (parte d, 1 pto.)</span><p class="do"><b>Qué hago:</b> sin autoinductancia, $I = \dfrac{\varepsilon}{R} = \dfrac{-4B_0v^2t\left[2\cos(\omega t) - \omega t\sin(\omega t)\right]}{8rvt} = -\dfrac{B_0v}{2r}\left[2\cos(\omega t) - \omega t\sin(\omega t)\right]$.</p><p><b>Por qué:</b> el factor $t$ se cancela: la fem de movimiento y la resistencia crecen ambas linealmente con el tamaño del cuadrado.</p></li>
+          <li><span class="rl">Paso 6 · Corriente en $t_1 = \pi/(2\omega)$ (parte e, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\omega t_1 = \dfrac\pi2$, así que $\cos(\omega t_1) = 0$ y $\sin(\omega t_1) = 1$: $I(t_1) = -\dfrac{B_0v}{2r}\left[0 - \dfrac\pi2\right] = +\dfrac{\pi B_0v}{4r}$.</p><p><b>Por qué:</b> reemplazo directo en el paso 5. También: $\dfrac{d\Phi_B}{dt}(t_1) = 4B_0v^2\cdot\dfrac{\pi}{2\omega}\left(-\dfrac\pi2\right) = -\dfrac{\pi^2B_0v^2}{\omega}$ y $R(t_1) = \dfrac{4\pi rv}{\omega}$, cuyo cociente da lo mismo.</p></li>
+          <li><span class="rl">Paso 7 · Sentido (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $I(t_1) \gt 0$ con $\hat n = +\hat z$: la corriente circula en sentido <b>antihorario</b> visto desde $+\hat z$.</p><p><b>Por qué:</b> el signo positivo corresponde al sentido que la regla de la mano derecha asocia a $\hat n$.</p></li>
+          <li><span class="rl">Paso 8 · Lenz: por qué hay corriente con $\vec B = 0$ (0,5 pts.)</span><p class="do"><b>Qué hago:</b> en $t_1$ el flujo es cero, pero $\dfrac{dB}{dt} = -\omega B_0\sin(\omega t_1) = -\omega B_0 \lt 0$: el campo está pasando de $+\hat z$ a $-\hat z$, así que el flujo (con $\hat n = +\hat z$) disminuye, $\dfrac{d\Phi_B}{dt} \lt 0$. La corriente inducida crea campo en $+\hat z$ dentro de la espira para oponerse a esa disminución: sentido antihorario, coherente con el paso 7.</p><p><b>Por qué:</b> la fem depende de la <b>rapidez</b> de cambio del flujo, no del flujo. En $t_1$ el término de área no aporta ($B = 0$) y toda la fem viene de $dB/dt$, que ahí es máxima en módulo.</p></li>
+          <li class="final">$$\boxed{\Phi_B = 4B_0v^2t^2\cos\omega t,\qquad \varepsilon = -4B_0v^2t\left(2\cos\omega t - \omega t\sin\omega t\right),\qquad R = 8rvt}$$ $$\boxed{I(t) = -\frac{B_0v}{2r}\left(2\cos\omega t - \omega t\sin\omega t\right)\ \ (\text{positivo = antihorario visto desde } +\hat z)}$$ $$\boxed{I(t_1) = \frac{\pi B_0v}{4r}\ \text{antihoraria, aunque } \vec B(t_1) = 0}$$</li>
+          <li class="check"><b>Verificación:</b> unidades de $I$: $\dfrac{\text{T}\cdot\text{m/s}}{\Omega/\text{m}} = \dfrac{\text{V}}{\Omega} = \text{A}$, y $\omega t$ es adimensional. Límite $\omega = 0$ (campo constante): $I = -\dfrac{B_0v}{r}$; por fem de movimiento, cada alambre aporta $B_0v\cdot2vt$ y los cuatro suman $8B_0v^2t$, que dividido por $8rvt$ da $\dfrac{B_0v}{r}$, en sentido horario (el flujo saliente crece y Lenz lo contrarresta). En $t_1$ el resultado no depende de $\omega$: $d\Phi_B/dt$ y $R$ escalan ambos como $1/\omega$.</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p3">
+        <div class="sb-head"><span>Puntaje P3</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 1 · Lado $2vt$ y $\Phi_B = 4B_0v^2t^2\cos\omega t$ con normal declarada (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 2 · Fem con la regla del producto (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 3 · Identifica el término de área y el de campo, y el sentido positivo (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 4 · $R(t) = 8rvt$ con el perímetro (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 5 · $I(t) = -\frac{B_0v}{2r}(2\cos\omega t - \omega t\sin\omega t)$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 6 · $I(t_1) = \pi B_0v/(4r)$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 7 · Sentido antihorario visto desde $+\hat z$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 8 · Justificación con Lenz y $dB/dt \ne 0$ aunque $B = 0$ (0,5 pts.)</label>
+      </div>
+
+      <!-- ===================== P4 ===================== -->
+      <div class="prob" id="s06-p4" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P4</span><span class="ptitle">RLC con dos condensadores en serie: ecuación, impedancia y $C$ que maximiza la corriente</span><span class="diff">dificultad 2/3</span><span class="src">Versión de Ayudantía 28 P4 (2026-2) · inciso d) nuevo</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt">Fuente $V_0\cos\omega t$ en serie con $R$, $C_1 = C$, $L$ y $C_2 = 2C$. a) EDO de segundo orden para $I(t)$. b) $Z$, $|Z|$ y $\varphi$. c) $I(t)$ en régimen permanente y $C$ que maximiza la amplitud. d) Con $V_0 = 10\ \text{V}$, $R = 5\ \Omega$, $L = 10\ \text{mH}$, $\omega = 1000\ \text{rad/s}$: ese $C$, la amplitud máxima y la potencia media; con $C = 75\ \mu\text{F}$: $Z$, amplitud y adelanto o atraso.</p>
+            <div class="given"><div><b>Datos</b> $V_0$, $\omega$, $R$, $L$, $C_1 = C$, $C_2 = 2C$; valores numéricos de la parte d)</div><div><b>Piden</b> EDO; $Z$, $|Z|$, $\varphi$; $I(t)$; $C_{\text{máx}}$; $I_{0,\text{máx}}$, $\langle P\rangle$; $Z$ e $I_0$ con $75\ \mu\text{F}$</div></div>
+          </div>
+          <figure class="fig" data-fig="s06-p4-rlc"><figcaption>Una sola malla: la misma corriente pasa por todos los elementos y los dos condensadores tienen la misma carga $q$.</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> dos condensadores en serie, ¿suman sus capacitancias o sus inversos? ¿La capacitancia equivalente es mayor o menor que $C$? ¿Qué condición sobre la reactancia hace máxima la amplitud de la corriente?</div>
+        <ol class="reveal">
+          <li class="hint">Escribe la ley de mallas con $q$ (la carga que ha circulado) y deriva una vez para que solo aparezca $I = dq/dt$. En CA: $Z_R = R$, $Z_L = j\omega L$, $Z_C = \dfrac{1}{j\omega C} = -\dfrac{j}{\omega C}$, y en serie se suman.</li>
+          <li><span class="rl">Paso 1 · Ley de mallas (parte a, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $V_0\cos(\omega t) = RI + L\dfrac{dI}{dt} + \dfrac{q}{C_1} + \dfrac{q}{C_2}$, con $I = \dfrac{dq}{dt}$.</p><p><b>Por qué:</b> en una malla la suma de caídas de potencial iguala la fem; en serie ambos condensadores tienen la misma carga $q$.</p></li>
+          <li><span class="rl">Paso 2 · Capacitancia equivalente (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\dfrac{1}{C_1} + \dfrac{1}{C_2} = \dfrac1C + \dfrac{1}{2C} = \dfrac{3}{2C}$, es decir, $C_{\text{eq}} = \dfrac{2C}{3}$.</p><p><b>Por qué:</b> en serie se suman los inversos; $C_{\text{eq}}$ es menor que la menor de las dos.</p></li>
+          <li><span class="rl">Paso 3 · Ecuación diferencial para $I$ (0,5 pts.)</span><p class="do"><b>Qué hago:</b> derivo la ley de mallas respecto de $t$ y uso $\dot q = I$: $L\dfrac{d^2I}{dt^2} + R\dfrac{dI}{dt} + \dfrac{3}{2C}I = -\omega V_0\sin(\omega t)$.</p><p><b>Por qué:</b> al derivar desaparece $q$ y queda una EDO de segundo orden solo en $I$, la que pide el enunciado.</p></li>
+          <li><span class="rl">Paso 4 · Impedancia equivalente (parte b, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $Z = R + j\omega L + \dfrac{1}{j\omega C} + \dfrac{1}{j2\omega C} = R + j\left(\omega L - \dfrac{3}{2\omega C}\right)$.</p><p><b>Por qué:</b> impedancias en serie se suman; $\dfrac1j = -j$.</p></li>
+          <li><span class="rl">Paso 5 · Módulo (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $|Z| = \sqrt{R^2 + \left(\omega L - \dfrac{3}{2\omega C}\right)^2}$.</p><p><b>Por qué:</b> módulo de un complejo $R + jX$.</p></li>
+          <li><span class="rl">Paso 6 · Ángulo de fase (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\tan\varphi = \dfrac{\omega L - \dfrac{3}{2\omega C}}{R}$.</p><p><b>Por qué:</b> $\varphi = \arg Z$; $\varphi \gt 0$ si domina el inductor y $\varphi \lt 0$ si dominan los condensadores.</p></li>
+          <li><span class="rl">Paso 7 · Corriente en régimen permanente (parte c, 1 pto.)</span><p class="do"><b>Qué hago:</b> con $\hat V = V_0$: $\hat I = \dfrac{\hat V}{Z} = \dfrac{V_0}{|Z|}e^{-j\varphi}$, así que $I(t) = \text{Re}\{\hat Ie^{j\omega t}\} = \dfrac{V_0}{\sqrt{R^2 + \left(\omega L - \frac{3}{2\omega C}\right)^2}}\cos(\omega t - \varphi)$.</p><p><b>Por qué:</b> ley de Ohm fasorial; la parte real de $\hat Ie^{j\omega t}$ es la corriente física. Esta solución particular satisface la EDO del paso 3; la parte homogénea decae con $e^{-Rt/(2L)}$.</p></li>
+          <li><span class="rl">Paso 8 · $C$ que maximiza la amplitud (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $I_0 = V_0/|Z|$ es máxima cuando $|Z|$ es mínimo, es decir, cuando la reactancia se anula: $\omega L = \dfrac{3}{2\omega C}\implies C = \dfrac{3}{2\omega^2L}$.</p><p><b>Por qué:</b> $R$ no depende de $C$; el término $\left(\omega L - \frac{3}{2\omega C}\right)^2 \ge 0$ vale cero en resonancia, con $\omega^2 = \dfrac{1}{LC_{\text{eq}}}$.</p></li>
+          <li><span class="rl">Paso 9 · Valores numéricos en resonancia (parte d, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $C = \dfrac{3}{2(1000)^2(10^{-2})} = \dfrac{3}{2\times10^{4}} = 1{,}5\times10^{-4}\ \text{F} = 150\ \mu\text{F}$. En ese caso $|Z| = R$ e $I_{0,\text{máx}} = \dfrac{V_0}{R} = \dfrac{10}{5} = 2{,}0\ \text{A}$.</p><p><b>Por qué:</b> con reactancia nula la impedancia es puramente resistiva.</p></li>
+          <li><span class="rl">Paso 10 · Potencia media (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\langle P\rangle = \tfrac12V_0I_0\cos\varphi = \tfrac12(10)(2{,}0)(1) = 10\ \text{W}$.</p><p><b>Por qué:</b> con amplitudes se usa el factor $\tfrac12$; solo el resistor disipa: $\tfrac12I_0^2R = \tfrac12(4)(5) = 10\ \text{W}$, igual.</p></li>
+          <li><span class="rl">Paso 11 · Caso $C = 75\ \mu\text{F}$ (0,5 pts.)</span><p class="do"><b>Qué hago:</b> $\omega L = 1000\cdot10^{-2} = 10\ \Omega$ y $\dfrac{3}{2\omega C} = \dfrac{3}{2\cdot1000\cdot75\times10^{-6}} = \dfrac{3}{0{,}15} = 20\ \Omega$. Entonces $Z = 5 - 10j\ \Omega$, $|Z| = \sqrt{25 + 100} = 5\sqrt5\ \Omega$ e $I_0 = \dfrac{10}{5\sqrt5} = \dfrac{2}{\sqrt5}\ \text{A} \approx 0{,}89\ \text{A}$. Como $\tan\varphi = -2 \lt 0$, la corriente <b>adelanta</b> a la fuente en $\arctan 2 \approx 63^\circ$.</p><p><b>Por qué:</b> con $C$ menor que el de resonancia la reactancia capacitiva domina y el circuito es capacitivo: $\hat I = \hat V/Z$ tiene fase $-\varphi \gt 0$.</p></li>
+          <li class="final">$$\boxed{L\ddot I + R\dot I + \frac{3}{2C}I = -\omega V_0\sin\omega t,\qquad Z = R + j\left(\omega L - \frac{3}{2\omega C}\right),\qquad \tan\varphi = \frac{\omega L - \frac{3}{2\omega C}}{R}}$$ $$\boxed{I(t) = \frac{V_0}{\sqrt{R^2 + \left(\omega L - \frac{3}{2\omega C}\right)^2}}\cos(\omega t - \varphi),\qquad C_{\text{máx}} = \frac{3}{2\omega^2L}}$$ $$\boxed{C_{\text{máx}} = 150\ \mu\text{F},\quad I_{0,\text{máx}} = 2{,}0\ \text{A},\quad \langle P\rangle = 10\ \text{W};\qquad C = 75\ \mu\text{F}:\ Z = 5 - 10j\ \Omega,\ I_0 = \tfrac{2}{\sqrt5}\ \text{A},\ \text{adelanta}}$$</li>
+          <li class="check"><b>Verificación:</b> unidades: $[\omega L] = [1/(\omega C)] = \Omega$, $[\omega V_0] = \text{V/s}$ y $[L\ddot I] = \text{H·A/s}^2 = \text{V/s}$, coherente. $[3/(2\omega^2L)] = \dfrac{1}{\text{s}^{-2}\cdot\text{H}} = \text{F}$. Límite $C_2\to\infty$ (el segundo condensador se vuelve un cable): $\frac{1}{C_1} + \frac{1}{C_2}\to\frac1C$ y se recupera el RLC serie común. Fase: con $C = 150\ \mu\text{F}$, $\varphi = 0$; con $C$ menor el término capacitivo crece y $\varphi \lt 0$.</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p4">
+        <div class="sb-head"><span>Puntaje P4</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 1 · Ley de mallas con $q/C_1 + q/C_2$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 2 · $1/C_{\text{eq}} = 3/(2C)$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 3 · EDO $L\ddot I + R\dot I + \frac{3}{2C}I = -\omega V_0\sin\omega t$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 4 · $Z = R + j(\omega L - 3/(2\omega C))$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 5 · $|Z|$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 6 · $\tan\varphi$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 7 · $I(t) = \frac{V_0}{|Z|}\cos(\omega t - \varphi)$ con fasores (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 8 · $C = 3/(2\omega^2L)$ por reactancia nula (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 9 · $C = 150\ \mu\text{F}$ e $I_{0,\text{máx}} = 2{,}0\ \text{A}$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 10 · $\langle P\rangle = 10\ \text{W}$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 11 · Con $75\ \mu\text{F}$: $Z = 5 - 10j\ \Omega$, $I_0 = 2/\sqrt5$ A, adelanta (0,5 pts.)</label>
+      </div>
+    </section>
+  </div>
+</section>

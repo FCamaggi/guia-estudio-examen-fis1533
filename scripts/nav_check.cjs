@@ -82,18 +82,13 @@ const ok = (c, m) => { if (!c) failed = true; console.log((c ? "PASS " : "FAIL "
     s = await page.evaluate((l) => ({ cur: Guide.current, top: Math.round(document.getElementById(l.slice(1)).getBoundingClientRect().top) }), link);
     ok(Math.abs(s.top - 16) < 5 && link.slice(1, 4) === s.cur, `content link ${link} jumps ` + JSON.stringify(s));
   }
-  // simulators
-  await page.click('.toc a.toc-u[data-unit="t01"]');
-  await page.waitForTimeout(300);
-  let ro = await page.evaluate(() => document.querySelector("#t01-rl-canvas").width);
-  ok(ro > 0, "t01 canvas drawn " + ro);
   // mock exam timer keeps running
   await page.click('.toc a.toc-u[data-unit="s01"]');
   await page.click("#unit-host .sim-start");
   const t1 = await page.evaluate(() => document.querySelector("#unit-host .sim-time").textContent);
   // Exam mode hides the index while the timer runs, so leave through a link (hash), as a reader would.
-  await page.evaluate(() => { location.hash = "#t01"; });
-  await page.waitForFunction(() => Guide.current === "t01");
+  await page.evaluate(() => { location.hash = "#s02"; });
+  await page.waitForFunction(() => Guide.current === "s02");
   await page.waitForTimeout(2200);
   await page.click('.toc a.toc-u[data-unit="s01"]');
   const t2 = await page.evaluate(() => document.querySelector("#unit-host .sim-time").textContent);

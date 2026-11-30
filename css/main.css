@@ -59,8 +59,10 @@
 #u07, #u08 { --line-c: var(--lC); }
 [data-unit="u09"], [data-unit="u10"], [data-unit="u11"],
 #u09, #u10, #u11 { --line-c: var(--lD); }
-[data-unit="s01"], [data-unit="s02"], [data-unit="t01"],
-#s01, #s02, #t01 { --line-c: var(--lE); }
+[data-unit="s01"], [data-unit="s02"], [data-unit="s03"], [data-unit="s04"],
+[data-unit="s05"], [data-unit="s06"], [data-unit="s07"], [data-unit="s08"],
+[data-unit="s09"], [data-unit="s10"], [data-unit="s11"], [data-unit="s12"],
+#s01, #s02, #s03, #s04, #s05, #s06, #s07, #s08, #s09, #s10, #s11, #s12 { --line-c: var(--lE); }
 
 * { box-sizing: border-box; }
 /* Fluid scale: 16px up to 1440px wide, growing to 20px at ~2440px, so large monitors get
@@ -200,24 +202,6 @@ table.duo tbody th { font-family: var(--font-display); font-size: 0.875rem; colo
 .trap { background: var(--bad-soft); border: 1px solid color-mix(in srgb, var(--bad) 30%, transparent); padding: 12px 16px; border-radius: 0; margin: 18px 0; font-size: 1rem; }
 .trap > b:first-child { display: block; color: var(--bad); margin-bottom: 2px; }
 
-/* ---------- Simulators ---------- */
-.sim { border: 2px solid var(--ink); border-radius: 0; background: var(--surface); padding: 16px 18px; margin: 22px 0; }
-.sim-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.sim-title { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; }
-.seg { display: inline-flex; border: 1px solid var(--ink); border-radius: 0; overflow: hidden; }
-.seg button { font: 600 0.875rem var(--font-body); padding: 6px 14px; border: 0; background: transparent; color: var(--muted); cursor: pointer; border-radius: 0; }
-.seg button.on { background: var(--ink); color: var(--surface); }
-.sim-controls { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; align-items: center; margin: 14px 0 8px; }
-.sim-controls label { font-size: 0.9375rem; display: flex; justify-content: space-between; gap: 6px; align-items: center; }
-.sim-controls output { font-family: var(--font-mono); font-size: 0.7812rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.sim-controls input[type="range"] { width: 100%; accent-color: var(--accent); }
-.sim-read { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 10px 0; }
-.sim-read div { background: var(--paper); border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; }
-.sim-read .k { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
-.sim-read .v { font-family: var(--font-mono); font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.sim canvas { width: 100%; height: auto; display: block; background: var(--paper); border-radius: 0 !important; border: 1px solid var(--line); }
-.sim-note { font-size: 0.8438rem; color: var(--muted); margin: 8px 0 0; }
-
 /* ---------- Quiz: vertical options with letter badges ---------- */
 /* Quiz: each option is a row; its feedback sits right under it, marked with a 1px rule in the verdict colour.
    Options and feedback are interleaved by placing .opts children directly on the .q grid. */
@@ -268,7 +252,6 @@ table.duo tbody th { font-family: var(--font-display); font-size: 0.875rem; colo
   main { padding-top: 20px; }
   html { scroll-padding-top: 64px; }
   html:has(.simulacro) { scroll-padding-top: 232px; }
-  .sim-controls { grid-template-columns: 1fr; }
   .master, .ctrl button, .b-try, .opts button, .seg button, .eb-btns button, .unit-pager a,
   .score-box label { min-height: 44px; }
 }

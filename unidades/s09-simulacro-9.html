@@ -1,0 +1,289 @@
+<!-- S9 · Simulacro de examen 9. Fragment loaded by scripts/build.py from unidades/manifest.json. -->
+<section class="unit" id="s09" data-num="S9" data-title="Simulacro de examen 9">
+  <header class="unit-head"><span class="unit-num">S9</span><h1>Simulacro de examen 9</h1><span class="unit-weight">150 min · 18 pts · sin calculadora</span></header>
+
+  <div class="simulacro" id="s09-sim" data-minutes="150" data-total="18">
+    <div class="sim-bar">
+      <div><span class="eb-lbl">Tiempo</span><span class="sim-time">2:30:00</span></div>
+      <div class="eb-btns"><button type="button" class="primary sim-start">Iniciar</button><button type="button" class="sim-reset">Reiniciar</button></div>
+      <div class="eb-score"><span class="eb-lbl">Puntaje</span><span class="sim-pts">0 / 18</span><span class="sim-nota">nota 1,0</span></div>
+    </div>
+
+    <section class="sec" id="s09-instrucciones" data-block="mapa" data-title="Instrucciones">
+      <h2>Instrucciones</h2>
+      <p>Este simulacro reproduce el formato oficial del Examen 2026-2: cuatro problemas de desarrollo de 6 puntos cada uno, de los que respondes tres, 18 puntos en total, en 150 minutos. Todos los problemas están versionados de evaluaciones y ayudantías reales: P1 versiona el Examen 2026-1 P1A, P2 combina la I2 2026-2 P2 con el Examen 2025-1 P2, P3 parte de la Ayudantía 28 P2 (2026-2) y agrega incisos de campo eléctrico inducido, y P4 versiona el Examen 2025-1 P5 con números exactos para calcular a mano.</p>
+      <ul>
+        <li><b>Qué respondes:</b> <b>P3</b> (disco de Faraday y campo $\vec E$ inducido) y <b>P4</b> (circuito AC RLC serie) son <b>obligatorios</b>. Entre <b>P1</b> (materia de la I1: cubo de cargas, potencial y flujo de Gauss) <b>y</b> <b>P2</b> (materia de la I2: espectrómetro de masas con acelerador y selector) eliges <b>uno</b>.</li>
+        <li><b>Material:</b> sin calculadora, sin formulario y sin apuntes, como en el examen real. Todos los números están elegidos para simplificarse a mano; donde quede una raíz o $\pi$, deja la expresión exacta (y estima solo si te ayuda a comparar).</li>
+        <li><b>Tiempo:</b> presiona <b>Iniciar</b> en la barra superior. Puedes pausar; el reloj se pone rojo en los últimos 10 minutos. Reparte unos 45 minutos por problema y deja 15 minutos para revisar signos y unidades.</li>
+        <li><b>Cómo autocorregirte:</b> resuelve todo en papel antes de abrir la pauta. Luego, en <a href="#s09-pauta">Pauta y corrección</a>, abre los pasos de cada problema y marca en su recuadro de puntaje <b>solo</b> los criterios que de verdad cumpliste en tu hoja (resultado y justificación; un resultado correcto sin argumento no suma). Si respondiste P1 y P2, se cuenta solo el mejor de los dos.</li>
+        <li><b>Nota:</b> la barra calcula $\text{nota} = 1 + 6\cdot\dfrac{\text{puntaje}}{18}$; se aprueba con nota 4,0 (9 puntos).</li>
+      </ul>
+      <div class="trap"><b>Antes de empezar:</b> fija explícitamente los ejes $(\hat\imath,\hat\jmath,\hat k)$ y la normal $\hat n$ de cada superficie o espira. En este simulacro hay tres trampas clásicas de signo y geometría: confundir el radio $r$ con el diámetro $d = 2r$ en el espectrómetro, tomar el sentido opuesto en $\vec v\times\vec B$ y olvidar que $\hat n$ saliente fija como positivo el sentido antihorario al aplicar Faraday.</div>
+    </section>
+
+    <section class="sec" id="s09-enunciados" data-block="arquetipos" data-title="Enunciados">
+      <h2>Enunciados</h2>
+      <p>Constantes: $k = \dfrac{1}{4\pi\varepsilon_0} \approx 9\times10^9\ \text{N·m}^2/\text{C}^2$ y $\varepsilon_0$ es la permitividad del vacío (F/m). Toma $V(\infty) = 0$.</p>
+
+      <h3 id="s09-e-p1">Problema 1 · materia I1 (elige P1 o P2) <span class="src">Versionado de Examen 2026-1 P1A (= I1 2026-1 P1) · se invierte $Q_3 \to -Q$ en lugar de anular $Q_8$</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt">Ocho cargas puntuales se ubican en los vértices de un cubo de arista $a$ (m), con el origen $O$ del sistema de referencia en el centro del cubo y los vértices en $(\pm a/2, \pm a/2, \pm a/2)$: en la cara inferior ($z = -a/2$) están $Q_1(-a/2,-a/2,-a/2)$, $Q_2(+a/2,-a/2,-a/2)$, $Q_3(+a/2,+a/2,-a/2)$ y $Q_4(-a/2,+a/2,-a/2)$; en la cara superior ($z = +a/2$) están directamente encima $Q_5, Q_6, Q_7, Q_8$ en el mismo orden. Datos numéricos para b) y c): $a = 400\ \mu\text{m} = 400\times10^{-6}\ \text{m}$, $Q = \sqrt{3}\ \mu\text{C}$, $q = 2\ \mu\text{C}$ y $k = 9\times10^9\ \text{N·m}^2/\text{C}^2$.</p>
+          <p class="stmt">a) <b>(1 pto.)</b> Determina la fuerza eléctrica $\vec F$ sobre una carga puntual $q$ situada en el centro $O$ del cubo cuando las ocho cargas de los vértices son iguales a $+Q$.<br>
+          b) <b>(1,5 pts.)</b> Con las ocho cargas de los vértices iguales a $+Q$, determina el trabajo externo $W$ necesario para traer la carga $q = 2\ \mu\text{C}$ desde el infinito hasta el centro $O$ del cubo (expresión simbólica y valor numérico en joules).<br>
+          c) <b>(2 pts.)</b> Se invierte el signo de la carga $Q_3$ de modo que $Q_3 = -Q$, mientras las otras siete permanecen iguales a $+Q$. Determina el vector campo eléctrico $\vec E(O)$ en el centro del cubo debido únicamente a las cargas de los vértices (en términos de $k, Q, a$ y con su valor numérico en $\text{N/C}$), y calcula su módulo.<br>
+          d) <b>(1,5 pts.)</b> Para la configuración de c) (sin la carga central $q$), considera tres superficies gaussianas cerradas:<br>
+          – $S_1$: una esfera centrada en $O$ de radio $R \gt \sqrt{3}\,a/2$.<br>
+          – $S_2$: un cubo centrado en $O$ de arista mayor que $a$.<br>
+          – $S_3$: un cilindro centrado en el eje $z$ de radio $R \gt \sqrt{3}\,a/2$ que ocupa la región $-a \le z \le 0$ (su tapa superior coincide con el plano $xy$).<br>
+          <b>i)</b> Determina el flujo eléctrico neto $\Phi_E$ a través de $S_1$, $S_2$ y $S_3$ en términos de $Q$ y $\varepsilon_0$.<br>
+          <b>ii)</b> ¿Es posible que el flujo eléctrico neto a través de una superficie cerrada sea cero aun cuando el campo eléctrico no sea nulo sobre la superficie? Explica brevemente.</p>
+        </div>
+        <figure class="fig" data-fig="s09-p1-cubo"><figcaption>Cubo de arista $a$ centrado en $O$: $\hat\imath$ sale hacia la cara delantera ($Q_2, Q_3, Q_6, Q_7$), $\hat\jmath$ apunta a la derecha y $\hat k$ hacia arriba. En c) y d) la carga $Q_3$ vale $-Q$.</figcaption></figure>
+      </div>
+
+      <h3 id="s09-e-p2">Problema 2 · materia I2 (elige P1 o P2) <span class="src">Versionado de I2 2026-2 P2 y Examen 2025-1 P2 · acelerador previo, signo por curvatura y selector</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt">Se analiza una muestra que contiene dos isótopos ionizados de hidrógeno con exactamente la misma carga $q$ (mismo signo y misma magnitud $|q|$): hidrógeno ligero H (con razón masa/carga $m_{\text{H}}/|q| = 1{,}0\times10^{-8}\ \text{kg/C}$) y deuterio D ($m_{\text{D}} = 2m_{\text{H}}$). Los iones parten del reposo, se aceleran a través de una diferencia de potencial de magnitud $\Delta V = 5000\ \text{V}$ y entran por una rendija en $(x, y) = (0, 0)$ con velocidad $\vec v = v\,\hat x$ a una región ($x \gt 0$) donde hay un campo magnético uniforme $\vec B = B\,\hat z$ saliente, con $B = 0{,}10\ \text{T}$. Dentro del campo describen semicircunferencias hacia arriba ($+\hat y$) hasta chocar con un detector en $x = 0$, $y \gt 0$. Desprecia la gravedad, las colisiones y los efectos relativistas.</p>
+          <p class="stmt">a) <b>(1 pto.)</b> A partir de la trayectoria mostrada en la figura, deduce el signo de la carga $q$ de los iones. Justifica además por qué la fuerza magnética no realiza trabajo y da lugar a un movimiento circular uniforme.<br>
+          b) <b>(1,5 pts.)</b> Obtén en términos de $m, |q|, \Delta V, B$ y calcula numéricamente para H y para D: la rapidez $v$ al salir del acelerador, el radio $r$ de la órbita, el tiempo de vuelo $t_f$ hasta el detector y la separación $\Delta d = d_{\text{D}} - d_{\text{H}}$ entre los impactos en el detector (donde $d = 2r$ es la distancia desde la rendija). ¿Depende $t_f$ de $\Delta V$?<br>
+          c) <b>(1,5 pts.)</b> Un ion desconocido se acelera con el mismo $\Delta V = 5000\ \text{V}$, entra al mismo campo $B = 0{,}10\ \text{T}$ y golpea el detector a una distancia $d = 40\ \text{cm}$ por encima de la rendija. Determina su razón carga/masa $q/m$ (incluyendo el signo).<br>
+          d) <b>(2 pts.)</b> Se coloca un selector de velocidades entre el acelerador y la rendija (caja punteada en la figura) con un campo magnético uniforme $\vec B_1 = B_1\,\hat z$ ($B_1 = 0{,}050\ \text{T}$) y un campo eléctrico uniforme $\vec E$. Determina la dirección, el sentido y el módulo de $\vec E$ para que los iones H atraviesen el selector sin desviarse. Con este selector ajustado para H, ¿logran pasar los iones D? Si no pasan, indica hacia dónde ($+\hat y$ o $-\hat y$) se desvían dentro del selector y justifica.</p>
+        </div>
+        <figure class="fig" data-fig="s09-p2-espectrometro"><figcaption>Acelerador con $\Delta V$, selector de velocidades (solo en d) y analizador en $x \gt 0$ con $\vec B = B\,\hat z$ saliente. Los iones se curvan hacia arriba ($+\hat y$) e impactan en $x = 0$.</figcaption></figure>
+      </div>
+
+      <h3 id="s09-e-p3">Problema 3 · obligatorio <span class="src">Versionado de Ayudantía 28 P2 (2026-2) + campo eléctrico inducido en solenoide (incisos nuevos c–d)</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt"><b>Parte I · Disco de Faraday:</b> un disco conductor sólido de radio $R = 20\ \text{cm}$ gira con velocidad angular constante $\vec\Omega = \Omega\,\hat k$ ($\Omega = 100\ \text{rad/s}$, antihorario visto desde $+z$) dentro de un campo magnético uniforme $\vec B = B_0\,\hat k$ ($B_0 = 0{,}50\ \text{T}$). Dos escobillas sin roce conectan el eje ($r = 0$) y el borde ($r = R$) del disco a una resistencia externa $R_e = 0{,}50\ \Omega$ (el disco tiene resistencia interna despreciable).</p>
+          <p class="stmt">a) <b>(1,5 pts.)</b> Calcula el módulo de la fem inducida $|\varepsilon|$ entre el eje y el borde, e indica cuál de los dos terminales (eje o borde) queda a mayor potencial.<br>
+          b) <b>(1,5 pts.)</b> Determina la corriente $I$ que circula por $R_e$ (magnitud y sentido en el circuito), la potencia disipada $P_J$ en la resistencia, el torque externo $\vec\tau_{\text{ext}}$ necesario para mantener $\Omega$ constante, y comprueba que la potencia mecánica $\tau_{\text{ext}}\Omega$ iguala a $P_J$.</p>
+          <p class="stmt"><b>Parte II · Solenoide largo y campo eléctrico inducido</b> <i>(incisos nuevos)</i>: un solenoide cilíndrico muy largo de radio $b = 5{,}0\ \text{cm}$ genera en su interior ($r \lt b$) un campo magnético uniforme en el espacio pero creciente en el tiempo $\vec B(t) = (B_0 + \beta t)\,\hat z$, con $\beta = 0{,}40\ \text{T/s} \gt 0$; para $r \gt b$ el campo magnético es despreciable.<br>
+          c) <b>(1,5 pts.)</b> Determina el vector campo eléctrico inducido $\vec E(r)$ para $r \lt b$ y para $r \gt b$ en función de $r, b, \beta$, indicando claramente su sentido visto desde $+z$, y evalúa $|\vec E(b)|$ y $|\vec E(2b)|$.<br>
+          d) <b>(1,5 pts.)</b> Se colocan dos anillos conductores coaxiales con el solenoide en el plano $xy$: uno interno de radio $b/2$ y otro externo de radio $2b$ y resistencia $R_a = 0{,}10\ \Omega$. Calcula la fem inducida en cada anillo, y la corriente inducida (magnitud y sentido visto desde $+z$) en el anillo externo.</p>
+        </div>
+        <figure class="fig" data-fig="s09-p3-disco-solenoide"><figcaption>Izquierda (a): disco de Faraday de radio $R$ girando a $\Omega$ en $\vec B_0 \odot$ conectado a $R_e$. Derecha (b): sección transversal del solenoide de radio $b$ con $\vec B(t) \odot$ creciente y anillos coaxiales de radios $b/2$ y $2b$.</figcaption></figure>
+      </div>
+
+      <h3 id="s09-e-p4">Problema 4 · obligatorio <span class="src">Versionado de Examen 2025-1 P5 · valores exactos + inciso nuevo (d) de EDO</span></h3>
+      <div class="prob-grid">
+        <div>
+          <p class="stmt">Un circuito serie está formado por una fuente de voltaje alterna $V(t) = V_0\cos(\omega t)$, dos resistencias iguales $R$, dos inductancias iguales $L$ y un condensador $C$, dispuestos como muestra la figura. Datos: $V_0 = 130\ \text{V}$, $\omega = 2000\ \text{rad/s}$, $R = 25\ \Omega$, $L = 40\ \text{mH} = 0{,}040\ \text{H}$, $C = 12{,}5\ \mu\text{F} = 1{,}25\times10^{-5}\ \text{F}$. Usa la convención fasorial $v(t) = \operatorname{Re}\{\hat V e^{j\omega t}\}$ con $j^2 = -1$.</p>
+          <p class="stmt">a) <b>(1,5 pts.)</b> Determina la impedancia equivalente $Z_{\text{eq}}$ vista desde la fuente (expresión simbólica y valor numérico en forma cartesiana y polar: módulo $|Z_{\text{eq}}|$ y ángulo $\varphi$).<br>
+          b) <b>(2 pts.)</b> Determina el fasor de corriente $\hat I$ (y la corriente estacionaria $i(t)$) y el fasor de voltaje $\hat V_L$ sobre <b>una</b> de las inductancias $L$ (en forma polar y cartesiana).<br>
+          c) <b>(1,5 pts.)</b> Determina la frecuencia angular de resonancia $\omega_0$ que maximiza la amplitud de la corriente, dicha amplitud máxima $I_{\max}$, y compara la potencia media disipada en resonancia con la potencia media a $\omega = 2000\ \text{rad/s}$.<br>
+          d) <b>(1 pto.)</b> <i>(inciso nuevo)</i> Escribe la ecuación diferencial de segundo orden para la carga $q(t)$ del condensador. Identifica el coeficiente de amortiguamiento $\gamma$ y la frecuencia natural $\omega_0$, e indica si el régimen homogéneo es subamortiguado, crítico o sobreamortiguado.</p>
+        </div>
+        <figure class="fig" data-fig="s09-p4-circuito"><figcaption>Circuito serie con fuente $V(t) = V_0\cos\omega t$, dos resistencias $R$, dos inductancias $L$ y un condensador $C$.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="s09-pauta" data-block="practica" data-title="Pauta y corrección">
+      <h2>Pauta y corrección</h2>
+      <p>Abre los pasos solo después de terminar en papel. Cada paso indica su puntaje; el recuadro que sigue a cada problema repite esos criterios para que marques los que cumpliste. P1 y P2 comparten grupo: se cuenta solo el mejor.</p>
+
+      <!-- ===================== P1 ===================== -->
+      <div class="prob" id="s09-p1" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P1</span><span class="ptitle">Cubo con ocho cargas: simetría, potencial, inversión de $Q_3$ y flujo de Gauss</span><span class="diff">dificultad 2/3</span><span class="src">Versionado de Examen 2026-1 P1A (= I1 2026-1 P1)</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt">Cubo de arista $a = 400\ \mu\text{m}$ centrado en $O$, $Q = \sqrt{3}\ \mu\text{C}$, $q = 2\ \mu\text{C}$, $k = 9\times10^9\ \text{N·m}^2/\text{C}^2$. a) $\vec F$ sobre $q$ en $O$ con ocho cargas $+Q$. b) $W$ para traer $q$ desde $\infty$ hasta $O$. c) $\vec E(O)$ y $|\vec E(O)|$ si $Q_3 \to -Q$. d) Flujo por $S_1, S_2, S_3$ en c) y posibilidad de $\Phi_E = 0$ con $\vec E \neq \vec 0$.</p>
+            <div class="given"><div><b>Datos</b> $a = 400\ \mu\text{m}$; $Q = \sqrt{3}\ \mu\text{C}$; $q = 2\ \mu\text{C}$; $Q_3 = (a/2, a/2, -a/2)$</div><div><b>Piden</b> $\vec F(O)$; $W$; $\vec E(O)$ y $|\vec E|$ con $Q_3 \to -Q$; $\Phi_{S_1}, \Phi_{S_2}, \Phi_{S_3}$ y explicación</div></div>
+          </div>
+          <figure class="fig" data-fig="s09-p1-cubo"><figcaption>Distancia del centro a cada vértice: $r = \sqrt{3}\,a/2$. Invertir $Q_3$ equivale a mantener los $+Q$ y sumar $-2Q$ en $Q_3$.</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> si sustituyes $+Q$ por $-Q$ en $Q_3$, ¿cuánta carga adicional estás agregando en ese vértice por superposición: $-Q$ o $-2Q$? ¿Hacia dónde apunta $\vec E(O)$ respecto al vértice $Q_3$?</div>
+        <ol class="reveal">
+          <li class="hint">Cada vértice está a distancia $r = \sqrt{(a/2)^2 + (a/2)^2 + (a/2)^2} = \dfrac{\sqrt{3}}{2}a$ del centro. El potencial es escalar (se suman 8 contribuciones iguales). En c), usa superposición: $Q_3 = -Q = (+Q) + (-2Q)$, así que $\vec E$ en $O$ es solo el campo debido a una carga $-2Q$ ubicada en $Q_3$.</li>
+          <li><span class="rl">Paso 1 · Fuerza en el centro por simetría (parte a, 1 pto.)</span><p class="do"><b>Qué hago:</b> las ocho cargas están a igual distancia $r = \sqrt{3}\,a/2$ de $O$ y se agrupan en cuatro pares diametralmente opuestos ($Q_1$–$Q_7$, $Q_2$–$Q_8$, $Q_3$–$Q_5$, $Q_4$–$Q_6$). Las fuerzas de cada par tienen igual módulo y sentidos opuestos, así que se anulan: $\vec F = \vec 0$.</p><p><b>Por qué:</b> el cubo es simétrico respecto a la inversión $\vec r \to -\vec r$ alrededor del centro $O$.</p></li>
+          <li><span class="rl">Paso 2 · Potencial eléctrico en $O$ (parte b, 1 pto.)</span><p class="do"><b>Qué hago:</b> el potencial es escalar: $V(O) = \displaystyle\sum_{i=1}^8 \dfrac{kQ}{r} = \dfrac{8kQ}{\sqrt{3}\,a/2} = \dfrac{16kQ}{\sqrt{3}\,a}$. Numéricamente, con $Q = \sqrt{3}\times10^{-6}\ \text{C}$ y $a = 4\times10^{-4}\ \text{m}$:
+          $V(O) = \dfrac{16\,(9\times10^9)\,(\sqrt{3}\times10^{-6})}{\sqrt{3}\,(4\times10^{-4})} = 36\times10^7 = 3{,}6\times10^8\ \text{V}$.</p><p><b>Por qué:</b> aunque el campo y la fuerza en $O$ son cero, los potenciales de cargas positivas son todos positivos y se suman (no se cancelan).</p></li>
+          <li><span class="rl">Paso 3 · Trabajo externo para traer $q$ (parte b, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> $W = q\,[V(O) - V(\infty)] = q\,V(O) = \dfrac{16kqQ}{\sqrt{3}\,a} = (2\times10^{-6})(3{,}6\times10^8) = 720\ \text{J}$.</p><p><b>Por qué:</b> la carga $q \gt 0$ debe ser empujada desde $V(\infty) = 0$ hasta un punto de potencial positivo, así que el trabajo externo es positivo.</p></li>
+          <li><span class="rl">Paso 4 · Superposición al invertir $Q_3$ (parte c, 1 pto.)</span><p class="do"><b>Qué hago:</b> escribimos la configuración como las ocho cargas $+Q$ más una carga puntual adicional $\Delta Q = -2Q$ en el vértice $3$, ubicado en $\vec r_3 = \dfrac{a}{2}(\hat\imath + \hat\jmath - \hat k)$. Como las ocho cargas $+Q$ producen $\vec E_{\text{sim}}(O) = \vec 0$, el campo en $O$ es únicamente el producido por $\Delta Q = -2Q$ situado en $\vec r_3$:
+          $\vec E(O) = \dfrac{k\,(-2Q)\,(-\vec r_3)}{r^3} = \dfrac{2kQ\,\vec r_3}{\left(\frac{\sqrt{3}}{2}a\right)^3}$.</p><p><b>Por qué:</b> el vector que apunta desde la fuente $\vec r_3$ hasta el origen es $\vec 0 - \vec r_3 = -\vec r_3$. Como $\Delta Q \lt 0$, el campo en $O$ apunta hacia el vértice $Q_3$.</p></li>
+          <li><span class="rl">Paso 5 · Vector $\vec E(O)$, módulo y valor numérico (parte c, 1 pto.)</span><p class="do"><b>Qué hago:</b> con $\vec r_3 = \dfrac{a}{2}(\hat\imath + \hat\jmath - \hat k)$ y $r^3 = \dfrac{3\sqrt{3}}{8}a^3$:
+          $\vec E(O) = \dfrac{2kQ\cdot\frac{a}{2}(\hat\imath + \hat\jmath - \hat k)}{\frac{3\sqrt{3}}{8}a^3} = \dfrac{8kQ}{3\sqrt{3}\,a^2}(\hat\imath + \hat\jmath - \hat k)$.
+          Sustituyendo $k = 9\times10^9$, $Q = \sqrt{3}\times10^{-6}$ y $a^2 = 16\times10^{-8}\ \text{m}^2$:
+          $\dfrac{8\,(9\times10^9)\,(\sqrt{3}\times10^{-6})}{3\sqrt{3}\,(16\times10^{-8})} = \dfrac{72\times10^3}{48\times10^{-8}} = 1{,}5\times10^{11}\ \text{N/C}$.
+          Luego $\vec E(O) = 1{,}5\times10^{11}(\hat\imath + \hat\jmath - \hat k)\ \text{N/C}$ y $|\vec E(O)| = \dfrac{8kQ}{3a^2} = 1{,}5\sqrt{3}\times10^{11}\ \text{N/C} \approx 2{,}60\times10^{11}\ \text{N/C}$.</p><p><b>Por qué:</b> $|(\hat\imath + \hat\jmath - \hat k)| = \sqrt{1^2 + 1^2 + (-1)^2} = \sqrt{3}$, que cancela el $\sqrt{3}$ del denominador.</p></li>
+          <li><span class="rl">Paso 6 · Flujo por $S_1$, $S_2$ y $S_3$ (parte d-i, 1 pto.)</span><p class="do"><b>Qué hago:</b> por la ley de Gauss, $\Phi_E = \dfrac{Q_{\text{enc}}}{\varepsilon_0}$ depende solo de la carga neta encerrada.<br>
+          – $S_1$ (esfera con $R \gt \sqrt{3}\,a/2$) y $S_2$ (cubo mayor): ambas encierran los ocho vértices, con $Q_{\text{enc}} = 7Q + (-Q) = 6Q \Rightarrow \Phi_{S_1} = \Phi_{S_2} = \dfrac{6Q}{\varepsilon_0}$.<br>
+          – $S_3$ (cilindro en $-a \le z \le 0$ de radio $R \gt \sqrt{3}\,a/2$): encierra únicamente la cara inferior ($Q_1, Q_2, Q_3, Q_4$), ya que las cargas de $z = +a/2$ quedan fuera: $Q_{\text{enc}} = 3Q + (-Q) = 2Q \Rightarrow \Phi_{S_3} = \dfrac{2Q}{\varepsilon_0}$.</p><p><b>Por qué:</b> para la cara inferior, la distancia radial desde el eje $z$ a cada vértice es $\sqrt{(a/2)^2 + (a/2)^2} = a/\sqrt{2} \lt \sqrt{3}\,a/2 \lt R$, así que los cuatro vértices inferiores quedan dentro del cilindro.</p></li>
+          <li><span class="rl">Paso 7 · Flujo nulo con campo no nulo (parte d-ii, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> <b>sí es posible</b>. Basta que la carga neta encerrada sea cero ($Q_{\text{enc}} = 0$), por ejemplo si la superficie encierra un dipolo eléctrico ($+Q$ y $-Q$) o si no encierra carga alguna pero está en un campo externo: en ambos casos entra tanto flujo como el que sale y la integral neta $\oint\vec E\cdot d\vec A$ es cero aunque $\vec E \neq \vec 0$ punto a punto.</p><p><b>Por qué:</b> $\Phi_E = 0$ solo exige que el promedio del flujo normal sea cero, no que $\vec E$ sea idénticamente nulo.</p></li>
+          <li class="final">$$\boxed{\vec F(O) = \vec 0,\qquad V(O) = \frac{16kQ}{\sqrt{3}\,a} = 3{,}6\times10^8\ \text{V},\qquad W = 720\ \text{J}}$$ $$\boxed{\vec E(O) = \frac{8kQ}{3\sqrt{3}\,a^2}(\hat\imath + \hat\jmath - \hat k) = 1{,}5\times10^{11}(\hat\imath + \hat\jmath - \hat k)\ \text{N/C},\qquad |\vec E(O)| = 1{,}5\sqrt{3}\times10^{11}\ \text{N/C}}$$ $$\boxed{\Phi_{S_1} = \Phi_{S_2} = \frac{6Q}{\varepsilon_0},\qquad \Phi_{S_3} = \frac{2Q}{\varepsilon_0},\qquad \text{sí es posible }\Phi_E = 0\text{ con }\vec E \neq \vec 0\ (Q_{\text{enc}} = 0)}$$</li>
+          <li class="check"><b>Verificación:</b> unidades: $[kQ/a] = \text{V}$, $[qV] = \text{J}$, $[kQ/a^2] = \text{N/C}$, $[Q/\varepsilon_0] = \text{N·m}^2/\text{C}$. Dirección de $\vec E(O)$: $Q_3$ está en $(+a/2,+a/2,-a/2)$ y tiene carga negativa $-Q$ mientras su opuesto $Q_5$ en $(-a/2,-a/2,+a/2)$ tiene $+Q$; ambos empujan una carga de prueba positiva en $O$ hacia $(+1,+1,-1)$, exactamente el signo de $\hat\imath + \hat\jmath - \hat k$. Si $Q_3$ hubiera pasado a $0$ en vez de $-Q$, $\vec E$ sería la mitad ($0{,}75\times10^{11}$).</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p12">
+        <div class="sb-head"><span>Puntaje P1</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 1 · $\vec F = \vec 0$ justificado por cancelación de pares opuestos (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 2 · $V(O) = \frac{16kQ}{\sqrt{3}\,a} = 3{,}6\times10^8\ \text{V}$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 3 · $W = qV(O) = 720\ \text{J}$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 4 · Superposición correcta con $\Delta Q = -2Q$ en $Q_3$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 5 · $\vec E(O) = 1{,}5\times10^{11}(\hat\imath + \hat\jmath - \hat k)\ \text{N/C}$ y $|\vec E|$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 6 · $\Phi_{S_1} = \Phi_{S_2} = 6Q/\varepsilon_0$ y $\Phi_{S_3} = 2Q/\varepsilon_0$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 7 · Sí es posible $\Phi_E = 0$ con $\vec E \neq \vec 0$ cuando $Q_{\text{enc}} = 0$ (0,5 pts.)</label>
+      </div>
+
+      <!-- ===================== P2 ===================== -->
+      <div class="prob" id="s09-p2" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P2</span><span class="ptitle">Espectrómetro de masas: acelerador $\Delta V$, signo por curvatura, $q/m$ y selector</span><span class="diff">dificultad 2/3</span><span class="src">Versionado de I2 2026-2 P2 y Examen 2025-1 P2</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt">H ($m_{\text{H}}/|q| = 10^{-8}\ \text{kg/C}$) y D ($m_{\text{D}} = 2m_{\text{H}}$) con igual carga $q$, acelerados desde el reposo por $\Delta V = 5000\ \text{V}$, entran con $\vec v = v\hat x$ a $\vec B = B\hat z$ ($B = 0{,}10\ \text{T}$) y se curvan hacia $+\hat y$. a) Signo de $q$; trabajo nulo y MCU. b) $v$, $r$, $t_f$, $\Delta d$ para H y D. c) Ion desconocido en $d = 40\ \text{cm}$: hallar $q/m$. d) Selector con $\vec B_1 = 0{,}050\,\hat z\ \text{T}$ para H; qué pasa con D.</p>
+            <div class="given"><div><b>Datos</b> $\Delta V = 5000\ \text{V}$; $B = 0{,}10\ \text{T}$; $m_{\text{H}}/|q| = 10^{-8}\ \text{kg/C}$; $m_{\text{D}} = 2m_{\text{H}}$; $B_1 = 0{,}050\ \text{T}$</div><div><b>Piden</b> signo de $q$, MCU; $v$, $r$, $t_f$, $\Delta d$; $q/m$ para $d = 0{,}40\ \text{m}$; $\vec E$ del selector y desvío de D</div></div>
+          </div>
+          <figure class="fig" data-fig="s09-p2-espectrometro"><figcaption>Ojo con la relación diámetro–radio: el detector mide $d = 2r$ desde la rendija. Como los iones entran en $+\hat x$ y se curvan hacia $+\hat y$ con $\vec B \odot$, la fuerza apunta en dirección opuesta a $\vec v\times\vec B$.</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> calcula mentalmente $\hat x\times\hat z$: ¿apunta hacia $+\hat y$ o hacia $-\hat y$? ¿Qué signo debe tener $q$ para que $q(\vec v\times\vec B)$ apunte hacia $+\hat y$? En el selector ajustado para H, ¿D llega más rápido o más lento que H?</div>
+        <ol class="reveal">
+          <li class="hint">En el acelerador, $|q|\Delta V = \tfrac12mv^2$. En el analizador, $|q|vB = mv^2/r$ y $d = 2r$ (nunca $r = d$). En el selector, la condición de equilibrio es $q\vec E + q\vec v\times\vec B_1 = \vec 0 \Rightarrow \vec E = -\vec v\times\vec B_1$ (independiente del signo de $q$, aunque el desvío si $v \neq v_0$ sí depende del signo de $q$).</li>
+          <li><span class="rl">Paso 1 · Signo de la carga, trabajo nulo y MCU (parte a, 1 pto.)</span><p class="do"><b>Qué hago:</b> al entrar en $x = 0$, $\vec v = v\,\hat x$ y $\vec B = B\,\hat z$, luego $\vec v\times\vec B = vB(\hat x\times\hat z) = -vB\,\hat y$. Como la trayectoria se curva hacia $+\hat y$, la fuerza inicial $\vec F_B = q(\vec v\times\vec B) = -qvB\,\hat y$ debe apuntar hacia $+\hat y$, lo que exige <b>$q \lt 0$</b> (iones negativos $\text{H}^-$ y $\text{D}^-$).<br>
+          Además, $\vec F_B\perp\vec v$ en todo instante, así que su potencia es $\vec F_B\cdot\vec v = 0$: no realiza trabajo y la rapidez $v$ permanece constante. Una fuerza de módulo constante $|q|vB$ siempre perpendicular a $\vec v$ actúa como fuerza centrípeta constante y produce movimiento circular uniforme (MCU).</p><p><b>Por qué:</b> si $q$ fuera positivo, la trayectoria describiría una semicircunferencia hacia $-\hat y$ (sentido horario).</p></li>
+          <li><span class="rl">Paso 2 · Rapidez y radio en términos de $\Delta V$ y $B$ (parte b, 0,5 pts.)</span><p class="do"><b>Qué hago:</b> conservación de la energía en el acelerador: $|q|\Delta V = \tfrac12mv^2 \Rightarrow v = \sqrt{\dfrac{2|q|\Delta V}{m}}$.<br>
+          Dinámica circular: $|q|vB = \dfrac{mv^2}{r} \Rightarrow r = \dfrac{mv}{|q|B} = \dfrac{1}{B}\sqrt{\dfrac{2m\Delta V}{|q|}}$.<br>
+          Tiempo de vuelo (media vuelta): $t_f = \dfrac{\pi r}{v} = \dfrac{\pi m}{|q|B}$, que <b>no depende de $\Delta V$</b>.</p><p><b>Por qué:</b> al aumentar $\Delta V$ el ion va más rápido, pero el radio crece en la misma proporción y la media circunferencia toma exactamente el mismo tiempo $\pi/\omega$.</p></li>
+          <li><span class="rl">Paso 3 · Valores numéricos para H, D y separación $\Delta d$ (parte b, 1 pto.)</span><p class="do"><b>Qué hago:</b> para H ($m_{\text{H}}/|q| = 10^{-8}\ \text{kg/C}$):<br>
+          $v_{\text{H}} = \sqrt{\dfrac{2(5000)}{10^{-8}}} = \sqrt{10^{12}} = 1{,}0\times10^6\ \text{m/s}$, $\ r_{\text{H}} = \dfrac{10^{-8}\cdot 10^6}{0{,}10} = 0{,}10\ \text{m}$ ($d_{\text{H}} = 0{,}20\ \text{m}$), $\ t_{f,\text{H}} = \dfrac{\pi\cdot10^{-8}}{0{,}10} = \pi\times10^{-7}\ \text{s} \approx 3{,}14\times10^{-7}\ \text{s}$.<br>
+          Para D ($m_{\text{D}}/|q| = 2\times10^{-8}\ \text{kg/C}$):<br>
+          $v_{\text{D}} = \dfrac{v_{\text{H}}}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}\times10^6\ \text{m/s} \approx 7{,}07\times10^5\ \text{m/s}$, $\ r_{\text{D}} = \sqrt{2}\,r_{\text{H}} = \dfrac{\sqrt{2}}{10}\ \text{m} \approx 0{,}141\ \text{m}$ ($d_{\text{D}} = \dfrac{\sqrt{2}}{5}\ \text{m} \approx 0{,}283\ \text{m}$), $\ t_{f,\text{D}} = 2\pi\times10^{-7}\ \text{s} \approx 6{,}28\times10^{-7}\ \text{s}$.<br>
+          Separación: $\Delta d = 2(r_{\text{D}} - r_{\text{H}}) = \dfrac{\sqrt{2} - 1}{5}\ \text{m} \approx 0{,}0828\ \text{m} = 8{,}28\ \text{cm}$.</p><p><b>Por qué:</b> con $\Delta V$ fijo, $v \propto (m/|q|)^{-1/2}$ y $r \propto (m/|q|)^{1/2}$, mientras que $t_f \propto m/|q|$.</p></li>
+          <li><span class="rl">Paso 4 · Razón carga/masa del ion desconocido (parte c, 1,5 pts.)</span><p class="do"><b>Qué hago:</b> el impacto a distancia $d = 0{,}40\ \text{m}$ corresponde a un radio $r = \dfrac{d}{2} = 0{,}20\ \text{m}$ (¡cuidado: no usar $r = d$!). De $r = \dfrac{1}{B}\sqrt{\dfrac{2m\Delta V}{|q|}}$, despejamos:
+          $\dfrac{|q|}{m} = \dfrac{2\Delta V}{B^2 r^2} = \dfrac{8\Delta V}{B^2 d^2} = \dfrac{2\,(5000)}{(0{,}10)^2\,(0{,}20)^2} = \dfrac{10^4}{4\times10^{-4}} = 2{,}5\times10^7\ \text{C/kg}$.
+          Como también se curva hacia $+\hat y$, su carga es negativa: $\dfrac{q}{m} = -2{,}5\times10^7\ \text{C/kg}$.</p><p><b>Por qué:</b> equivale a un cuarto de la razón $|q|/m$ del hidrógeno ligero ($\text{He}^-$ o $\text{H}_4^-$, $m/|q| = 4\times10^{-8}\ \text{kg/C}$): por eso su radio es $\sqrt{4} = 2$ veces $r_{\text{H}}$ ($0{,}20\ \text{m}$).</p></li>
+          <li><span class="rl">Paso 5 · Campo eléctrico del selector para H (parte d, 1 pto.)</span><p class="do"><b>Qué hago:</b> para que H pase sin desviarse, $\vec F_{\text{neta}} = q(\vec E + \vec v_{\text{H}}\times\vec B_1) = \vec 0 \Rightarrow \vec E = -\vec v_{\text{H}}\times\vec B_1$.
+          Como $\vec v_{\text{H}} = v_{\text{H}}\,\hat x$ y $\vec B_1 = B_1\,\hat z$, $\vec v_{\text{H}}\times\vec B_1 = -v_{\text{H}}B_1\,\hat y$, así que $\vec E = +v_{\text{H}}B_1\,\hat y$.
+          Valor numérico: $E = (1{,}0\times10^6)(0{,}050) = 5{,}0\times10^4\ \text{V/m}$, hacia <b>$+\hat y$</b> (arriba).</p><p><b>Por qué:</b> con $q \lt 0$ y $\vec E = +E\hat y$, la fuerza eléctrica $q\vec E$ apunta hacia $-\hat y$, equilibrando exactamente a la fuerza magnética $q\vec v_{\text{H}}\times\vec B_1$ que apunta hacia $+\hat y$.</p></li>
+          <li><span class="rl">Paso 6 · Qué ocurre con los iones D en el selector (parte d, 1 pto.)</span><p class="do"><b>Qué hago:</b> los iones D entran al selector con rapidez $v_{\text{D}} = v_{\text{H}}/\sqrt{2} \lt v_{\text{H}}$. Por lo tanto, el módulo de la fuerza magnética sobre D es menor que el de la eléctrica:
+          $F_{B,\text{D}} = |q|v_{\text{D}}B_1 = \dfrac{|q|E}{\sqrt{2}} \lt |q|E = F_E$.
+          Domina la fuerza eléctrica $\vec F_E = q\vec E$. Como $q \lt 0$ y $\vec E$ apunta hacia $+\hat y$, la fuerza neta sobre D apunta hacia <b>$-\hat y$ (hacia abajo)</b>, así que D se desvía hacia $-\hat y$ y no pasa por la rendija.</p><p><b>Por qué:</b> el signo $q \lt 0$ invierte el sentido de $\vec F_E$ respecto a $\vec E$; omitirlo invertiría la respuesta.</p></li>
+          <li class="final">$$\boxed{q \lt 0\ (\vec v\times\vec B\parallel -\hat y \text{ y desvío hacia } +\hat y);\qquad v = \sqrt{\frac{2|q|\Delta V}{m}},\quad r = \frac{1}{B}\sqrt{\frac{2m\Delta V}{|q|}},\quad t_f = \frac{\pi m}{|q|B}}$$ $$\boxed{\text{H: } v_{\text{H}} = 1{,}0\times10^6\ \text{m/s},\ r_{\text{H}} = 0{,}10\ \text{m},\ t_{f,\text{H}} = \pi\times10^{-7}\ \text{s};\quad \text{D: } v_{\text{D}} = \frac{\sqrt{2}}{2}\times10^6\ \text{m/s},\ r_{\text{D}} = \frac{\sqrt{2}}{10}\ \text{m},\ t_{f,\text{D}} = 2\pi\times10^{-7}\ \text{s};\quad \Delta d = \frac{\sqrt{2}-1}{5}\ \text{m} \approx 8{,}28\ \text{cm}}$$ $$\boxed{\text{Ion desconocido: } \frac{q}{m} = -2{,}5\times10^7\ \text{C/kg};\qquad \text{Selector: } \vec E = +5{,}0\times10^4\,\hat y\ \text{V/m};\ \text{D se desvía hacia } -\hat y}$$</li>
+          <li class="check"><b>Verificación:</b> unidades: $[\Delta V/(\text{kg/C})]^{1/2} = (\text{J/kg})^{1/2} = \text{m/s}$; $[\Delta V/(B^2 r^2)] = \text{V}/(\text{T}^2\text{m}^2) = (\text{J/C})/(\text{N}^2/\text{A}^2) = \text{C/kg}$. Consistencia de signos en d): para H, $\vec F_{\text{neta}} = q(E\hat y - v_{\text{H}}B_1\hat y) = 0$; para D, $v_{\text{D}} \lt v_{\text{H}} \Rightarrow E - v_{\text{D}}B_1 \gt 0$, y multiplicando por $q \lt 0$ resulta $F_y \lt 0$ (hacia $-\hat y$).</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p12">
+        <div class="sb-head"><span>Puntaje P2</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 1a · Signo $q \lt 0$ deducido correctamente con $\vec v\times\vec B$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 1b · Justificación de trabajo nulo ($\vec F_B\perp\vec v$) y MCU (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 2 · Fórmulas de $v$, $r$, $t_f$ y que $t_f$ no depende de $\Delta V$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 3 · Valores numéricos de H, D y $\Delta d \approx 8{,}28\ \text{cm}$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1.5"> Paso 4 · $r = d/2 = 0{,}20\ \text{m}$ y $q/m = -2{,}5\times10^7\ \text{C/kg}$ (1,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 5 · $\vec E = +5{,}0\times10^4\,\hat y\ \text{V/m}$ en el selector (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 6 · D no pasa porque $v_{\text{D}} \lt v_{\text{H}}$ y domina $q\vec E$ hacia $-\hat y$ (1 pto.)</label>
+      </div>
+
+      <!-- ===================== P3 ===================== -->
+      <div class="prob" id="s09-p3" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P3</span><span class="ptitle">Disco de Faraday (fem, corriente y torque) y campo eléctrico inducido en un solenoide</span><span class="diff">dificultad 2/3</span><span class="src">Versionado de Ayudantía 28 P2 (2026-2) + incisos nuevos (c–d)</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt"><b>Parte I:</b> disco de radio $R = 0{,}20\ \text{m}$, $\vec\Omega = 100\,\hat k\ \text{rad/s}$, $\vec B = 0{,}50\,\hat k\ \text{T}$, $R_e = 0{,}50\ \Omega$. a) $|\varepsilon|$ y terminal a mayor potencial. b) $I$, $P_J$, $\vec\tau_{\text{ext}}$ y comprobación $P_{\text{mec}} = P_J$. <b>Parte II:</b> solenoide de radio $b = 5{,}0\ \text{cm}$ con $\vec B(t) = (B_0 + \beta t)\,\hat z$ ($\beta = 0{,}40\ \text{T/s}$). c) $\vec E(r)$ dentro y fuera, más $|\vec E(b)|$ y $|\vec E(2b)|$. d) Fem en anillos de radio $b/2$ y $2b$, y corriente en el anillo de radio $2b$ ($R_a = 0{,}10\ \Omega$).</p>
+            <div class="given"><div><b>Datos</b> $R = 0{,}20\ \text{m}$, $\Omega = 100\ \text{rad/s}$, $B_0 = 0{,}50\ \text{T}$, $R_e = 0{,}50\ \Omega$; $b = 0{,}050\ \text{m}$, $\beta = 0{,}40\ \text{T/s}$, $R_a = 0{,}10\ \Omega$</div><div><b>Piden</b> $|\varepsilon|$, polaridad, $I$, $P_J$, $\vec\tau_{\text{ext}}$; $\vec E(r)$, $|\vec E(b)|$, $|\vec E(2b)|$; $\varepsilon_{b/2}$, $\varepsilon_{2b}$, $I_{2b}$</div></div>
+          </div>
+          <figure class="fig" data-fig="s09-p3-disco-solenoide"><figcaption>En el disco (a), la velocidad tangencial es $\vec v = \Omega r\,\hat\theta$; en el solenoide (b), con $\hat n = +\hat z$ la circulación positiva es antihoraria ($+\hat\theta$).</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> en el disco de Faraday, ¿el área del disco cambia al girar? ¿Por qué hay fem si $\Phi_B = B_0\pi R^2$ parece constante? Y en el solenoide, cuando $B(t)$ saliente crece, ¿el campo $\vec E$ inducido apunta horario o antihorario visto desde $+z$?</div>
+        <ol class="reveal">
+          <li class="hint">En el disco, un radio conductor de largo $R$ barre flujo (o siente fuerza de Lorentz $\vec v\times\vec B$ con $v = \Omega r$): $|\varepsilon| = \displaystyle\int_0^R (\vec v\times\vec B)\cdot d\vec r$. En el solenoide, usa $\oint\vec E\cdot d\vec\ell = -\dfrac{d\Phi_B}{dt}$ sobre circunferencias concéntricas de radio $r$, recordando que el flujo existe solo donde hay $\vec B$ ($r \le b$).</li>
+          <li><span class="rl">Paso 1 · Fem y polaridad del disco de Faraday (parte a, 1,5 pts.)</span><p class="do"><b>Qué hago:</b> un elemento a distancia $r$ del eje se mueve con $\vec v = \vec\Omega\times\vec r = \Omega r\,\hat\theta$. Como $\vec B = B_0\,\hat z$:
+          $\vec f_{\text{mag}}/q = \vec v\times\vec B = (\Omega r\,\hat\theta)\times(B_0\,\hat z) = \Omega r B_0\,\hat r$ (hacia afuera).
+          Integrando desde el eje hasta el borde:
+          $|\varepsilon| = \displaystyle\int_0^R \Omega r B_0\,dr = \frac{1}{2}B_0\Omega R^2 = \frac{1}{2}(0{,}50)(100)(0{,}20)^2 = 1{,}0\ \text{V}$.
+          Como la fuerza magnética empuja cargas positivas hacia el borde, el <b>borde está a mayor potencial que el eje</b> ($V_{\text{borde}} \gt V_{\text{eje}}$).</p><p><b>Por qué:</b> el disco equivale a infinitos rayos conductores en paralelo; en un intervalo $dt$, un rayo barre área $dA = \tfrac12 R^2\Omega\,dt$, dando $|d\Phi_B/dt| = \tfrac12 B_0\Omega R^2$.</p></li>
+          <li><span class="rl">Paso 2 · Corriente, potencia Joule y torque externo (parte b, 1,5 pts.)</span><p class="do"><b>Qué hago:</b> $I = \dfrac{|\varepsilon|}{R_e} = \dfrac{1{,}0}{0{,}50} = 2{,}0\ \text{A}$. En la resistencia externa la corriente sale del borde (terminal $+$) hacia el eje (terminal $-$), y dentro del disco fluye radialmente del eje al borde ($+\hat r$).<br>
+          Potencia disipada: $P_J = I^2 R_e = (2{,}0)^2(0{,}50) = 2{,}0\ \text{W}$.<br>
+          Fuerza magnética sobre el disco (corriente radial efectiva $I\,dr\,\hat r$): $d\vec F_m = (I\,dr\,\hat r)\times(B_0\,\hat z) = -IB_0\,dr\,\hat\theta$, que frena el giro. El torque magnético vale $\vec\tau_{\text{mag}} = \displaystyle\int_0^R r\hat r\times(-IB_0\,dr\,\hat\theta) = -\left(\int_0^R I B_0 r\,dr\right)\hat k = -\dfrac{1}{2}IB_0R^2\,\hat k$. Para mantener $\Omega$ constante:
+          $\vec\tau_{\text{ext}} = -\vec\tau_{\text{mag}} = +\dfrac{1}{2}IB_0R^2\,\hat k = \dfrac{1}{2}(2{,}0)(0{,}50)(0{,}20)^2\,\hat k = +0{,}020\,\hat k\ \text{N·m}$.<br>
+          Potencia mecánica: $P_{\text{mec}} = \tau_{\text{ext}}\Omega = (0{,}020)(100) = 2{,}0\ \text{W} = P_J$.</p><p><b>Por qué:</b> por conservación de la energía, el trabajo mecánico por unidad de tiempo entregado por el torque externo se disipa íntegramente en $R_e$.</p></li>
+          <li><span class="rl">Paso 3 · Campo eléctrico inducido dentro y fuera del solenoide (parte c, inciso nuevo, 1,5 pts.)</span><p class="do"><b>Qué hago:</b> por simetría cilíndrica e invarianza de rotación, $\vec E = E_\theta(r)\,\hat\theta$. Aplicamos $\oint\vec E\cdot d\vec\ell = -\dfrac{d\Phi_B}{dt}$ en una circunferencia de radio $r$ con normal $\hat n = +\hat z$ (recorrido $+\hat\theta$, antihorario visto desde $+z$):<br>
+          – Para $r \lt b$: $\Phi_B = \pi r^2(B_0 + \beta t)$, luego $2\pi r\,E_\theta = -\pi r^2\beta \Rightarrow \vec E(r) = -\dfrac{\beta r}{2}\,\hat\theta$.<br>
+          – Para $r \gt b$: el flujo existe solo hasta $r = b$, $\Phi_B = \pi b^2(B_0 + \beta t)$, luego $2\pi r\,E_\theta = -\pi b^2\beta \Rightarrow \vec E(r) = -\dfrac{\beta b^2}{2r}\,\hat\theta$.<br>
+          En ambas regiones el signo negativo indica sentido <b>horario</b> visto desde $+z$. Evaluando con $b = 0{,}050\ \text{m}$ y $\beta = 0{,}40\ \text{T/s}$:<br>
+          $|\vec E(b)| = \dfrac{(0{,}40)(0{,}050)}{2} = 1{,}0\times10^{-2}\ \text{V/m}$, $\qquad |\vec E(2b)| = \dfrac{|\vec E(b)|}{2} = 5{,}0\times10^{-3}\ \text{V/m}$.</p><p><b>Por qué:</b> si el campo $\vec B \odot$ crece, el campo eléctrico inducido tiende a impulsar corriente en sentido horario para generar flujo entrante que se oponga al aumento (Lenz).</p></li>
+          <li><span class="rl">Paso 4 · Fem y corriente en los anillos coaxiales (parte d, inciso nuevo, 1,5 pts.)</span><p class="do"><b>Qué hago:</b> la fem es la circulación de $\vec E$ (o $-d\Phi_B/dt$):<br>
+          – Anillo interno ($r = b/2$): $\Phi_B = \pi(b/2)^2(B_0 + \beta t)$, así que
+          $|\varepsilon_{b/2}| = \dfrac{\pi b^2\beta}{4} = \dfrac{\pi\,(0{,}050)^2(0{,}40)}{4} = \dfrac{\pi}{4}\times10^{-3}\ \text{V} \approx 0{,}785\ \text{mV}$.<br>
+          – Anillo externo ($r = 2b$): encierra todo el flujo del solenoide ($\Phi_B = \pi b^2(B_0 + \beta t)$), así que
+          $|\varepsilon_{2b}| = \pi b^2\beta = \pi\,(0{,}050)^2(0{,}40) = \pi\times10^{-3}\ \text{V} \approx 3{,}14\ \text{mV}$.<br>
+          Corriente en el anillo externo: $I_{2b} = \dfrac{|\varepsilon_{2b}|}{R_a} = \dfrac{\pi\times10^{-3}}{0{,}10} = \pi\times10^{-2}\ \text{A} \approx 31{,}4\ \text{mA}$, en sentido <b>horario</b> visto desde $+z$.</p><p><b>Por qué:</b> aunque el anillo externo está fuera del solenoide (donde $\vec B = 0$), sí existe allí un campo $\vec E \neq \vec 0$ porque cambia el flujo magnético encerrado en su interior.</p></li>
+          <li class="final">$$\boxed{|\varepsilon| = \frac{1}{2}B_0\Omega R^2 = 1{,}0\ \text{V}\ (V_{\text{borde}} \gt V_{\text{eje}}),\quad I = 2{,}0\ \text{A},\quad P_J = P_{\text{mec}} = 2{,}0\ \text{W},\quad \vec\tau_{\text{ext}} = +0{,}020\,\hat k\ \text{N·m}}$$ $$\boxed{\vec E(r) = \begin{cases}-\dfrac{\beta r}{2}\,\hat\theta & r \lt b\\[2mm] -\dfrac{\beta b^2}{2r}\,\hat\theta & r \gt b\end{cases}\ \text{(horario visto desde }+z\text{)};\quad |\vec E(b)| = 1{,}0\times10^{-2}\ \text{V/m},\ |\vec E(2b)| = 5{,}0\times10^{-3}\ \text{V/m}}$$ $$\boxed{|\varepsilon_{b/2}| = \frac{\pi}{4}\times10^{-3}\ \text{V},\quad |\varepsilon_{2b}| = \pi\times10^{-3}\ \text{V},\quad I_{2b} = \pi\times10^{-2}\ \text{A}\ \text{(horario)}}$$</li>
+          <li class="check"><b>Verificación:</b> unidades: $[B_0\Omega R^2] = \text{T·s}^{-1}\text{·m}^2 = \text{Wb/s} = \text{V}$; $[IB_0 R^2] = \text{A·T·m}^2 = \text{N·m}$; $[\beta b] = (\text{T/s})\text{·m} = \text{V/m}$. Continuidad en $r = b$: $-\beta b/2 = -\beta b^2/(2b)$. Rotor: $\nabla\times\vec E|_z = \frac{1}{r}\frac{\partial}{\partial r}(r E_\theta)$ da $-\beta = -\partial B_z/\partial t$ para $r \lt b$ y $0$ para $r \gt b$.</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p3">
+        <div class="sb-head"><span>Puntaje P3</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 1a · $|\varepsilon| = \frac{1}{2}B_0\Omega R^2 = 1{,}0\ \text{V}$ por integral de $\vec v\times\vec B$ o área barrida (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 1b · $V_{\text{borde}} \gt V_{\text{eje}}$ justificado (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 2a · $I = 2{,}0\ \text{A}$ con sentido correcto y $P_J = 2{,}0\ \text{W}$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 2b · $\vec\tau_{\text{ext}} = +0{,}020\,\hat k\ \text{N·m}$ y comprobación $P_{\text{mec}} = P_J$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 3a · $\vec E(r)$ para $r \lt b$ y $r \gt b$ con signo/sentido horario (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 3b · Valores $|\vec E(b)| = 1{,}0\times10^{-2}\ \text{V/m}$ y $|\vec E(2b)| = 5{,}0\times10^{-3}\ \text{V/m}$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 4a · Fems $|\varepsilon_{b/2}| = \frac{\pi}{4}\times10^{-3}\ \text{V}$ y $|\varepsilon_{2b}| = \pi\times10^{-3}\ \text{V}$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 4b · $I_{2b} = \pi\times10^{-2}\ \text{A}$ en sentido horario (0,5 pts.)</label>
+      </div>
+
+      <!-- ===================== P4 ===================== -->
+      <div class="prob" id="s09-p4" data-kind="practica" data-diff="2">
+        <div class="prob-head"><span class="tag">P4</span><span class="ptitle">Circuito AC RLC serie con dos resistencias y dos inductancias: impedancia, fasores, resonancia y EDO</span><span class="diff">dificultad 2/3</span><span class="src">Versionado de Examen 2025-1 P5 · valores exactos + inciso nuevo (d)</span></div>
+        <div class="prob-grid">
+          <div>
+            <p class="stmt">Fuente $V(t) = 130\cos(2000\,t)\ \text{V}$ en serie con dos $R = 25\ \Omega$, dos $L = 40\ \text{mH}$ y un $C = 12{,}5\ \mu\text{F}$. a) $Z_{\text{eq}}$ (simbólica, cartesiana y polar). b) Fasor $\hat I$, $i(t)$ y fasor $\hat V_L$ en una sola $L$. c) $\omega_0$ de resonancia, $I_{\max}$ y comparación de $\langle P\rangle$ en resonancia y a $2000\ \text{rad/s}$. d) EDO para $q(t)$, $\gamma$, $\omega_0$ y tipo de amortiguamiento.</p>
+            <div class="given"><div><b>Datos</b> $V_0 = 130\ \text{V}$, $\omega = 2000\ \text{rad/s}$; $R = 25\ \Omega$, $L = 0{,}040\ \text{H}$, $C = 1{,}25\times10^{-5}\ \text{F}$ (en serie: $2R$, $2L$, $C$)</div><div><b>Piden</b> $Z_{\text{eq}}$; $\hat I$, $i(t)$, $\hat V_L$; $\omega_0$, $I_{\max}$, $\langle P\rangle$; EDO de $q(t)$ y amortiguamiento</div></div>
+          </div>
+          <figure class="fig" data-fig="s09-p4-circuito"><figcaption>Los cinco elementos están en una única malla serie: $Z_{\text{eq}} = 2Z_R + 2Z_L + Z_C$. Fíjate que $\hat V_L$ se pide sobre una sola inductancia $L$, no sobre las dos.</figcaption></figure>
+        </div>
+        <div class="predict"><b>Antes de calcular:</b> como la inductancia total es $2L$, ¿cuánto vale la frecuencia de resonancia: $1/\sqrt{LC}$ o $1/\sqrt{2LC}$? A $\omega = 2000\ \text{rad/s}$, ¿la corriente adelanta o atrasa al voltaje de la fuente?</div>
+        <ol class="reveal">
+          <li class="hint">En serie se suman las impedancias: $Z_R = R$, $Z_L = j\omega L$, $Z_C = \dfrac{1}{j\omega C} = -\dfrac{j}{\omega C}$. Recuerda que $\langle P\rangle = \tfrac12 V_0 I_0\cos\varphi = \tfrac12 I_0^2 R_{\text{total}}$ usa un factor $\frac12$ porque $V_0$ e $I_0$ son amplitudes pico.</li>
+          <li><span class="rl">Paso 1 · Impedancia equivalente en serie (parte a, 1,5 pts.)</span><p class="do"><b>Qué hago:</b> sumando los cinco elementos en serie:
+          $Z_{\text{eq}} = 2R + 2j\omega L + \dfrac{1}{j\omega C} = 2R + j\left(2\omega L - \dfrac{1}{\omega C}\right)$.
+          Calculamos cada término a $\omega = 2000\ \text{rad/s}$:
+          $R_{\text{tot}} = 2R = 50\ \Omega$;
+          $X_L = 2\omega L = 2\,(2000)\,(0{,}040) = 160\ \Omega$;
+          $X_C = \dfrac{1}{\omega C} = \dfrac{1}{2000\cdot 1{,}25\times10^{-5}} = \dfrac{1}{0{,}025} = 40\ \Omega$.
+          Así, $Z_{\text{eq}} = 50 + j(160 - 40) = 50 + j120\ \Omega$.<br>
+          En forma polar (triángulo $5$–$12$–$13$): $|Z_{\text{eq}}| = \sqrt{50^2 + 120^2} = 130\ \Omega$, $\varphi = \arctan\!\left(\dfrac{12}{5}\right) \approx 67{,}4^\circ$:
+          $Z_{\text{eq}} = 130\,e^{j\varphi}\ \Omega$.</p><p><b>Por qué:</b> como $2\omega L \gt 1/(\omega C)$, el circuito es predominantemente inductivo ($\varphi \gt 0$).</p></li>
+          <li><span class="rl">Paso 2 · Fasor de corriente e $i(t)$ (parte b, 1 pto.)</span><p class="do"><b>Qué hago:</b> $\hat V = V_0 = 130\ \text{V}$ (ángulo $0$). Entonces:
+          $\hat I = \dfrac{\hat V}{Z_{\text{eq}}} = \dfrac{130}{50 + j120} = \dfrac{13}{5 + j12}\cdot\dfrac{5 - j12}{5 - j12} = \dfrac{5 - j12}{13}\ \text{A}$.
+          En forma polar: $|\hat I| = \dfrac{130}{130} = 1{,}0\ \text{A}$, ángulo $-\varphi$, así que $\hat I = 1{,}0\,e^{-j\varphi}\ \text{A}$.<br>
+          En el dominio temporal: $i(t) = \operatorname{Re}\{\hat I e^{j\omega t}\} = 1{,}0\cos(2000\,t - \varphi)\ \text{A}$ (la corriente atrasa al voltaje en $\varphi \approx 67{,}4^\circ$).</p><p><b>Por qué:</b> en un circuito inductivo la corriente atrasa respecto al voltaje aplicado.</p></li>
+          <li><span class="rl">Paso 3 · Fasor de voltaje $\hat V_L$ en una inductancia (parte b, 1 pto.)</span><p class="do"><b>Qué hago:</b> la impedancia de <b>una</b> inductancia $L$ es $Z_L = j\omega L = j\,(2000)(0{,}040) = j80 = 80\,e^{j\pi/2}\ \Omega$. Luego:
+          $\hat V_L = Z_L\,\hat I = (j80)\,\dfrac{5 - j12}{13} = \dfrac{960 + j400}{13}\ \text{V} \approx 73{,}8 + j30{,}8\ \text{V}$.
+          En forma polar: $|\hat V_L| = 80\cdot 1{,}0 = 80\ \text{V}$ y ángulo $\dfrac{\pi}{2} - \varphi \approx 90^\circ - 67{,}4^\circ = 22{,}6^\circ$, es decir, $\hat V_L = 80\,e^{j(\pi/2 - \varphi)}\ \text{V}$.</p><p><b>Por qué:</b> el voltaje sobre una inductancia pura siempre adelanta $90^\circ$ ($\pi/2$) respecto a la corriente.</p></li>
+          <li><span class="rl">Paso 4 · Frecuencia de resonancia, $I_{\max}$ y potencia media (parte c, 1,5 pts.)</span><p class="do"><b>Qué hago:</b> la amplitud de corriente es máxima cuando la parte imaginaria de $Z_{\text{eq}}$ se anula:
+          $2\omega_0 L = \dfrac{1}{\omega_0 C} \Rightarrow \omega_0 = \dfrac{1}{\sqrt{2LC}} = \dfrac{1}{\sqrt{2\,(0{,}040)\,(1{,}25\times10^{-5})}} = \dfrac{1}{\sqrt{10^{-6}}} = 1000\ \text{rad/s}$.<br>
+          En resonancia, $Z_{\text{eq}}(\omega_0) = 2R = 50\ \Omega$, así que:
+          $I_{\max} = \dfrac{V_0}{2R} = \dfrac{130}{50} = 2{,}6\ \text{A}$.<br>
+          Potencia media en resonancia ($\varphi = 0$): $\langle P\rangle(\omega_0) = \dfrac{1}{2}V_0 I_{\max} = \dfrac{1}{2}(130)(2{,}6) = 169\ \text{W}$ (o $\tfrac12 I_{\max}^2(2R) = 169\ \text{W}$).<br>
+          A $\omega = 2000\ \text{rad/s}$: $\langle P\rangle = \dfrac{1}{2}I_0^2(2R) = \dfrac{1}{2}(1{,}0)^2(50) = 25\ \text{W}$ (equivale a $\tfrac12(130)(1{,}0)(5/13) = 25\ \text{W}$). En resonancia se disipa $169/25 = 6{,}76$ veces más potencia.</p><p><b>Por qué:</b> $I_0^2 \propto 1/|Z_{\text{eq}}|^2$; como $|Z|$ cae de $130\ \Omega$ a $50\ \Omega$, la potencia sube por $(13/5)^2 = 169/25$.</p></li>
+          <li><span class="rl">Paso 5 · EDO de $q(t)$ y régimen homogéneo (parte d, inciso nuevo, 1 pto.)</span><p class="do"><b>Qué hago:</b> recorriendo la malla con $i = \dot q$ y $di/dt = \ddot q$:
+          $2L\,\ddot q + 2R\,\dot q + \dfrac{1}{C}\,q = V_0\cos(\omega t)$.
+          Dividiendo por $L_{\text{tot}} = 2L$:
+          $\ddot q + 2\gamma\,\dot q + \omega_0^2\,q = \dfrac{V_0}{2L}\cos(\omega t)$,
+          donde $\gamma = \dfrac{2R}{2(2L)} = \dfrac{R}{2L} = \dfrac{25}{0{,}080} = 312{,}5\ \text{s}^{-1}$ y $\omega_0 = \dfrac{1}{\sqrt{2LC}} = 1000\ \text{rad/s}$.<br>
+          Como $\gamma = 312{,}5\ \text{s}^{-1} \lt \omega_0 = 1000\ \text{rad/s}$, el sistema es <b>subamortiguado</b> (su transitorio oscila antes de decaer al régimen estacionario de b).</p><p><b>Por qué:</b> el factor $2$ en $R_{\text{tot}} = 2R$ y en $L_{\text{tot}} = 2L$ se cancela en $\gamma = R_{\text{tot}}/(2L_{\text{tot}}) = R/(2L)$, pero aparece en $\omega_0 = 1/\sqrt{2LC}$.</p></li>
+          <li class="final">$$\boxed{Z_{\text{eq}} = 2R + j\left(2\omega L - \frac{1}{\omega C}\right) = 50 + j120\ \Omega = 130\,e^{j\varphi}\ \Omega,\quad \varphi = \arctan\!\left(\frac{12}{5}\right) \approx 67{,}4^\circ}$$ $$\boxed{\hat I = \frac{5 - j12}{13}\ \text{A} = 1{,}0\,e^{-j\varphi}\ \text{A},\quad i(t) = 1{,}0\cos(2000\,t - \varphi)\ \text{A};\qquad \hat V_L = \frac{960 + j400}{13}\ \text{V} = 80\,e^{j(\pi/2 - \varphi)}\ \text{V}}$$ $$\boxed{\omega_0 = \frac{1}{\sqrt{2LC}} = 1000\ \text{rad/s},\quad I_{\max} = 2{,}6\ \text{A},\quad \langle P\rangle(\omega_0) = 169\ \text{W}\ \text{vs.}\ \langle P\rangle(2000) = 25\ \text{W}}$$ $$\boxed{2L\ddot q + 2R\dot q + \frac{1}{C}q = V_0\cos\omega t,\quad \gamma = \frac{R}{2L} = 312{,}5\ \text{s}^{-1} \lt \omega_0 = 1000\ \text{rad/s}\ \Rightarrow\ \text{subamortiguado}}$$</li>
+          <li class="check"><b>Verificación:</b> unidades: $[\omega L] = \Omega$, $[1/(\omega C)] = \Omega$, $[R/(2L)] = \Omega/\text{H} = \text{s}^{-1}$. Balance fasorial de mallas: $\hat V_{2R} = 50\hat I = \frac{250 - j600}{13}\ \text{V}$, $\hat V_{2L} = 2\hat V_L = \frac{1920 + j800}{13}\ \text{V}$, $\hat V_C = -j40\hat I = \frac{-480 - j200}{13}\ \text{V}$; sumando, $\frac{250+1920-480}{13} + j\frac{-600+800-200}{13} = \frac{1690}{13} + j0 = 130\ \text{V} = \hat V$. Límite $\omega \to \omega_0$: $X_L(\omega_0) = 80\ \Omega = X_C(\omega_0)$, así que $\operatorname{Im}\{Z_{\text{eq}}\} = 0$.</li>
+        </ol>
+        <div class="ctrl"></div>
+      </div>
+      <div class="score-box" data-group="p4">
+        <div class="sb-head"><span>Puntaje P4</span><span class="sb-sub"></span></div>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 1a · Fórmula $Z_{\text{eq}} = 2R + j\left(2\omega L - \frac{1}{\omega C}\right)$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 1b · $Z_{\text{eq}} = 50 + j120\ \Omega$, $|Z_{\text{eq}}| = 130\ \Omega$ y $\varphi = \arctan(12/5)$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 2 · $\hat I = \frac{5 - j12}{13}\ \text{A} = 1{,}0\,e^{-j\varphi}\ \text{A}$ e $i(t)$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 3 · $\hat V_L = j\omega L\hat I = 80\,e^{j(\pi/2 - \varphi)}\ \text{V} = \frac{960 + j400}{13}\ \text{V}$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 4a · $\omega_0 = 1/\sqrt{2LC} = 1000\ \text{rad/s}$ e $I_{\max} = 2{,}6\ \text{A}$ (1 pto.)</label>
+        <label><input type="checkbox" class="pts" data-pts="0.5"> Paso 4b · $\langle P\rangle(\omega_0) = 169\ \text{W}$ vs. $\langle P\rangle(2000) = 25\ \text{W}$ (0,5 pts.)</label>
+        <label><input type="checkbox" class="pts" data-pts="1"> Paso 5 · EDO $2L\ddot q + 2R\dot q + q/C = V_0\cos\omega t$, $\gamma = 312{,}5\ \text{s}^{-1} \lt \omega_0$ (subamortiguado) (1 pto.)</label>
+      </div>
+    </section>
+  </div>
+</section>

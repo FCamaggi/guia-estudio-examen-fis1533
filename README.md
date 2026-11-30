@@ -1,6 +1,6 @@
 # Guía de estudio · Examen FIS1533 Electricidad y Magnetismo (2026-2)
 
-Guía interactiva para preparar el examen final de FIS1533: 11 unidades autosuficientes (teoría, ejemplos resueltos, problemas de exámenes anteriores con pauta, errores típicos, práctica, autoevaluación y tarjeta de fórmulas), mapa del examen con formulario y notación, dos simulacros con autocorrección y simuladores interactivos de circuitos RL, RLC y fasores.
+Guía interactiva para preparar el examen final de FIS1533: 11 unidades autosuficientes (teoría, ejemplos resueltos, problemas de exámenes anteriores con pauta, errores típicos, práctica, autoevaluación y tarjeta de fórmulas), mapa del examen con formulario y notación, y doce simulacros de examen con cronómetro, pauta y autocorrección: diez en el formato 2026-2 (P1 o P2 a elección + P3 y P4 obligatorias), versionados de problemas que ya salieron en interrogaciones, exámenes y ayudantías, y dos en el formato 2026-1.
 
 **Ver la guía:** https://fcamaggi.github.io/guia-estudio-examen-fis1533/
 

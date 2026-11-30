@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" style="max-width:756px" role="img" aria-label="Esfera aislante de radio R con densidad beta sobre r, rodeada por dos cascarones conductores concéntricos; el externo puede conectarse a tierra con un interruptor">
+<style>
+  :root {
+    --surface: #ffffff; --ink: #142030; --muted: #566273; --line: #d8dee7;
+    --accent: #1f4fd1; --accent-soft: #e7edfc; --copper: #a85a18; --copper-soft: #f8eee4;
+    --font-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #151c26; --ink: #e5eaf1; --muted: #9aa6b6; --line: #29323f;
+      --accent: #84a6ff; --accent-soft: #1b2640; --copper: #e2a26b; --copper-soft: #2a2119;
+    }
+  }
+  svg { background: var(--surface); font-family: var(--font-body); }
+  .w { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wk { stroke: var(--ink); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .m { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+  .md { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+  .a { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ad { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .c { stroke: var(--copper); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .cd { stroke: var(--copper); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+  .fld { stroke: var(--muted); stroke-width: 1.3; opacity: .38; }
+  .fldl { stroke: var(--muted); stroke-width: 1.4; opacity: .6; fill: none; }
+  .af { fill: var(--accent); } .cf { fill: var(--copper); } .wf, .inkf, .wkf { fill: var(--ink); }
+  .mf, .mdf { fill: var(--muted); } .fldlf { fill: var(--muted); opacity: .6; }
+  .adf { fill: var(--accent); } .cdf { fill: var(--copper); }
+  .soft { fill: var(--accent-soft); } .csoft { fill: var(--copper-soft); } .paperf { fill: var(--surface); }
+  .nostroke { stroke: none; } .nofill { fill: none; }
+  .s, .sa, .sc { font: italic 17px "Times New Roman", "STIX Two Text", serif; fill: var(--ink); }
+  .sa { fill: var(--accent); } .sc { fill: var(--copper); }
+  .t { font: 12.5px var(--font-body); fill: var(--muted); }
+  .tb { font: 600 14px var(--font-body); fill: var(--ink); }
+  .tc { font: 600 13px var(--font-body); fill: var(--copper); }
+  .ta { font: 600 13px var(--font-body); fill: var(--accent); }
+  .tw { font: 700 13px var(--font-body); fill: var(--surface); }
+  .gl-ink, .gl-acc, .gl-cop, .gl-mut, .gl-srf { fill: none; stroke-width: 1.2; stroke-linecap: round; }
+  .gl-ink { stroke: var(--ink); } .gl-acc { stroke: var(--accent); } .gl-cop { stroke: var(--copper); }
+  .gl-mut { stroke: var(--muted); } .gl-srf { stroke: var(--surface); }
+  .glf-ink { fill: var(--ink); } .glf-acc { fill: var(--accent); } .glf-cop { fill: var(--copper); }
+  .glf-mut { fill: var(--muted); } .glf-srf { fill: var(--surface); }
+  .sb { font-size: 72%; }
+</style>
+<circle class="csoft w" cx="150" cy="140" r="124"/><circle class="paperf w" cx="150" cy="140" r="102"/><circle class="paperf w" cx="150" cy="140" r="102"/><circle class="soft w" cx="150" cy="140" r="72"/><circle class="paperf w" cx="150" cy="140" r="52"/><circle class="paperf w" cx="150" cy="140" r="52"/><circle class="csoft w" cx="150" cy="140" r="26"/><line class="m" x1="150" y1="140" x2="125.568" y2="148.893"/><line class="m" x1="150" y1="140" x2="110.166" y2="106.575"/><line class="m" x1="150" y1="140" x2="127.751" y2="71.5239"/><line class="m" x1="150" y1="140" x2="197.886" y2="49.9393"/><line class="m" x1="150" y1="140" x2="259.486" y2="81.7855"/><polyline class="w" points="150,264 150,278"/><line class="w" x1="180" y1="298" x2="180" y2="306"/><line class="w" x1="169" y1="306" x2="191" y2="306"/><line class="w" x1="173" y1="310" x2="187" y2="310"/><line class="w" x1="177" y1="314" x2="183" y2="314"/><circle class="inkf" cx="150" cy="140" r="2.6"/><circle class="inkf" cx="150" cy="264" r="3.6"/><line class="w" x1="150" y1="278" x2="168.4" y2="286.3"/><circle class="inkf" cx="180" cy="298" r="3.6"/><text class="s" x="121.568" y="162.893" text-anchor="end">R</text><text class="s" x="108.166" y="104.575" text-anchor="end">a₁</text><text class="s" x="127.751" y="65.5239" text-anchor="middle">a₂</text><text class="s" x="201.886" y="47.9393" text-anchor="start">b₁</text><text class="s" x="265.486" y="81.7855" text-anchor="start">b₂</text><text class="s" x="136" y="296" text-anchor="middle">S</text><text class="tc" x="318" y="50" text-anchor="start">r &lt; R: ρ(r) = β/r, carga total Q</text><text class="t" x="318" y="80" text-anchor="start">R &lt; r &lt; a₁: vacío</text><text class="ta" x="318" y="110" text-anchor="start">a₁ &lt; r &lt; a₂: conductor, carga neta −3Q</text><text class="t" x="318" y="140" text-anchor="start">a₂ &lt; r &lt; b₁: vacío</text><text class="tc" x="318" y="170" text-anchor="start">b₁ &lt; r &lt; b₂: conductor, carga neta +Q</text><text class="t" x="318" y="200" text-anchor="start">r &gt; b₂: vacío, V(∞) = 0</text><text class="t" x="318" y="236" text-anchor="start">S abierto en a)–d); en e) se</text><text class="t" x="318" y="254" text-anchor="start">cierra: cascarón externo a tierra</text></svg>

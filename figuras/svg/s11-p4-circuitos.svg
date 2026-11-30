@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" style="max-width:864px" role="img" aria-label="Izquierda: circuito LC con interruptor que desconecta la batería y conecta el condensador cargado al inductor. Derecha: fuente alterna en serie con L y con un paralelo de R y C">
+<style>
+  :root {
+    --surface: #ffffff; --ink: #142030; --muted: #566273; --line: #d8dee7;
+    --accent: #1f4fd1; --accent-soft: #e7edfc; --copper: #a85a18; --copper-soft: #f8eee4;
+    --font-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #151c26; --ink: #e5eaf1; --muted: #9aa6b6; --line: #29323f;
+      --accent: #84a6ff; --accent-soft: #1b2640; --copper: #e2a26b; --copper-soft: #2a2119;
+    }
+  }
+  svg { background: var(--surface); font-family: var(--font-body); }
+  .w { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wk { stroke: var(--ink); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .m { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+  .md { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+  .a { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ad { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .c { stroke: var(--copper); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .cd { stroke: var(--copper); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+  .fld { stroke: var(--muted); stroke-width: 1.3; opacity: .38; }
+  .fldl { stroke: var(--muted); stroke-width: 1.4; opacity: .6; fill: none; }
+  .af { fill: var(--accent); } .cf { fill: var(--copper); } .wf, .inkf, .wkf { fill: var(--ink); }
+  .mf, .mdf { fill: var(--muted); } .fldlf { fill: var(--muted); opacity: .6; }
+  .adf { fill: var(--accent); } .cdf { fill: var(--copper); }
+  .soft { fill: var(--accent-soft); } .csoft { fill: var(--copper-soft); } .paperf { fill: var(--surface); }
+  .nostroke { stroke: none; } .nofill { fill: none; }
+  .s, .sa, .sc { font: italic 17px "Times New Roman", "STIX Two Text", serif; fill: var(--ink); }
+  .sa { fill: var(--accent); } .sc { fill: var(--copper); }
+  .t { font: 12.5px var(--font-body); fill: var(--muted); }
+  .tb { font: 600 14px var(--font-body); fill: var(--ink); }
+  .tc { font: 600 13px var(--font-body); fill: var(--copper); }
+  .ta { font: 600 13px var(--font-body); fill: var(--accent); }
+  .tw { font: 700 13px var(--font-body); fill: var(--surface); }
+  .gl-ink, .gl-acc, .gl-cop, .gl-mut, .gl-srf { fill: none; stroke-width: 1.2; stroke-linecap: round; }
+  .gl-ink { stroke: var(--ink); } .gl-acc { stroke: var(--accent); } .gl-cop { stroke: var(--copper); }
+  .gl-mut { stroke: var(--muted); } .gl-srf { stroke: var(--surface); }
+  .glf-ink { fill: var(--ink); } .glf-acc { fill: var(--accent); } .glf-cop { fill: var(--copper); }
+  .glf-mut { fill: var(--muted); } .glf-srf { fill: var(--surface); }
+  .sb { font-size: 72%; }
+</style>
+<g transform="translate(40,50) rotate(90)"><line class="w" x1="0" y1="0" x2="71" y2="0"/><line class="w" x1="79" y1="0" x2="150" y2="0"/><line class="w" x1="71" y1="-15" x2="71" y2="15"/><line class="wk" x1="79" y1="-8" x2="79" y2="8"/></g><polyline class="w" points="40,50 118,50"/><g transform="translate(150,80) rotate(90)"><line class="w" x1="0" y1="0" x2="55" y2="0"/><line class="w" x1="65" y1="0" x2="120" y2="0"/><line class="w" x1="55" y1="-14" x2="55" y2="14"/><line class="w" x1="65" y1="-14" x2="65" y2="14"/></g><polyline class="w" points="182,50 262,50 262,70"/><g transform="translate(262,70) rotate(90)"><line class="w" x1="0" y1="0" x2="23" y2="0"/><path class="w" d="M 23 0 A 8 8 0 0 1 39 0 A 8 8 0 0 1 55 0 A 8 8 0 0 1 71 0 A 8 8 0 0 1 87 0"/><line class="w" x1="87" y1="0" x2="110" y2="0"/></g><polyline class="w" points="262,180 262,200 40,200"/><g transform="translate(360,200) rotate(-90)"><line class="w" x1="0" y1="0" x2="61" y2="0"/><line class="w" x1="89" y1="0" x2="150" y2="0"/><circle class="w paperf" cx="75" cy="0" r="14"/><path class="w" d="M 67.3 0 Q 71.15 -6.72 75 0 T 82.7 0"/></g><g transform="translate(360,50) rotate(0)"><line class="w" x1="0" y1="0" x2="27" y2="0"/><path class="w" d="M 27 0 A 7 7 0 0 1 41 0 A 7 7 0 0 1 55 0 A 7 7 0 0 1 69 0 A 7 7 0 0 1 83 0"/><line class="w" x1="83" y1="0" x2="110" y2="0"/></g><polyline class="w" points="470,50 600,50"/><g transform="translate(510,50) rotate(90)"><polyline class="w" points="0,0 53,0 56.7,8 64,-8 71.3,8 78.7,-8 86,8 93.3,-8 97,0 150,0"/></g><g transform="translate(600,50) rotate(90)"><line class="w" x1="0" y1="0" x2="70" y2="0"/><line class="w" x1="80" y1="0" x2="150" y2="0"/><line class="w" x1="70" y1="-14" x2="70" y2="14"/><line class="w" x1="80" y1="-14" x2="80" y2="14"/></g><polyline class="w" points="600,200 360,200"/><circle class="inkf" cx="118" cy="50" r="3.6"/><circle class="inkf" cx="182" cy="50" r="3.6"/><circle class="inkf" cx="150" cy="80" r="3.6"/><line class="w" x1="150" y1="80" x2="179.1" y2="52.7"/><line class="md" x1="150" y1="80" x2="120.9" y2="52.7"/><circle class="inkf" cx="510" cy="50" r="3.6"/><circle class="inkf" cx="510" cy="200" r="3.6"/><line class="a" x1="400" y1="218" x2="452.0" y2="218.0"/><polygon class="af" points="460,218 452.0,222.0 452.0,214.0"/><text class="tb" x="64" y="116" text-anchor="middle">+</text><text class="tb" x="64" y="142" text-anchor="middle">−</text><text class="s" x="18" y="130" text-anchor="end">V₀</text><text class="s" x="118" y="38" text-anchor="middle">a</text><text class="s" x="182" y="38" text-anchor="middle">b</text><text class="s" x="132" y="86" text-anchor="middle">S</text><text class="s" x="170" y="145" text-anchor="start">C</text><text class="tc" x="126" y="132" text-anchor="end">+q</text><text class="ta" x="126" y="162" text-anchor="end">−q</text><text class="s" x="282" y="130" text-anchor="start">L</text><text class="t" x="150" y="236" text-anchor="middle">(a) en t = 0, S pasa de a a b</text><text class="s" x="415" y="32" text-anchor="middle">L</text><text class="s" x="494" y="130" text-anchor="end">R</text><text class="s" x="620" y="130" text-anchor="start">C</text><text class="sa" x="430" y="237" text-anchor="middle">i(t)</text><text class="t" x="480" y="262" text-anchor="middle">(b) V(t) = V₀ cos ωt</text></svg>

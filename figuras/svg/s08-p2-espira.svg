@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" style="max-width:648px" role="img" aria-label="Espira formada por una semicircunferencia superior de radio b, una inferior de radio a y dos tramos rectos sobre el eje x, con corriente antihoraria y centro común P">
+<style>
+  :root {
+    --surface: #ffffff; --ink: #142030; --muted: #566273; --line: #d8dee7;
+    --accent: #1f4fd1; --accent-soft: #e7edfc; --copper: #a85a18; --copper-soft: #f8eee4;
+    --font-body: "Source Sans 3", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface: #151c26; --ink: #e5eaf1; --muted: #9aa6b6; --line: #29323f;
+      --accent: #84a6ff; --accent-soft: #1b2640; --copper: #e2a26b; --copper-soft: #2a2119;
+    }
+  }
+  svg { background: var(--surface); font-family: var(--font-body); }
+  .w { stroke: var(--ink); stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .wk { stroke: var(--ink); stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .m { stroke: var(--muted); stroke-width: 1.2; fill: none; }
+  .md { stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 4 4; fill: none; }
+  .a { stroke: var(--accent); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ad { stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 5 4; fill: none; }
+  .c { stroke: var(--copper); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .cd { stroke: var(--copper); stroke-width: 1.4; stroke-dasharray: 4 3; fill: none; }
+  .fld { stroke: var(--muted); stroke-width: 1.3; opacity: .38; }
+  .fldl { stroke: var(--muted); stroke-width: 1.4; opacity: .6; fill: none; }
+  .af { fill: var(--accent); } .cf { fill: var(--copper); } .wf, .inkf, .wkf { fill: var(--ink); }
+  .mf, .mdf { fill: var(--muted); } .fldlf { fill: var(--muted); opacity: .6; }
+  .adf { fill: var(--accent); } .cdf { fill: var(--copper); }
+  .soft { fill: var(--accent-soft); } .csoft { fill: var(--copper-soft); } .paperf { fill: var(--surface); }
+  .nostroke { stroke: none; } .nofill { fill: none; }
+  .s, .sa, .sc { font: italic 17px "Times New Roman", "STIX Two Text", serif; fill: var(--ink); }
+  .sa { fill: var(--accent); } .sc { fill: var(--copper); }
+  .t { font: 12.5px var(--font-body); fill: var(--muted); }
+  .tb { font: 600 14px var(--font-body); fill: var(--ink); }
+  .tc { font: 600 13px var(--font-body); fill: var(--copper); }
+  .ta { font: 600 13px var(--font-body); fill: var(--accent); }
+  .tw { font: 700 13px var(--font-body); fill: var(--surface); }
+  .gl-ink, .gl-acc, .gl-cop, .gl-mut, .gl-srf { fill: none; stroke-width: 1.2; stroke-linecap: round; }
+  .gl-ink { stroke: var(--ink); } .gl-acc { stroke: var(--accent); } .gl-cop { stroke: var(--copper); }
+  .gl-mut { stroke: var(--muted); } .gl-srf { stroke: var(--surface); }
+  .glf-ink { fill: var(--ink); } .glf-acc { fill: var(--accent); } .glf-cop { fill: var(--copper); }
+  .glf-mut { fill: var(--muted); } .glf-srf { fill: var(--surface); }
+  .sb { font-size: 72%; }
+</style>
+<line class="m" x1="50" y1="168" x2="200" y2="168"/><line class="m" x1="200" y1="283" x2="200" y2="168"/><path class="wk" d="M 310.0 168.0 A 110 110 0 0 0 90.0 168.0"/><path class="wk" d="M 145.0 168.0 A 55 55 0 0 0 255.0 168.0"/><line class="wk" x1="255" y1="168" x2="310" y2="168"/><line class="wk" x1="90" y1="168" x2="145" y2="168"/><line class="md" x1="200" y1="168" x2="267.723" y2="81.3188"/><line class="md" x1="200" y1="168" x2="231.547" y2="213.053"/><line class="m" x1="200" y1="168" x2="344.0" y2="168.0"/><polygon class="mf" points="350,168 344.0,171.0 344.0,165.0"/><line class="m" x1="200" y1="168" x2="200.0" y2="34.0"/><polygon class="mf" points="200,28 203.0,34.0 197.0,34.0"/><path class="a" d="M 238.0 51.0 A 123 123 0 0 0 169.6 48.5"/><polygon class="af" points="162.0,51.0 168.4,44.7 170.8,52.4"/><path class="a" d="M 176.7 231.9 A 68 68 0 0 0 215.7 234.6"/><polygon class="af" points="223.3,231.9 217.1,238.4 214.4,230.9"/><line class="a" x1="273" y1="159" x2="284.0" y2="159.0"/><polygon class="af" points="292,159 284.0,163.0 284.0,155.0"/><line class="a" x1="108" y1="159" x2="119.0" y2="159.0"/><polygon class="af" points="127,159 119.0,163.0 119.0,155.0"/><circle class="inkf" cx="200" cy="168" r="3.6"/><text class="s" x="360" y="173" text-anchor="middle">x</text><text class="s" x="200" y="20" text-anchor="middle">y</text><text class="sa" x="147.555" y="44.1943" text-anchor="middle">I</text><text class="s" x="190" y="188" text-anchor="end">P</text><text class="s" x="237.723" y="111.319" text-anchor="middle">b</text><text class="s" x="227.351" y="196.779" text-anchor="start">a</text><text class="t" x="470" y="40" text-anchor="end">ẑ sale de la hoja</text></svg>
