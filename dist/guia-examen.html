@@ -308,7 +308,8 @@ table.duo tbody th { font-family: var(--font-display); font-size: 0.875rem; colo
 .prob-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 10px 16px; background: var(--band); color: var(--band-ink); border: 0; }
 .tag { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--line-ink); background: var(--line-c); padding: 2px 8px; border-radius: 0; }
 .ptitle { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; color: var(--band-ink); }
-.src { font-family: var(--font-mono); font-size: 0.75rem; color: color-mix(in srgb, var(--band-ink) 72%, transparent); margin-left: auto; }
+.src { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.prob-head .src { color: color-mix(in srgb, var(--band-ink) 72%, transparent); margin-left: auto; }
 .prob > .stmt, .prob-grid, .prob .predict, .prob .reveal, .prob .ctrl { margin-left: 18px; margin-right: 18px; }
 .prob-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 14px; }
 .prob-grid .fig { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 0; position: sticky; top: 12px; }
@@ -368,7 +369,7 @@ table.duo tbody th { font-family: var(--font-display); font-size: 0.875rem; colo
 @media (max-width: 760px) {
   .prob-grid { grid-template-columns: 1fr; }
   .prob-grid .fig { position: static; }
-  .src { margin-left: 0; }
+  .prob-head .src { margin-left: 0; }
 }
 @media (max-width: 640px) {
   .reveal li:has(.rl) { grid-template-columns: 2.25rem minmax(0, 1fr); column-gap: 10px; padding: 12px 14px; }
