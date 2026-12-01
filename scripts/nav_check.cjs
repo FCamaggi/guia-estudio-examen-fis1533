@@ -32,7 +32,7 @@ const ok = (c, m) => { if (!c) failed = true; console.log((c ? "PASS " : "FAIL "
     visibleSubs: [...document.querySelectorAll(".toc a.sub")].filter(a => a.offsetParent).length,
   }));
   console.log(JSON.stringify(info));
-  ok(info.units === 1 && info.cur === "r01", "only r01 mounted at start");
+  ok(info.units === 1 && info.cur === "x00", "only x00 mounted at start");
   // TOC click to u03 -> top
   await page.evaluate(() => window.scrollTo(0, 2000));
   await page.click('.toc a.toc-u[data-unit="u03"]');

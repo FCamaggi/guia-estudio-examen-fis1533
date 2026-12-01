@@ -655,6 +655,87 @@ body:has(.sim-bar.running) .ai-panel { display: none; }
 }
 @media print { .ai-fab, .ai-panel { display: none !important; } .ai-picked, .ai-stuck { outline: 0; background: none; } }
 
+/* Express guide (unit x00): phone-first reading cards + immersive mode. */
+[data-unit="x00"], #x00 { --line-c: var(--copper); --line-ink: #ffffff; }
+
+#x00 .sec > p, #x00 .sec > ul { max-width: 62ch; }
+#x00 h3 { margin: 22px 0 8px; font-size: 1.0625rem; }
+
+/* Intro box with the immersive toggle */
+.xp-hero { border: 2px solid var(--ink); padding: 14px 16px; margin: 6px 0 18px; background: var(--surface); }
+.xp-hero p { margin: 0 0 10px; }
+.xp-imm-btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px;
+  font: 700 1rem var(--font-body); color: var(--band-ink); background: var(--band);
+  border: 0; border-radius: 0; cursor: pointer;
+}
+.xp-imm-btn:focus-visible, .xp-exit:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Section chips */
+.xp-index { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.xp-index a {
+  display: inline-block; padding: 6px 10px; min-height: 36px; line-height: 24px; font-size: 0.875rem; font-weight: 600;
+  border: 1px solid var(--line); color: var(--ink); text-decoration: none; background: var(--surface);
+}
+.xp-index a:hover { border-color: var(--ink); }
+
+/* Ordered flow: the exam question step by step */
+.xp-flow { list-style: none; counter-reset: xp; margin: 12px 0; padding: 0; }
+.xp-flow > li {
+  counter-increment: xp; position: relative; padding: 12px 14px 12px 52px; margin: 0 0 10px;
+  border: 1px solid var(--line); border-left: 4px solid var(--line-c); background: var(--surface); max-width: none;
+}
+.xp-flow > li::before {
+  content: counter(xp); position: absolute; left: 12px; top: 12px; width: 28px; height: 28px;
+  display: grid; place-items: center; font: 800 0.9375rem var(--font-mono);
+  background: var(--line-c); color: var(--line-ink);
+}
+.xp-flow > li > b:first-child { display: block; margin-bottom: 4px; }
+.xp-flow p { margin: 6px 0; }
+
+/* Formula card: what it is, where it comes from, how it is used */
+.xp-f { border: 1px solid color-mix(in srgb, var(--copper) 55%, transparent); background: var(--copper-soft); padding: 10px 14px; margin: 12px 0; }
+.xp-f-name { font-weight: 800; font-size: 0.9375rem; margin-bottom: 2px; }
+.xp-f dl { margin: 6px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; }
+.xp-f dt { font-weight: 700; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); padding-top: 2px; }
+.xp-f dd { margin: 0; min-width: 0; overflow-x: auto; }
+@media (max-width: 520px) {
+  .xp-f dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .xp-f dt { margin-top: 6px; }
+}
+
+/* Callouts */
+.xp-rule, .xp-trap, .xp-mem { padding: 10px 14px; margin: 12px 0; overflow-x: auto; }
+.xp-rule { border: 2px solid var(--accent); background: var(--accent-soft); }
+.xp-trap { border-left: 4px solid var(--bad); background: var(--bad-soft); }
+.xp-mem { border-left: 4px solid var(--ok); background: var(--ok-soft); }
+.xp-rule > b:first-child, .xp-trap > b:first-child, .xp-mem > b:first-child { display: block; margin-bottom: 4px; }
+
+/* Checklist */
+.xp-check { list-style: none; padding: 0; margin: 10px 0; }
+.xp-check li { position: relative; padding: 6px 0 6px 30px; border-bottom: 1px solid var(--line); max-width: none; }
+.xp-check li::before { content: ""; position: absolute; left: 2px; top: 9px; width: 16px; height: 16px; border: 2px solid var(--ink); }
+
+/* ---------- Immersive mode ---------- */
+.xp-exit, .xp-progress { display: none; }
+html.xp-immersive .topbar, html.xp-immersive .toc, html.xp-immersive .toc-scrim,
+html.xp-immersive .ai-fab, html.xp-immersive .ai-panel { display: none !important; }
+html.xp-immersive .layout { grid-template-columns: minmax(0, 1fr); }
+html.xp-immersive main { max-width: 46rem; margin: 0 auto; padding: 28px 18px 120px; }
+html.xp-immersive body { font-size: 1.0625rem; }
+html.xp-immersive .xp-hero .xp-imm-btn { display: none; }
+html.xp-immersive .xp-exit {
+  display: inline-flex; align-items: center; position: fixed; right: 10px; top: 10px; z-index: 60;
+  min-height: 40px; padding: 6px 12px; font: 700 0.875rem var(--font-body);
+  background: var(--band); color: var(--band-ink); border: 0; cursor: pointer; opacity: 0.85;
+}
+html.xp-immersive .xp-progress {
+  display: block; position: fixed; left: 0; top: 0; height: 4px; z-index: 61; width: 0;
+  background: var(--copper); transition: width 0.1s linear;
+}
+@media (prefers-reduced-motion: reduce) { html.xp-immersive .xp-progress { transition: none; } }
+@media print { .xp-imm-btn, .xp-exit, .xp-progress { display: none !important; } }
+
 </style>
 <script>
 window.MathJax = {
@@ -676,6 +757,21 @@ window.MathJax = {
 <div class="toc-search"><input type="search" id="toc-q" placeholder="Buscar sección…" aria-label="Buscar sección en todas las unidades" aria-controls="toc-nav" autocomplete="off">
 <p class="toc-empty" id="toc-empty" hidden>Sin resultados. Se buscan títulos de unidades y secciones; prueba con otra palabra.</p></div></div>
 <nav id="toc-nav" aria-label="Unidades y secciones">
+<div class="toc-block">★ Día del examen</div>
+<div class="toc-unit" data-unit="x00">
+<a class="toc-u" href="#x00" data-unit="x00"><span class="n">★</span>Guía exprés P3 y P4: fórmulas y flujo <span class="up" data-unit-progress="x00"></span></a>
+<a class="sub" href="#x00-uso">Cómo leer esta guía</a>
+<a class="sub" href="#x00-p3">P3 · Faraday-Lenz en 6 pasos</a>
+<a class="sub" href="#x00-p3-f">P3 · Fórmulas y de dónde salen</a>
+<a class="sub" href="#x00-p3-t">P3 · Trampas y checklist</a>
+<a class="sub" href="#x00-p4-trans">P4 · Transitorios RL, RC, LC y RLC</a>
+<a class="sub" href="#x00-edo">Cómo resolver las EDOs (RL → LC → RLC)</a>
+<a class="sub" href="#x00-p4-ca">P4 · Corriente alterna: Zeq, fasores y resonancia</a>
+<a class="sub" href="#x00-p4-t">P4 · Trampas y checklist</a>
+<a class="sub" href="#x00-datos">Qué hacer con cada dato</a>
+<a class="sub" href="#x00-memoria">Si se te olvida: cómo reconstruirla</a>
+<a class="sub" href="#x00-hoja">Hoja final: todo en una pantalla</a>
+</div>
 <div class="toc-block">0 · Antes de estudiar</div>
 <div class="toc-unit" data-unit="r01">
 <a class="toc-u" href="#r01" data-unit="r01"><span class="n">R</span>Mapa del examen, formulario y notación <span class="up" data-unit-progress="r01"></span></a>
@@ -945,6 +1041,658 @@ window.MathJax = {
 <div class="toc-scrim" hidden></div>
 <main id="top">
 <div id="unit-host" tabindex="-1"></div>
+<template id="tpl-x00" data-unit="x00">
+<section class="unit" id="x00" data-num="★" data-title="Guía exprés P3 y P4">
+  <header class="unit-head"><span class="unit-num">★</span><h1>Guía exprés P3 y P4</h1><span class="unit-weight">Lo que siempre se repite, en el orden en que se resuelve</span></header>
+
+<section class="sec" id="x00-uso" data-title="Cómo leer esta guía">
+  <h2>Cómo leer esta guía</h2>
+  <div class="xp-hero">
+    <p>Lectura rápida en el celular para recordar <b>qué es</b> cada fórmula, <b>de dónde sale</b> y en qué orden se aplica en P3 y P4.</p>
+    <p>Todo está escrito sin calculadora y con la notación del curso ($j^2=-1$ y fasores $\hat V, \hat I$). Si no tienes tiempo, lee solo la <b>Hoja final</b>.</p>
+    <button type="button" class="xp-imm-btn" data-immersive aria-pressed="false">Modo inmersivo</button>
+  </div>
+  <nav class="xp-index" aria-label="Secciones de la guía exprés">
+    <a href="#x00-p3">P3 en 6 pasos</a>
+    <a href="#x00-p3-f">P3 · Fórmulas</a>
+    <a href="#x00-p3-t">P3 · Trampas</a>
+    <a href="#x00-p4-trans">P4 · Transitorios</a>
+    <a href="#x00-edo">Resolver EDOs</a>
+    <a href="#x00-p4-ca">P4 · Alterna</a>
+    <a href="#x00-p4-t">P4 · Trampas</a>
+    <a href="#x00-datos">Qué hacer con cada dato</a>
+    <a href="#x00-memoria">Reconstruir fórmulas</a>
+    <a href="#x00-hoja">Hoja final</a>
+  </nav>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Pregunta</th><th>Qué entra</th><th>Tiempo sugerido</th></tr></thead>
+    <tbody>
+      <tr><td><b>P3 (obligatoria)</b></td><td>Inducción de Faraday–Lenz, flujo, fem, sentido, fuerza y velocidad.</td><td>~50 min</td></tr>
+      <tr><td><b>P4 (obligatoria)</b></td><td>Transitorios $RL, RC, LC, RLC$ (EDO) y análisis CA ($Z_{\text{eq}}$, fasores, resonancia).</td><td>~50 min</td></tr>
+      <tr><td><b>Examen completo</b></td><td>150 min en total, desarrollo a mano, sin calculadora ni formulario.</td><td>~50 min por pregunta</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="x00-p3" data-title="P3 · Faraday-Lenz en 6 pasos">
+  <h2>P3 · Faraday-Lenz en 6 pasos</h2>
+  <ol class="xp-flow">
+    <li>
+      <b>Campo $\vec B$ de la fuente</b>
+      <p>Identifica qué crea el campo: alambre infinito $B=\mu_0 I/(2\pi r)$, cable con $\vec J(r)$ variable ($I_{\text{enc}} = \int J(r)\,2\pi r\,\dd r$ y $B = \mu_0 I_{\text{enc}}/(2\pi r)$), solenoide largo $B=\mu_0 n I$ ($n = N/\ell$), toroide $B=\mu_0 N I/(2\pi r)$ o región uniforme.</p>
+      <p>Determina su dirección con la regla de la mano derecha (pulgar en la corriente del alambre o dedos en las espiras) y anota si entra o sale del plano.</p>
+    </li>
+    <li>
+      <b>Elegir la normal $\hat n$ del área</b>
+      <p>Declara una normal $\hat n$ perpendicular a la espira (conviene elegirla en el mismo sentido que $\vec B$ para que el flujo sea positivo).</p>
+      <p>Tu pulgar en $\hat n$ fija el sentido positivo de circulación (mano derecha): eso es lo que después decide el signo de $\varepsilon$.</p>
+    </li>
+    <li>
+      <b>Flujo magnético $\Phi_B = \int \vec B\cdot \dd\vec A$</b>
+      <p>Si $\vec B$ es uniforme en una espira plana, usa $\Phi_B = BA\cos\varphi$ ($\varphi$ desde la normal $\hat n$, no desde el plano) contando solo el área inmersa donde hay campo; completamente dentro de $\vec B$ uniforme, $\Phi_B$ es constante ($\varepsilon = 0$).</p>
+      <p>Caso estrella (espira rectangular de lado $a$ paralelo a un alambre, entre $r_1$ y $r_2$): corta en franjas $\dd A = a\,\dd r$ donde $B(r)$ es constante e integra:</p>
+      $$\Phi_B = \frac{\mu_0 I a}{2\pi}\ln\frac{r_2}{r_1}$$
+    </li>
+    <li>
+      <b>Fem inducida $\varepsilon = -N\,\dd\Phi_B/\dd t$</b>
+      <p>Identifica <b>qué varía con el tiempo</b>: el campo $B(t)$, el área o posición $x(t)$ (usa regla de la cadena $\frac{\dd\Phi_B}{\dd t}=\frac{\dd\Phi_B}{\dd x}\frac{\dd x}{\dd t}$ con $\frac{\dd x}{\dd t}=v$) o el ángulo ($\Phi_B=BA\cos\omega t$).</p>
+      <p>Si el campo y el área cambian a la vez, deriva el producto $\Phi_B(t)=B(t)A(t)$ completo.</p>
+    </li>
+    <li>
+      <b>Corriente $I = |\varepsilon|/R$ y sentido por Lenz</b>
+      <p>La corriente inducida crea un campo propio $\vec B_{\text{ind}}$ que se opone al <b>cambio</b> del flujo: si la magnitud del flujo aumenta, $\vec B_{\text{ind}}$ apunta contra $\vec B$ externo; si disminuye, apunta a favor.</p>
+      <p>Comprueba coherencia: con la normal $\hat n$ declarada, $\varepsilon \gt 0$ da circulación positiva (mano derecha en torno a $\hat n$) y $\varepsilon \lt 0$ la contraria.</p>
+    </li>
+    <li>
+      <b>Lo mecánico: fuerza, potencia y velocidad</b>
+      <p>Calcula $\vec F = I\int \dd\vec\ell\times\vec B$ (ciclo $\hat x\to\hat y\to\hat z\to\hat x$: a favor $+$, al revés $-$): siempre frena el movimiento (para $v$ constante, $\vec F_{\text{ext}} = -\vec F_B$ apunta a favor de $\vec v$). Frente a un alambre, los lados paralelos dan fuerzas opuestas y la neta es $I_{\text{esp}} a\,[B(r_1) - B(r_2)]$.</p>
+      <p>Verifica energía: la potencia de frenado $F_B v$ iguala a la disipada $\varepsilon^2/R = I^2R$ (y a $v$ constante o terminal, $F_{\text{ext}}v = I^2R$). En caída o frenado libre, plantea Newton para hallar $v(t)$ o $v_{\text{term}}$.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec" id="x00-p3-f" data-title="P3 · Fórmulas y de dónde salen">
+  <h2>P3 · Fórmulas y de dónde salen</h2>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Ley de Faraday</div>
+    $$\varepsilon = -N\,\frac{\dd\Phi_B}{\dd t}$$
+    <dl>
+      <dt>Qué es</dt><dd>Fem inducida ($\text{V}$) en una bobina de $N$ vueltas cuando cambia el flujo por vuelta $\Phi_B$ ($\text{Wb}$).</dd>
+      <dt>Sale de</dt><dd>Ley experimental de inducción; el signo menos expresa la conservación de la energía (Lenz).</dd>
+      <dt>Se usa</dt><dd>Siempre que cambie $\Phi_B(t)$, ya sea por variar $B$, el área o la orientación.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Fem de movimiento</div>
+    $$|\varepsilon| = B\ell v$$
+    $$\varepsilon = \oint(\vec v\times\vec B)\cdot\dd\vec\ell$$
+    <dl>
+      <dt>Qué es</dt><dd>Fem inducida en un tramo conductor recto de largo $\ell$ que se mueve con rapidez $v$.</dd>
+      <dt>Sale de</dt><dd>Derivar $\Phi_B = B\ell x$ respecto a $t$ ($\dot x = v$), o integrar la fuerza magnética por carga $\vec v\times\vec B$.</dd>
+      <dt>Se usa</dt><dd>Barra deslizante sobre rieles o lado de espira que entra/sale con $\vec v\perp\vec B\perp\vec\ell$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Generador (espira que gira)</div>
+    $$\varepsilon(t) = NBA\omega\sin(\omega t)$$
+    $$\varepsilon_{\text{máx}} = NBA\omega$$
+    <dl>
+      <dt>Qué es</dt><dd>Fem sinusoidal en una bobina de área $A$ y $N$ vueltas que gira a velocidad angular $\omega = 2\pi f$.</dd>
+      <dt>Sale de</dt><dd>Derivar $\Phi_B(t) = BA\cos(\omega t)$ (con $\varphi(0)=0$) usando la ley de Faraday $\varepsilon = -N\,\dd\Phi_B/\dd t$.</dd>
+      <dt>Se usa</dt><dd>Bobina rotando en $\vec B$ uniforme con eje perpendicular al campo; fem máxima cuando $\Phi_B=0$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Barra en rieles: corriente, fuerza y potencia</div>
+    $$I = \frac{B\ell v}{R}$$
+    $$F_B = \frac{B^2\ell^2 v}{R}$$
+    $$P = F_B v = \frac{\varepsilon^2}{R} = I^2 R$$
+    <dl>
+      <dt>Qué es</dt><dd>Corriente inducida, fuerza magnética de frenado y potencia disipada en la resistencia $R$.</dd>
+      <dt>Sale de</dt><dd>Ley de Ohm $I = |\varepsilon|/R$ y fuerza sobre un tramo recto $F_B = I\ell B$ con $|\varepsilon| = B\ell v$.</dd>
+      <dt>Se usa</dt><dd>Hallar la fuerza externa $F_{\text{ext}} = F_B$ para mantener $v$ constante y comprobar balance de potencia.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Frenado magnético y velocidad terminal</div>
+    $$v_{\text{term}} = \frac{mgR}{B^2\ell^2}$$
+    $$\tau = \frac{mR}{B^2\ell^2}$$
+    $$v(t) = v_{\text{term}}\left(1 - e^{-t/\tau}\right)$$
+    $$v_{\text{libre}}(t) = v_0\,e^{-t/\tau}$$
+    <dl>
+      <dt>Qué es</dt><dd>Velocidad límite bajo fuerza constante ($mg$) y evolución exponencial de la rapidez (para $v(t)$ con $v(0)=0$).</dd>
+      <dt>Sale de</dt><dd>Newton: $m\dot v = mg - \frac{B^2\ell^2}{R}v$ ($\dot v = 0$ da $v_{\text{term}}$, y $\dot v = g - v/\tau$ fija $\tau$; en frenado libre quita $mg$).</dd>
+      <dt>Se usa</dt><dd>Solo si $F_B = \frac{B^2\ell^2}{R}v$ (rieles o espira entrando a $\vec B$ uniforme); con $\vec B(z)$ no uniforme, iguala la fuerza neta real $F_{B,\text{neta}}(v) = mg$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Campo eléctrico inducido</div>
+    $$\oint \vec E\cdot\dd\vec\ell = -\frac{\dd\Phi_B}{\dd t}$$
+    $$E_{\text{int}} = \frac{r}{2}\left|\frac{\dd B}{\dd t}\right|\quad(r\lt b)$$
+    $$E_{\text{ext}} = \frac{b^2}{2r}\left|\frac{\dd B}{\dd t}\right|\quad(r\gt b)$$
+    <dl>
+      <dt>Qué es</dt><dd>Campo eléctrico no conservativo creado por un $\vec B(t)$ en una región cilíndrica de radio $b$.</dd>
+      <dt>Sale de</dt><dd>Aplicar Faraday a una circunferencia coaxial de radio $r$: $E(2\pi r) = \pi r^2|\dot B|$ dentro y $\pi b^2|\dot B|$ fuera.</dd>
+      <dt>Se usa</dt><dd>Solenoide largo con corriente variable; la dirección de $\vec E$ es tangente y sigue la regla de Lenz.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Inductancia mutua</div>
+    $$M = \frac{N_2\Phi_{21}}{I_1}$$
+    $$\varepsilon_2 = -M\frac{\dd I_1}{\dd t}$$
+    $$M_{\text{al-esp}} = \frac{\mu_0 a}{2\pi}\ln\frac{r_2}{r_1}$$
+    $$M_{\text{sol}} = \frac{\mu_0 N_1 N_2 \pi r_1^2}{\ell}$$
+    <dl>
+      <dt>Qué es</dt><dd>Acoplamiento geométrico $M$ ($\text{H}$) y fem en el circuito 2; $M_{\text{al-esp}}$ para lado $a$ paralelo entre $r_1$ y $r_2$, $M_{\text{sol}}$ para solenoides concéntricos ($r_1 \lt r_2$).</dd>
+      <dt>Sale de</dt><dd>Como $\Phi_{21}\propto I_1$, $M$ cancela $I_1$; deriva $N_2\Phi_{21}=MI_1$ para $\varepsilon_2$. En solenoides, el campo de $I_1$ solo ocupa el área interior $\pi r_1^2$ (no $\pi r_2^2$).</dd>
+      <dt>Se usa</dt><dd>Alambre con espira coplanar o dos solenoides concéntricos; si $I_1$ o $I_2$ aparece en $M$, falta simplificar.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Disco de Faraday</div>
+    $$|\varepsilon| = \frac{1}{2}B\omega R^2$$
+    <dl>
+      <dt>Qué es</dt><dd>Fem entre el centro y el borde de un disco conductor de radio $R$ que gira a $\omega$ en $\vec B$ axial.</dd>
+      <dt>Sale de</dt><dd>Integrar $vB\,\dd r$ de $0$ a $R$ con $v = \omega r$ (cada tramo radial corta líneas de campo).</dd>
+      <dt>Se usa</dt><dd>Discos o barras que giran respecto a un extremo; la mano derecha en $\vec v\times\vec B$ da qué punto queda a mayor potencial.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="x00-p3-t" data-title="P3 · Trampas y checklist">
+  <h2>P3 · Trampas y checklist</h2>
+  <div class="xp-trap"><b>Trampa · Olvidar el número de vueltas $N$</b>En bobinas (con $R$ total fija), $\varepsilon = -N\,\dd\Phi_B/\dd t$. La corriente se multiplica por $N$ y la fuerza magnética $F = N I \ell B$ termina proporcional a $N^2$.</div>
+  <div class="xp-trap"><b>Trampa · Usar $B$ del centro cuando el campo varía</b>Frente a un alambre o en $\vec B(z)$, no multipliques $B_{\text{centro}}\cdot A$. Integra el flujo en franjas donde $B$ sea constante.</div>
+  <div class="xp-trap"><b>Trampa · Espira completa dentro de $\vec B$ uniforme</b>Si toda la espira se traslada dentro de un $\vec B$ uniforme, $\Phi_B = BA$ no cambia y $\varepsilon = 0$ (las fem de los lados opuestos se cancelan). Solo induce al entrar o salir, usando el área inmersa.</div>
+  <div class="xp-trap"><b>Trampa · Confiar en un signo suelto en vez de Lenz</b>El signo de $\varepsilon$ solo tiene sentido respecto a la normal $\hat n$ que declaraste. Decide siempre el sentido físico de $I$ con Lenz y verifica que coincida con tu normal.</div>
+  <div class="xp-trap"><b>Trampa · Ángulo con el plano vs ángulo con la normal</b>$\Phi_B = BA\cos\varphi$ usa el ángulo $\varphi$ con la normal $\hat n$. Si te dan el ángulo $\theta$ con el plano, usa $\varphi = 90^\circ - \theta$ ($\cos\varphi = \sin\theta$).</div>
+  <div class="xp-trap"><b>Trampa · Lados perpendiculares al alambre en la fuerza</b>En una espira rectangular junto a un alambre, los dos lados perpendiculares al alambre sienten fuerzas iguales y opuestas que se anulan; la fuerza neta es solo la resta de los dos lados paralelos.</div>
+  <div class="xp-trap"><b>Trampa · Espira alejándose y derivada del logaritmo</b>Si la espira se mueve a velocidad $v$, $r(t) = r_0 + vt$ y $r_2 = r + w$, así que $\Phi_B$ depende de $t$ dentro del $\ln$. Al derivar: $\frac{\dd}{\dd r}\ln\frac{r+w}{r} = \frac{1}{r+w} - \frac{1}{r} = -\frac{w}{r(r+w)}$.</div>
+
+  <h3>Checklist de respuesta completa en P3</h3>
+  <ul class="xp-check">
+    <li>Campo $\vec B$ de la fuente con magnitud y dirección explícitas.</li>
+    <li>Vector normal $\hat n$ elegido y declarado al inicio.</li>
+    <li>Flujo $\Phi_B(t)$ explícito (integrado si $B$ varía con la posición).</li>
+    <li>Fem $\varepsilon(t)$ obtenida derivando respecto a $t$ (con regla de la cadena si hay movimiento).</li>
+    <li>Corriente $I = |\varepsilon|/R$ y su sentido dibujado y justificado por ley de Lenz.</li>
+    <li>Fuerza magnética $\vec F$ con dirección en los tramos activos y fuerza neta o externa (a favor de $\vec v$ si $v$ es constante).</li>
+    <li>Potencia disipada $P$ o ecuación de movimiento / velocidad terminal $v_{\text{term}}$ si se pide.</li>
+    <li>Verificación rápida de unidades ($\text{T}\cdot\text{m}^2/\text{s}=\text{V}$) y caso límite ($v=0$ o $w\ll r$).</li>
+  </ul>
+</section>
+
+<section class="sec" id="x00-p4-trans" data-title="P4 · Transitorios RL, RC, LC y RLC">
+  <h2>P4 · Transitorios RL, RC, LC y RLC</h2>
+  <div class="xp-rule">
+    <b>Las dos reglas que resuelven t = 0⁺ y t → ∞</b>
+    <p><b>Inductor ($L$):</b> su corriente no salta ($i_L(0^+)=i_L(0^-)$): si era $0$, en $t=0^+$ actúa como <b>circuito abierto</b>. En $t\to\infty$ en DC con $R$ ($\dd i_L/\dd t = 0$) es un <b>cable ideal</b>.</p>
+    <p><b>Capacitor ($C$):</b> su voltaje no salta ($v_C(0^+)=v_C(0^-)$): si estaba descargado, en $t=0^+$ actúa como <b>cable</b>. En $t\to\infty$ en DC con $R$ ($i_C = 0$) es <b>circuito abierto</b>; en una malla $LC$ sin $R$ oscila sin régimen permanente.</p>
+  </div>
+
+  <ol class="xp-flow">
+    <li>
+      <b>Analizar el circuito en $t \lt 0$</b>
+      <p>Supón régimen permanente antes de conmutar: reemplaza inductores por cables y capacitores por abiertos para hallar $i_L(0^-)$ y $q(0^-)$ o $v_C(0^-)$.</p>
+    </li>
+    <li>
+      <b>Evaluar $t = 0^+$ con las reglas</b>
+      <p>Impón $i_L(0^+) = i_L(0^-)$ y $v_C(0^+) = v_C(0^-)$. Resuelve el circuito resistivo resultante para obtener corrientes, voltajes y pendientes iniciales.</p>
+    </li>
+    <li>
+      <b>Evaluar $t \to \infty$ (régimen final)</b>
+      <p>Tras conmutar el interruptor (si hay $R$ y fuente DC), pon cada $L$ como cable y cada $C$ como circuito abierto para hallar el valor estacionario $x_\infty$ (si $L$ queda en paralelo con una resistencia, ese cable la puentea y su corriente final es $0$); en $LC$ ideal no existe régimen final.</p>
+    </li>
+    <li>
+      <b>Calcular $\tau$ con la $R_{\text{eq}}$ que ve el elemento</b>
+      <p>Apaga las fuentes (fuentes de voltaje en corto, fuentes de corriente abiertas) en el circuito post-conmutación y calcula $R_{\text{eq}}$ desde los terminales de $L$ o $C$: $\tau = L/R_{\text{eq}}$ o $\tau = R_{\text{eq}}C$.</p>
+    </li>
+    <li>
+      <b>Escribir la receta (o la EDO de 2.º orden)</b>
+      <p>Si solo hay un $L$ o un $C$, aplica directo la receta de 1.er orden. Si quedan $L$ y $C$ acoplados en la misma malla, plantea Kirchhoff para la EDO de 2.º orden.</p>
+    </li>
+  </ol>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Receta universal de 1.er orden</div>
+    $$x(t) = x_\infty + (x_0 - x_\infty)e^{-t/\tau}$$
+    <dl>
+      <dt>Qué es</dt><dd>Solución exacta de cualquier circuito $RL$ o $RC$ de primer orden entre $x_0 = x(0^+)$ y $x_\infty = x(\infty)$.</dd>
+      <dt>Sale de</dt><dd>Probar $x = A + Be^{-t/\tau}$ en $\tau\,\dot x + x = x_\infty$: $t\to\infty$ fija $A = x_\infty$ y $t = 0^+$ fija $B = x_0 - x_\infty$.</dd>
+      <dt>Se usa</dt><dd>Vale para cualquier corriente o voltaje de 1.er orden ($i, q, v_C, v_L$) con $x_0 = x(0^+)$. Al revés, si te dan $A + Be^{-t/\tau}$, lees por inspección $x_\infty = A$, $x_0 = A+B$ y $\tau$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Casos clásicos RL y RC</div>
+    $$i_{\text{crec}}(t) = \frac{\varepsilon}{R}\left(1 - e^{-Rt/L}\right)$$
+    $$i_{\text{dec}}(t) = I_0\,e^{-Rt/L}$$
+    $$q_{\text{carga}}(t) = C\varepsilon\left(1 - e^{-t/(RC)}\right)$$
+    $$i_{\text{carga}}(t) = \frac{\varepsilon}{R}\,e^{-t/(RC)}$$
+    $$q_{\text{desc}}(t) = Q_0\,e^{-t/(RC)}$$
+    <dl>
+      <dt>Qué es</dt><dd>Carga y descarga estándar de un inductor ($\tau = L/R$) o capacitor ($\tau = RC$).</dd>
+      <dt>Sale de</dt><dd>Aplicar la receta universal con $x_0 = 0$ o $x_\infty = 0$.</dd>
+      <dt>Se usa</dt><dd>Mallas simples; en redes con varias resistencias reemplaza $R$ por $R_{\text{eq}}$ vista desde $L$ o $C$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Kirchhoff con inductor y EDO RL</div>
+    $$V_{ab} = L\frac{\dd i}{\dd t}$$
+    $$\varepsilon_L = -L\frac{\dd i}{\dd t}$$
+    $$\varepsilon - iR - L\dot i = 0$$
+    <dl>
+      <dt>Qué es</dt><dd>Caída de potencial $V_{ab} = V_a - V_b$ al cruzar $L$ en el sentido de $i$, y ecuación de malla $RL$.</dd>
+      <dt>Sale de</dt><dd>Faraday sobre el flujo propio ($N\Phi_B = Li \implies \varepsilon_L = -L\dot i$) más regla de mallas; al cruzar $L$ en el sentido de $i$, el potencial cae $+L\dot i$.</dd>
+      <dt>Se usa</dt><dd>Escribir la EDO de mallas con inductores y hallar $\dd i/\dd t$ inicial en $t=0^+$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Energía almacenada y densidad</div>
+    $$U_B = \frac{1}{2}Li^2$$
+    $$u_B = \frac{B^2}{2\mu_0}$$
+    $$U_E = \frac{q^2}{2C} = \frac{1}{2}C v_C^2$$
+    <dl>
+      <dt>Qué es</dt><dd>Energía en el campo magnético de $L$, densidad volumétrica $u_B$ ($\text{J/m}^3$) y energía eléctrica en $C$.</dd>
+      <dt>Sale de</dt><dd>Integrar $P = Li\dot i$ para $U_B$ (evaluar en toroide/solenoide da $u_B$); integrar $(q/C)\,\dd q$ para $U_E$.</dd>
+      <dt>Se usa</dt><dd>Balances de energía tras conmutar y cálculo de $L$ integrando $u_B$ sobre todo el volumen.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Autoinductancia por flujo o energía</div>
+    $$L = \frac{N\Phi_B}{I}$$
+    $$L_{\text{sol}} = \frac{\mu_0 N^2 A}{\ell}$$
+    $$L_{\text{tor}} = \frac{\mu_0 N^2 h}{2\pi}\ln\frac{b}{a}$$
+    $$\frac{L_{\text{coax}}}{\ell} = \frac{\mu_0}{2\pi}\ln\frac{b}{a}$$
+    <dl>
+      <dt>Qué es</dt><dd>Autoinductancia ($\text{H}$) general, de solenoide largo (sección $A$, largo $\ell$), toroide rectangular ($a\lt r\lt b$, alto $h$) y coaxial por largo (radios $a\lt b$).</dd>
+      <dt>Sale de</dt><dd>Calcular $B$ por Ampère, integrar $\Phi_B$ y dividir $N\Phi_B/I$ (o despejar de $U_B = \frac{1}{2}LI^2 = \int u_B\,\dd\mathcal{V}$).</dd>
+      <dt>Se usa</dt><dd>Cuando el problema parte hallando $L$ desde la geometría antes de conectarlo a un circuito.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Circuito LC ideal</div>
+    $$L\ddot q + \frac{q}{C} = 0$$
+    $$\omega_0 = \frac{1}{\sqrt{LC}}$$
+    $$q(t) = Q_{\text{máx}}\cos(\omega_0 t + \phi)$$
+    $$I_{\text{máx}} = \omega_0 Q_{\text{máx}}$$
+    <dl>
+      <dt>Qué es</dt><dd>Oscilador armónico eléctrico sin resistencia: la energía va y vuelve entre $C$ y $L$ sin disiparse.</dd>
+      <dt>Sale de</dt><dd>Kirchhoff $L\dot i + q/C = 0$ con $i = \dot q$ (vale igual para $i(t)$: $A\cos\omega_0 t + B\sin\omega_0 t$); las amplitudes salen de $\frac{Q_{\text{máx}}^2}{2C} = \frac{1}{2}CV_{C,\text{máx}}^2 = \frac{1}{2}LI_{\text{máx}}^2$.</dd>
+      <dt>Se usa</dt><dd>Al conmutar hacia una malla sin $R$: si parte con $i(0)=I_0$ y $q(0)=0$, resulta $i(t) = I_0\cos\omega_0 t$ y $V_{C,\text{máx}} = I_0\sqrt{L/C}$. Justifica que no existe régimen estacionario.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Circuito RLC serie e identificación de parámetros</div>
+    $$L\ddot q + R\dot q + \frac{q}{C} = \varepsilon(t)$$
+    $$L\ddot i + R\dot i + \frac{i}{C} = \dot\varepsilon(t)$$
+    $$\ddot q + 2\gamma\dot q + \omega_0^2 q = \frac{\varepsilon(t)}{L}$$
+    $$\gamma = \frac{R}{2L}$$
+    $$\omega_0^2 = \frac{1}{LC}$$
+    <dl>
+      <dt>Qué es</dt><dd>EDO de segundo orden con tasa de amortiguamiento $\gamma$ ($\text{s}^{-1}$) y frecuencia natural $\omega_0$ ($\text{rad/s}$).</dd>
+      <dt>Sale de</dt><dd>Sumar caídas $L\ddot q + R\dot q + q/C = \varepsilon(t)$ y dividir por $L$; derivar una vez da la EDO de $i(t)$ (deriva también la fuente $\varepsilon(t)$).</dd>
+      <dt>Se usa</dt><dd>Normaliza dividiendo por el coeficiente de $\ddot q$ o $\ddot i$ (con varios $L, R, C$ en serie, usa sus equivalentes) para leer $2\gamma$ y $\omega_0^2$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-mem">
+    <b>Identificación rápida y regímenes del RLC libre ($\varepsilon=0$)</b>
+    <p><b>De dónde salen:</b> prueba $e^{\lambda t}$ en la homogénea: $\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0 \implies \lambda = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$.</p>
+    <p><b>Ejemplo numérico:</b> si la EDO normalizada es $\ddot q + 60\dot q + 2500 q = 0$, comparas directo: $2\gamma = 60 \implies \gamma = 30\,\text{s}^{-1}$, $\omega_0^2 = 2500 \implies \omega_0 = 50\,\text{rad/s}$ y $\omega_d = \sqrt{2500 - 900} = 40\,\text{rad/s}$.</p>
+    <p><b>Subamortiguado ($\gamma \lt \omega_0$, es decir $R \lt 2\sqrt{L/C}$):</b> $q(t) = A e^{-\gamma t}\cos(\omega_d t + \phi)$ con $\omega_d = \sqrt{\omega_0^2 - \gamma^2}$.</p>
+    <p><b>Crítico ($\gamma = \omega_0$, $R = R_{\text{crít}} = 2\sqrt{L/C}$):</b> $q(t) = (A + Bt)e^{-\gamma t}$ (retorno más rápido sin oscilar).</p>
+    <p><b>Sobreamortiguado ($\gamma \gt \omega_0$, $R \gt 2\sqrt{L/C}$):</b> $q(t) = A_1 e^{\lambda_1 t} + A_2 e^{\lambda_2 t}$ con $\lambda_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$.</p>
+    <p>Las constantes se fijan siempre con las condiciones iniciales $q(0)$ y $\dot q(0) = i(0)$.</p>
+  </div>
+</section>
+
+<section class="sec" id="x00-edo" data-title="Cómo resolver las EDOs (RL → LC → RLC)">
+  <h2>Cómo resolver las EDOs (RL → LC → RLC)</h2>
+  <div class="xp-rule">
+    <b>La escalera mental: más letras = más piezas, misma idea</b>
+    <p>Todas las soluciones nacen de probar $e^{\lambda t}$, porque es la única función que al derivarla reaparece igual ($\frac{\dd}{\dd t}e^{\lambda t} = \lambda e^{\lambda t}$). Con Euler ($e^{\pm j\omega t} = \cos\omega t \pm j\sin\omega t$), de ahí salen tanto las exponenciales como los senos y cosenos.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Circuito</th><th>Orden y física</th><th>Forma de la solución</th></tr></thead>
+      <tbody>
+        <tr><td><b>$RL$ o $RC$</b> (2 letras, con $R$)</td><td>1.er orden · $R$ frena, sin rebote</td><td>Exponencial simple $e^{-t/\tau}$ hacia $x_\infty$</td></tr>
+        <tr><td><b>$LC$</b> (2 letras, sin $R$)</td><td>2.º orden puro · $L \leftrightarrow C$ sin pérdida</td><td>Oscilación eterna $A\cos\omega_0 t + B\sin\omega_0 t$</td></tr>
+        <tr><td><b>$RLC$</b> (3 letras)</td><td>2.º orden combinado · rebote + freno</td><td>Exponencial $e^{-\gamma t}$ por oscilación (o dos exponenciales si $R$ es grande)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="xp-mem">
+    <b>Antes de resolver: pasar de Kirchhoff a una letra (y sacar $\dot i(0^+)$ sin resolver)</b>
+    <p><b>Todo en $q$:</b> reemplaza $i = \dot q$ y $\dot i = \ddot q$ en $L\dot i + Ri + q/C = \varepsilon(t)$ para obtener $L\ddot q + R\dot q + q/C = \varepsilon(t)$.</p>
+    <p><b>Todo en $i$:</b> deriva toda la malla respecto a $t$ y usa $\dot q = i$, obteniendo $L\ddot i + R\dot i + i/C = \dot\varepsilon(t)$.</p>
+    <p><b>Atajo para $\dot i_L(0^+)$:</b> no resuelvas la EDO; evalúa Kirchhoff en $t = 0^+$ usando $i_L(0^+)$ y $v_C(0^+)$, y despeja $\dot i_L(0^+) = v_L(0^+)/L$.</p>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Nivel 1 · 1.er orden ($RL$, $RC$ y frenado en P3)</div>
+    $$\dot x + \frac{x}{\tau} = \frac{x_\infty}{\tau}$$
+    $$u = x - x_\infty \implies \frac{\dd u}{u} = -\frac{\dd t}{\tau}$$
+    $$x(t) = x_\infty + (x_0 - x_\infty)e^{-t/\tau}$$
+    <dl>
+      <dt>Qué es</dt><dd>La misma ecuación resuelve $RL$ ($\tau = L/R_{\text{eq}}$), $RC$ ($\tau = R_{\text{eq}}C$) y barra en rieles ($\tau = mR/(B^2\ell^2)$).</dd>
+      <dt>Sale de</dt><dd>Definir la distancia al final $u = x - x_\infty$ ($\dot u = \dot x$) deja $\dot u = -u/\tau$; integrar da $\ln(u/u_0) = -t/\tau \implies u = u_0 e^{-t/\tau}$.</dd>
+      <dt>Se usa</dt><dd>Deja $\dot x$ con coeficiente $1$: lo que multiplica a $x$ es siempre $1/\tau$. Comprueba siempre en $t=0$ (da $x_0$) y $t\to\infty$ (da $x_\infty$).</dd>
+    </dl>
+  </div>
+
+  <div class="xp-mem">
+    <b>Tiempos rápidos de la exponencial (sin calculadora)</b>
+    <p><b>En $t = \tau$:</b> queda $e^{-1} \approx 0{,}37$ (cayó un $63\,\%$; en crecimiento alcanzó $1 - e^{-1} \approx 0{,}63$).</p>
+    <p><b>Tiempo a la mitad:</b> para $i$ o $q$, $e^{-t/\tau} = \frac{1}{2} \implies t_{1/2} = \tau\ln 2 \approx 0{,}69\,\tau$. Para la <b>energía</b> ($U \propto i^2 \propto e^{-2t/\tau}$), tarda la mitad: $t = \frac{\tau}{2}\ln 2$.</p>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Nivel 2 · 2.º orden sin $R$ ($LC$): sacar $A$ y $B$</div>
+    $$\ddot x + \omega_0^2 x = 0$$
+    $$x(t) = A\cos(\omega_0 t) + B\sin(\omega_0 t)$$
+    $$A = x(0),\qquad B = \frac{\dot x(0)}{\omega_0}$$
+    <dl>
+      <dt>Qué es</dt><dd>Solución general de $q(t)$ o $i(t)$ en un $LC$ ideal ($\omega_0 = 1/\sqrt{LC}$); las dos constantes salen evaluando en $t = 0$.</dd>
+      <dt>Sale de</dt><dd>Probar $e^{\lambda t}$ da $\lambda = \pm j\omega_0$, que por Euler da $\cos\omega_0 t$ y $\sin\omega_0 t$. En $t=0$, $\cos 0 = 1$ fija $A = x(0)$ y $\dot x(0) = B\omega_0$ fija $B$.</dd>
+      <dt>Se usa</dt><dd>Si parte en un máximo ($\dot x(0) = 0$) es puro coseno; si parte en cero ($x(0) = 0$) es puro seno.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-mem">
+    <b>Los 2 casos clásicos del $LC$ (cómo sacar la otra variable)</b>
+    <p><b>Con $C$ cargado ($q(0)=Q_0,\ i(0)=0$):</b> $A = Q_0, B = 0 \implies q(t) = Q_0\cos\omega_0 t$. Deriva una vez para la corriente: $i(t) = \dot q = -\omega_0 Q_0\sin\omega_0 t$.</p>
+    <p><b>Conmutado desde $RL$ estacionario ($i(0)=I_0,\ v_C(0)=0$):</b> usa $x = i(t)$: $A = I_0$ y $v_L(0) = -v_C(0) = 0 \implies \dot i(0) = 0 \implies B = 0$, luego $i(t) = I_0\cos\omega_0 t$. Integra para el voltaje: $v_C(t) = \frac{1}{C}\int_0^t i\,\dd t' = I_0\sqrt{\frac{L}{C}}\sin\omega_0 t$.</p>
+  </div>
+
+  <h3>Nivel 3 · 2.º orden con $R$ ($RLC$) en 4 pasos</h3>
+  <ol class="xp-flow">
+    <li>
+      <b>Normaliza para leer $\gamma$ y $\omega_0$</b>
+      <p>Divide toda la EDO por el coeficiente de $\ddot x$ (por ejemplo $L$ o $2L$) hasta dejar $\ddot x + 2\gamma\dot x + \omega_0^2 x = 0$. Lee directo $\gamma = (\text{coef. de }\dot x)/2$ y $\omega_0 = \sqrt{\text{coef. de }x}$.</p>
+    </li>
+    <li>
+      <b>Pasa al polinomio característico</b>
+      <p>Reemplaza $\ddot x \to \lambda^2$, $\dot x \to \lambda$ y $x \to 1$ (equivale a probar $x = e^{\lambda t}$): $\lambda^2 + 2\gamma\lambda + \omega_0^2 = 0$, cuyas raíces son $\lambda_{1,2} = -\gamma \pm \sqrt{\gamma^2 - \omega_0^2}$.</p>
+    </li>
+    <li>
+      <b>Mira el signo bajo la raíz para elegir la solución</b>
+      <p><b>Negativa ($\gamma \lt \omega_0$, subamortiguado):</b> $x(t) = e^{-\gamma t}\big(A\cos\omega_d t + B\sin\omega_d t\big)$ con $\omega_d = \sqrt{\omega_0^2 - \gamma^2}$.</p>
+      <p><b>Cero ($\gamma = \omega_0$, crítico):</b> $x(t) = (A + Bt)e^{-\gamma t}$. <b>Positiva ($\gamma \gt \omega_0$, sobreamortiguado):</b> $x(t) = A_1 e^{\lambda_1 t} + A_2 e^{\lambda_2 t}$.</p>
+    </li>
+    <li>
+      <b>Fija las constantes en $t = 0$ (usa regla del producto)</b>
+      <p>En subamortiguado: $A = x(0)$ y $\dot x(0) = -\gamma A + \omega_d B \implies B = \frac{\dot x(0) + \gamma A}{\omega_d}$. En crítico: $A = x(0)$ y $B = \dot x(0) + \gamma A$.</p>
+      <p>En sobreamortiguado resuelve $A_1 + A_2 = x(0)$ y $\lambda_1 A_1 + \lambda_2 A_2 = \dot x(0)$. Si hay una fuente alterna $V_0\cos(\omega t)$ a la derecha, no resuelvas la particular a mano: pasa directo a fasores.</p>
+    </li>
+  </ol>
+</section>
+
+<section class="sec" id="x00-p4-ca" data-title="P4 · Corriente alterna: Zeq, fasores y resonancia">
+  <h2>P4 · Corriente alterna: Zeq, fasores y resonancia</h2>
+  <ol class="xp-flow">
+    <li>
+      <b>Fasor de la fuente</b>
+      <p>Escribe la fuente como coseno: $v(t) = V_0\cos(\omega t) \to \hat V = V_0$. Si tiene fase $+\varphi_V$, queda $\hat V = V_0 e^{j\varphi_V}$; si viene como $V_0\sin(\omega t)$, usa $\hat V = -jV_0$.</p>
+    </li>
+    <li>
+      <b>Impedancias de cada elemento</b>
+      <p>Reemplaza derivadas por $j\omega$: $Z_R = R$, $Z_L = j\omega L$ y $Z_C = \frac{1}{j\omega C} = -\frac{j}{\omega C}$.</p>
+    </li>
+    <li>
+      <b>Combinar como resistencias hasta $Z_{\text{eq}}$</b>
+      <p>En serie se suman ($Z_1 + Z_2$); en paralelo se suman inversos ($\frac{1}{Z_{\text{eq}}} = \sum\frac{1}{Z_k}$; para dos ramas, $\frac{Z_1 Z_2}{Z_1 + Z_2}$). Reduce hasta $Z_{\text{eq}} = R_{\text{eq}} + jX$, con $R_{\text{eq}} = \operatorname{Re} Z_{\text{eq}}$.</p>
+    </li>
+    <li>
+      <b>Fasor corriente $\hat I = \hat V / Z_{\text{eq}}$</b>
+      <p>Divide el fasor fuente por la impedancia equivalente compleja. En forma polar, $\hat I = \frac{V_0}{|Z_{\text{eq}}|}e^{-j\varphi}$ si $\hat V = V_0$.</p>
+    </li>
+    <li>
+      <b>Volver al dominio del tiempo</b>
+      <p>Toma la parte real de $\hat I e^{j\omega t}$: para $v = V_0\cos(\omega t)$, $i(t) = \frac{V_0}{|Z_{\text{eq}}|}\cos(\omega t - \varphi)$, donde $\varphi = \arg Z_{\text{eq}}$ cumple $\tan\varphi = X/\operatorname{Re} Z_{\text{eq}}$.</p>
+    </li>
+    <li>
+      <b>Voltajes en cada elemento</b>
+      <p>En cualquier elemento usa $\hat V_k = Z_k \hat I_k$ (en serie, divisor $\hat V_k = \frac{Z_k}{Z_{\text{eq}}}\hat V$; en paralelo, $\hat I_1 = \frac{Z_2}{Z_1+Z_2}\hat I_{\text{tot}}$). Multiplicar por $j$ suma $+90^\circ$ ($L$ adelanta a $\hat I$; $C$ atrasa $-90^\circ$).</p>
+    </li>
+    <li>
+      <b>Potencia media</b>
+      <p>Calcula $\langle P\rangle = \frac{1}{2}V_0 I_0\cos\varphi = \frac{1}{2}I_0^2\operatorname{Re} Z_{\text{eq}}$ (solo las resistencias disipan potencia media; con valores rms no va el $\frac{1}{2}$).</p>
+    </li>
+  </ol>
+
+  <div class="xp-rule">
+    <b>¿$Z_{\text{eq}}$ o $|Z_{\text{eq}}|$? Módulo = cuánto; argumento = cuándo (desfase)</b>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Usa $Z_{\text{eq}}$ complejo</th><th>Usa $|Z_{\text{eq}}|$ (módulo)</th></tr></thead>
+      <tbody>
+        <tr><td>Combinar impedancias (serie / paralelo)</td><td>Solo amplitudes: $I_0 = V_0 / |Z_{\text{eq}}|$</td></tr>
+        <tr><td>Hallar el fasor corriente $\hat I$ con su fase</td><td>Corriente eficaz: $I_{\text{rms}} = V_{\text{rms}} / |Z_{\text{eq}}|$</td></tr>
+        <tr><td>Calcular el ángulo de fase $\varphi$</td><td>Factor de potencia: $\cos\varphi = \operatorname{Re} Z_{\text{eq}} / |Z_{\text{eq}}|$</td></tr>
+        <tr><td>Voltajes de rama $\hat V_k$ y divisores</td><td>Preguntas de «corriente máxima / amplitud»</td></tr>
+        <tr><td>Escribir la función completa $i(t)$</td><td>Módulo de cociente: $|z_1/z_2| = |z_1|/|z_2|$ (sin racionalizar)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Módulo, fase y reactancia RLC serie</div>
+    $$|Z_{\text{eq}}| = \sqrt{R_{\text{eq}}^2 + X^2}$$
+    $$\tan\varphi = \frac{X}{R_{\text{eq}}}$$
+    $$X_{\text{RLC}} = \omega L - \frac{1}{\omega C}$$
+    <dl>
+      <dt>Qué es</dt><dd>Conversión de $Z_{\text{eq}} = R_{\text{eq}} + jX$ ($R_{\text{eq}} = \operatorname{Re} Z_{\text{eq}}$) a forma polar $|Z_{\text{eq}}|e^{j\varphi}$.</dd>
+      <dt>Sale de</dt><dd>Teorema de Pitágoras en el plano complejo con parte real $R_{\text{eq}}$ e imaginaria $X$; en serie, $X_{\text{RLC}} = \operatorname{Im}(j\omega L - j/(\omega C))$.</dd>
+      <dt>Se usa</dt><dd>Hallar la amplitud $I_0 = V_0/|Z_{\text{eq}}|$ y el desfase $\varphi$ en la respuesta temporal.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">División compleja sin calculadora</div>
+    $$\frac{1}{a + jb} = \frac{a - jb}{a^2 + b^2}$$
+    <dl>
+      <dt>Qué es</dt><dd>Racionalización multiplicando numerador y denominador por el conjugado $a - jb$.</dd>
+      <dt>Sale de</dt><dd>Producto notable $(a+jb)(a-jb) = a^2 - j^2 b^2 = a^2 + b^2$ usando $j^2 = -1$.</dd>
+      <dt>Se usa</dt><dd>Pasar cualquier cociente o paralelo de impedancias a la forma estándar $R_{\text{eq}} + jX$; si solo piden amplitud, evita racionalizar con $|z_1/z_2| = |z_1|/|z_2|$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Resonancia (y $C$ que maximiza amplitud)</div>
+    $$\omega_0 = \frac{1}{\sqrt{LC}}$$
+    $$f_0 = \frac{\omega_0}{2\pi}$$
+    $$Z(\omega_0) = R,\quad I_{0,\text{máx}} = \frac{V_0}{R}$$
+    <dl>
+      <dt>Qué es</dt><dd>Frecuencia donde $|Z_{\text{eq}}|$ del $RLC$ serie simple es mínimo ($R$), $I_0$ es máxima y $\varphi = 0$.</dd>
+      <dt>Sale de</dt><dd>Imponer $\operatorname{Im} Z_{\text{eq}} = 0$ ($\omega_0 L = \frac{1}{\omega_0 C}$, cancelando $\hat V_L$ y $\hat V_C$). En redes mixtas, maximizar $I_0$ exige minimizar $|Z_{\text{eq}}|$.</dd>
+      <dt>Se usa</dt><dd>A $\omega$ fija, el $C$ óptimo sale de $\operatorname{Im} Z_{\text{eq}} = 0$ (en serie simple $C = 1/(\omega^2 L)$; con varios $L, C$ usa $L_{\text{eq}}, C_{\text{eq}}$). En $L\parallel C$, si el denominador de $Z_p$ se anula hay antirresonancia ($|Z_p|\to\infty$, $I_0\to 0$).</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Potencia media y valores eficaces (rms)</div>
+    $$\langle P\rangle = \frac{1}{2}V_0 I_0\cos\varphi$$
+    $$\langle P\rangle = V_{\text{rms}} I_{\text{rms}}\cos\varphi$$
+    $$\langle P\rangle = \frac{1}{2}I_0^2\operatorname{Re} Z_{\text{eq}}$$
+    $$V_{\text{rms}} = \frac{V_0}{\sqrt{2}}$$
+    <dl>
+      <dt>Qué es</dt><dd>Potencia media disipada en un ciclo ($\text{W}$); solo $R$ disipa porque $L$ y $C$ promedian cero. Igual para $I_{\text{rms}} = I_0/\sqrt{2}$.</dd>
+      <dt>Sale de</dt><dd>Promediar $p(t) = v(t)i(t)$ en un período ($\langle\cos^2\omega t\rangle = \frac{1}{2}$) y usar $\cos\varphi = \operatorname{Re} Z_{\text{eq}}/|Z_{\text{eq}}|$.</dd>
+      <dt>Se usa</dt><dd>Con amplitudes pico va el $\frac{1}{2}$; con rms no va. Nunca uses $|Z_{\text{eq}}|$ en vez de $\operatorname{Re} Z_{\text{eq}}$.</dd>
+    </dl>
+  </div>
+
+  <div class="xp-f">
+    <div class="xp-f-name">Desfase, filtros RC y límites de frecuencia</div>
+    $$\hat V_{\text{out}} = \frac{Z_{\text{out}}}{Z_{\text{eq}}}\hat V$$
+    $$\omega_c = \frac{1}{RC}$$
+    $$V_R = \frac{V_0}{\sqrt{1 + (\omega RC)^{-2}}}$$
+    $$V_C = \frac{V_0}{\sqrt{1 + (\omega RC)^2}}$$
+    <dl>
+      <dt>Qué es</dt><dd>Divisor en $RC$ serie: $V_R$ pasa altas ($\omega\gg\omega_c$); $V_C$ pasa bajas ($\omega\ll\omega_c$). En $\omega_c$, $V_{\text{out}} = V_0/\sqrt{2}$ y desfase $\pm 45^\circ$.</dd>
+      <dt>Sale de</dt><dd>Divisor $\frac{Z_{\text{out}}}{R - j/(\omega C)}V_0$ e igualar $X_C = R$ para $\omega_c$. $\tan\varphi = X/\operatorname{Re} Z_{\text{eq}}$: $\varphi \gt 0$ atrasa $i$; $\varphi \lt 0$ adelanta.</dd>
+      <dt>Se usa</dt><dd>Comprobar límites: en $\omega\to 0$, $L$ es cable y $C$ abierto; en $\omega\to\infty$, $L$ es abierto y $C$ cable.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="x00-p4-t" data-title="P4 · Trampas y checklist">
+  <h2>P4 · Trampas y checklist</h2>
+  <div class="xp-trap"><b>Trampa · Confundir frecuencia $f$ con frecuencia angular $\omega$</b>En las fórmulas de impedancia y resonancia siempre entra $\omega = 2\pi f$ ($\text{rad/s}$), no $f$ ($\text{Hz}$).</div>
+  <div class="xp-trap"><b>Trampa · Olvidar $j^2 = -1$ al racionalizar</b>Al dividir por $a+jb$, $(+jb)(-jb) = +b^2$, no $-b^2$. Y recuerda que $\frac{1}{j\omega C} = -\frac{j}{\omega C}$.</div>
+  <div class="xp-trap"><b>Trampa · Sumar módulos en vez de complejos</b>Nunca hagas $|Z_{\text{eq}}| = |Z_1| + |Z_2|$, ni metas $|Z|$ dentro de $\cos(\omega t - \varphi)$: la fase $\varphi$ solo depende de $\arg Z_{\text{eq}}$.</div>
+  <div class="xp-trap"><b>Trampa · Signo en $i = \pm\,\dd q/\dd t$</b>Si defines $i$ entrando a la placa $+q$, es $i = +\dd q/\dd t$ (carga); si sale de $+q$, es $i = -\dd q/\dd t$ (descarga).</div>
+  <div class="xp-trap"><b>Trampa · Tomar la resistencia equivocada en $\tau$</b>$\tau$ usa la $R_{\text{eq}}$ que ve $L$ o $C$ en la malla activa después de conmutar (con fuentes de voltaje en corto), no cualquier $R$ del dibujo.</div>
+  <div class="xp-trap"><b>Trampa · Olvidar el $2$ en $2\gamma = R/L$ o no derivar $\varepsilon(t)$</b>En $\ddot q + \frac{R}{L}\dot q + \frac{1}{LC}q = \frac{\varepsilon(t)}{L}$, el coeficiente de $\dot q$ es $2\gamma$, no $\gamma$ (normaliza primero). Para la EDO de $i(t)$, el lado derecho es $\dot\varepsilon(t)/L$.</div>
+  <div class="xp-trap"><b>Trampa · Tratar el inductor como cable en $t = 0^+$</b>En $t = 0^+$, el inductor conserva su corriente previa $i_L(0^-)$ (si era $0$, es abierto). Solo en $t\to\infty$ es un cable.</div>
+  <div class="xp-trap"><b>Trampa · Usar $\omega_0 = 1/\sqrt{LC}$ sin revisar la topología</b>Con dos inductores ($2L$), dos capacitores ($C, 2C$) o ramas paralelas, $\omega_0$ cambia. Escribe primero $Z_{\text{eq}}(\omega)$ e impón $\operatorname{Im} Z_{\text{eq}} = 0$ (o minimiza $|Z_{\text{eq}}|$).</div>
+  <div class="xp-trap"><b>Trampa · Factor $\frac{1}{2}$ entre pico y rms en potencia</b>$\langle P\rangle = \frac{1}{2}V_0 I_0\cos\varphi$ usa amplitudes pico; con rms no lleva $\frac{1}{2}$. Usa $\operatorname{Re} Z_{\text{eq}}$, nunca $|Z_{\text{eq}}|$, en $\frac{1}{2}I_0^2\operatorname{Re} Z_{\text{eq}}$.</div>
+
+  <h3>Checklist de respuesta completa en P4</h3>
+  <ul class="xp-check">
+    <li>Estados $t \lt 0$, $t = 0^+$ y $t \to \infty$ hallados usando continuidad de $i_L$ y $v_C$.</li>
+    <li>Constante de tiempo $\tau = L/R_{\text{eq}}$ o $R_{\text{eq}}C$ calculada en el circuito post-conmutación.</li>
+    <li>EDO normalizada (coeficiente $1$ en $\ddot q$) antes de leer $2\gamma$ y $\omega_0^2$.</li>
+    <li>Régimen del $RLC$ justificado comparando $\gamma$ con $\omega_0$ (o $R$ con $2\sqrt{L/C}$).</li>
+    <li>Impedancia equivalente $Z_{\text{eq}}$ reducida a $R_{\text{eq}} + jX$ antes de sacar $|Z_{\text{eq}}|$ y $\varphi$.</li>
+    <li>Corriente temporal $i(t) = \frac{V_0}{|Z_{\text{eq}}|}\cos(\omega t - \varphi)$ con el signo correcto de $\varphi$.</li>
+    <li>Unidades y límites extremos ($t=0^+$, $t\to\infty$, $\omega\to 0$, $\omega\to\infty$) verificados.</li>
+  </ul>
+</section>
+
+<section class="sec" id="x00-datos" data-title="Qué hacer con cada dato">
+  <h2>Qué hacer con cada dato</h2>
+  <p>Cada dato del enunciado está ahí por algo. Si te dan esto, lo primero que haces es:</p>
+  <h3>P3 · Inducción</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Te dan</th><th>Haces</th></tr></thead>
+    <tbody>
+      <tr><td>Corriente $I$ en un alambre</td><td>$B=\mu_0 I/(2\pi r)$ y flujo integrando en franjas $a\,\dd r$</td></tr>
+      <tr><td>Densidad $\vec J(r)$ en un cilindro</td><td>Integra $I_{\text{enc}} = \int J(r)\,2\pi r\,\dd r$, luego Ampère $B = \mu_0 I_{\text{enc}}/(2\pi r)$</td></tr>
+      <tr><td>$I(t)$ o $B(t)$ (por ejemplo $B_0\cos\omega t$)</td><td>El tiempo entra por el campo: deriva $B(t)$ o $I(t)$ dentro de $\Phi$</td></tr>
+      <tr><td>Velocidad $v$ de la espira o barra</td><td>Posición $x=x_0+vt$ (o $r_0+vt$) dentro de $\Phi$, y regla de la cadena</td></tr>
+      <tr><td>$\omega$ de giro</td><td>Ángulo $\omega t$: $\Phi=BA\cos\omega t$; si es disco/barra en $\vec B$ axial, $|\varepsilon| = \frac{1}{2}B\omega R^2$</td></tr>
+      <tr><td>Ángulo $\theta$ con el plano de la espira</td><td>Convierte a la normal: $\varphi = 90^\circ - \theta$ ($\Phi_B = BA\sin\theta$)</td></tr>
+      <tr><td>Resistencia $R$ (o $\lambda$ por largo: $R=\lambda\cdot$perímetro)</td><td>$I=|\varepsilon|/R$; si el largo cambia, $R(t)$ también</td></tr>
+      <tr><td>Masa $m$ o gravedad</td><td>Newton con la fuerza magnética: $v_{\text{term}}$ o $v(t)$</td></tr>
+      <tr><td>$N$ vueltas</td><td>Multiplica la fem (y el flujo enlazado) por $N$</td></tr>
+    </tbody>
+  </table></div>
+  <h3>P4 · Circuitos</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Te dan</th><th>Haces</th></tr></thead>
+    <tbody>
+      <tr><td>$f$ en Hz</td><td>$\omega=2\pi f$ antes de cualquier impedancia</td></tr>
+      <tr><td>Una EDO con números</td><td>Normaliza (coeficiente 1 en $\ddot q$) y lee $2\gamma$ y $\omega_0^2$; de ahí $R$, $L$ o $C$</td></tr>
+      <tr><td>$I(t)=A+Be^{-t/\tau}$ ya resuelta (ej. $8-4e^{-300t}$)</td><td>Lee por inspección: $I_\infty=A=8$, $I(0)=A+B=4$, $\tau=1/300$ s $=L/R_{\text{eq}}$</td></tr>
+      <tr><td>Interruptor que se cierra o abre</td><td>Tres fotos: $t \lt 0$, $t=0^+$ (continuidad) y $t\to\infty$</td></tr>
+      <tr><td>$f_0$ o «frecuencia de resonancia»</td><td>$\omega_0^2=1/(LC)$: despeja el dato que falta ($C=1/(\omega_0^2L)$; con varios $L, C$, impón $\operatorname{Im} Z_{\text{eq}} = 0$)</td></tr>
+      <tr><td>$V_{\text{rms}}$ (o «220 V de la red»)</td><td>$V_0=\sqrt2\,V_{\text{rms}}$, o usa la potencia sin el $\frac12$</td></tr>
+      <tr><td>Condición inicial en un $LC$</td><td>Si $q(0)=Q_0, i(0)=0$: $q=Q_0\cos\omega_0 t$, $I_{\text{máx}}=\omega_0 Q_0$. Si $i(0)=I_0, q(0)=0$: $i=I_0\cos\omega_0 t$, $V_{C,\text{máx}}=I_0\sqrt{L/C}$</td></tr>
+      <tr><td>Piden «amplitud» o «corriente máxima»</td><td>$|Z_{\text{eq}}|$. Piden «desfase» o $i(t)$: $Z_{\text{eq}}$ complejo</td></tr>
+      <tr><td>Piden filtro $RC$ o salida $V_{\text{out}}$</td><td>Divisor $\hat V_{\text{out}} = \frac{Z_{\text{out}}}{Z_{\text{eq}}}\hat V$; corte en $\omega_c = 1/(RC)$ ($V_{\text{out}} = V_0/\sqrt{2}$)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="xp-mem"><b>Sin calculadora</b>Los números del examen están elegidos para salir limpios: $\omega_0$ entero, $X=0$ en resonancia, $|Z|$ con tríos pitagóricos ($3$-$4$-$5$, $6$-$8$-$10$, $5$-$12$-$13$) y ángulos de $0^\circ$, $45^\circ$ ($X=R$) o $\pm 90^\circ$. Si te sale una raíz fea, revisa un signo.</div>
+</section>
+
+<section class="sec" id="x00-memoria" data-title="Si se te olvida: cómo reconstruirla">
+  <h2>Si se te olvida: cómo reconstruirla</h2>
+
+  <div class="xp-mem">
+    <b>$B$ del alambre infinito desde Ampère</b>
+    <p>Toma una circunferencia de radio $r$ centrada en el alambre: $\oint \vec B\cdot\dd\vec\ell = B(2\pi r) = \mu_0 I \implies B = \frac{\mu_0 I}{2\pi r}$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>Impedancias $Z_L$ y $Z_C$ desde derivadas</b>
+    <p>Con $i = \hat I e^{j\omega t}$, derivar respecto a $t$ multiplica por $j\omega$: $v_L = L\,\dd i/\dd t \implies \hat V_L = j\omega L\,\hat I \implies Z_L = j\omega L$.</p>
+    <p>Para el capacitor, $i = C\,\dd v_C/\dd t \implies \hat I = j\omega C\,\hat V_C \implies Z_C = \frac{\hat V_C}{\hat I} = \frac{1}{j\omega C} = -\frac{j}{\omega C}$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>Constantes de tiempo $\tau$ por unidades</b>
+    <p>De $V = L\,\dd I/\dd t$, $[L] = \text{V}\cdot\text{s}/\text{A} = \Omega\cdot\text{s}$, así que $\tau = L/R$ da segundos. De $q = CV$ e $I = V/R$, $[RC] = (\text{V}/\text{A})(\text{C}/\text{V}) = \text{s}$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>Frecuencia natural / resonancia $\omega_0$</b>
+    <p>Iguala reactancias ($X_L = X_C \implies \omega_0 L = \frac{1}{\omega_0 C}$) o mira la EDO $L\ddot q + q/C = 0$: siempre sale $\omega_0 = \frac{1}{\sqrt{LC}}$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>Receta exponencial desde la EDO</b>
+    <p>La solución de $\tau\dot x + x = x_\infty$ tiene forma $x(t) = A + B e^{-t/\tau}$. En $t\to\infty$ queda $A = x_\infty$; en $t=0$ queda $x_0 = x_\infty + B \implies B = x_0 - x_\infty$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>$\gamma$, $R_{\text{crít}}$ y $\omega_d$ desde la ecuación característica</b>
+    <p>Prueba $e^{\lambda t}$ en $\ddot q + \frac{R}{L}\dot q + \frac{1}{LC}q = 0$: $\lambda = -\frac{R}{2L} \pm \sqrt{\left(\frac{R}{2L}\right)^2 - \frac{1}{LC}}$. De ahí salen directo $\gamma = \frac{R}{2L}$, $R_{\text{crít}} = 2\sqrt{L/C}$ (raíz nula) y $\omega_d = \sqrt{\omega_0^2 - \gamma^2}$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>Velocidad terminal $v_{\text{term}}$</b>
+    <p>Alcanza $v_{\text{term}}$ cuando $\dot v = 0$, es decir cuando la fuerza magnética iguala al peso o fuerza aplicada: $\frac{B^2\ell^2}{R}v_{\text{term}} = mg \implies v_{\text{term}} = \frac{mgR}{B^2\ell^2}$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>Corriente máxima $I_{\text{máx}}$ del circuito LC</b>
+    <p>Toda la energía eléctrica inicial pasa a energía magnética en $L$: $\frac{Q^2}{2C} = \frac{1}{2}LI_{\text{máx}}^2 \implies I_{\text{máx}} = \frac{Q}{\sqrt{LC}} = \omega_0 Q$.</p>
+  </div>
+
+  <div class="xp-mem">
+    <b>Factor de potencia $\cos\varphi = \operatorname{Re} Z_{\text{eq}}/|Z_{\text{eq}}|$</b>
+    <p>Dibuja el triángulo rectángulo de impedancias: base horizontal $\operatorname{Re} Z_{\text{eq}}$, altura vertical $X$ e hipotenusa $|Z_{\text{eq}}|$. El coseno del ángulo $\varphi$ es adyacente sobre hipotenusa.</p>
+  </div>
+</section>
+
+<section class="sec" id="x00-hoja" data-title="Hoja final: todo en una pantalla">
+  <h2>Hoja final: todo en una pantalla</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Fórmula</th><th>Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td>$B = \dfrac{\mu_0 I}{2\pi r}$</td><td>Alambre recto infinito (Ampère)</td></tr>
+      <tr><td>$\Phi_B = \int \vec B\cdot\dd\vec A$<br>$= BA\cos\varphi$ (si $\vec B$ unif.)</td><td>Flujo magnético ($\varphi$ desde $\hat n$)</td></tr>
+      <tr><td>$\Phi_B = \dfrac{\mu_0 I a}{2\pi}\ln\dfrac{r_2}{r_1}$</td><td>Espira rectangular coplanar a un alambre</td></tr>
+      <tr><td>$\varepsilon = -N\,\dfrac{\dd\Phi_B}{\dd t}$</td><td>Ley de Faraday (cualquier cambio de $\Phi_B$)</td></tr>
+      <tr><td>$|\varepsilon| = B\ell v$<br>$\varepsilon = NBA\omega\sin\omega t$</td><td>Barra móvil perpendicular / espira rotando</td></tr>
+      <tr><td>$F_B = \dfrac{B^2\ell^2 v}{R}$<br>$v_{\text{term}} = \dfrac{mgR}{B^2\ell^2}$</td><td>Barra en rieles con $R$ y velocidad terminal</td></tr>
+      <tr><td>$E_{\text{int}} = \dfrac{r}{2}|\dot B|$<br>$E_{\text{ext}} = \dfrac{b^2}{2r}|\dot B|$</td><td>Campo $\vec E$ inducido en solenoide (radio $b$)</td></tr>
+      <tr><td>$M = \dfrac{N_2\Phi_{21}}{I_1}$<br>$L = \dfrac{N\Phi_B}{I}$</td><td>Inductancia mutua y autoinductancia</td></tr>
+      <tr><td>$U_B = \dfrac{1}{2}LI^2$<br>$u_B = \dfrac{B^2}{2\mu_0}$</td><td>Energía magnética y su densidad volumétrica</td></tr>
+      <tr><td>$x(t) = x_\infty + (x_0 - x_\infty)e^{-t/\tau}$</td><td>Todo transitorio $RL$ ($\tau=L/R_{\text{eq}}$) o $RC$ ($\tau=R_{\text{eq}}C$)</td></tr>
+      <tr><td>$\ddot q + 2\gamma\dot q + \omega_0^2 q = \dfrac{\varepsilon(t)}{L}$</td><td>$RLC$ serie ($\gamma=\frac{R}{2L}$, $\omega_0^2=\frac{1}{LC}$; para $i$: $\dot\varepsilon/L$)</td></tr>
+      <tr><td>$\omega_d = \sqrt{\omega_0^2 - \gamma^2}$</td><td>Frecuencia amortiguada si $\gamma \lt \omega_0$</td></tr>
+      <tr><td>$Z_R = R$, $\ Z_L = j\omega L$<br>$Z_C = -\dfrac{j}{\omega C}$</td><td>Impedancias en régimen sinusoidal CA</td></tr>
+      <tr><td>$\hat I = \dfrac{\hat V}{Z_{\text{eq}}}$<br>$i(t) = \dfrac{V_0}{|Z_{\text{eq}}|}\cos(\omega t - \varphi)$</td><td>Fasor corriente y respuesta temporal</td></tr>
+      <tr><td>$\omega_0 = \dfrac{1}{\sqrt{LC}}$ ($\operatorname{Im} Z_{\text{eq}} = 0$)</td><td>Resonancia $RLC$ serie (corriente máxima)</td></tr>
+      <tr><td>$\langle P\rangle = \dfrac{1}{2}V_0 I_0\cos\varphi$<br>$= \dfrac{1}{2}I_0^2\operatorname{Re} Z_{\text{eq}}$</td><td>Potencia media CA (rms sin $\frac{1}{2}$)</td></tr>
+      <tr><td>$\hat V_{\text{out}} = \dfrac{Z_{\text{out}}}{Z_{\text{eq}}}\hat V$<br>$\omega_c = \dfrac{1}{RC}$</td><td>Filtro $RC$ serie (corte: $V_0/\sqrt{2}$, $\pm 45^\circ$)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="xp-rule">
+    <b>Los 3 recordatorios finales antes de entrar</b>
+    <p><b>1.</b> En inducción, declara primero $\hat n$ y confirma siempre el sentido de $I$ con Lenz (se opone al <em>cambio</em>, no al flujo).</p>
+    <p><b>2.</b> En transitorios, $i_L$ y $v_C$ no saltan en $t = 0^+$; en $t \to \infty$, $L$ es cable y $C$ es abierto.</p>
+    <p><b>3.</b> En CA, reduce $Z_{\text{eq}}$ como complejo; saca $|Z_{\text{eq}}|$ y $\varphi$ solo al final, y recuerda el $\frac{1}{2}$ en $\langle P\rangle$.</p>
+  </div>
+</section>
+</section>
+
+</template>
 <template id="tpl-r01" data-unit="r01">
 <!-- R01 Mapa del examen, formulario y notación. -->
 <section class="unit" id="r01" data-num="R" data-title="Mapa del examen, formulario y notación">
@@ -11384,7 +12132,7 @@ window.MathJax = {
 </section>
 
 </template>
-<script type="application/json" id="guide-data">{"units":[{"id":"r01","num":"R","title":"Mapa del examen, formulario y notación","sections":["r01-mapa","r01-simulacros","r01-arquetipos","r01-estrategia","r01-memoria","r01-formulario","r01-notacion"],"study":[]},{"id":"u01","num":"U1","title":"Carga, Coulomb y campo eléctrico","sections":["u01-mapa","u01-s1","u01-s2","u01-s3","u01-s4","u01-s5","u01-s6","u01-ejemplos","u01-examen","u01-errores","u01-practica","u01-quiz","u01-formulas"],"study":["u01-s1","u01-s2","u01-s3","u01-s4","u01-s5","u01-s6","u01-ejemplos","u01-examen","u01-errores","u01-practica","u01-quiz","u01-formulas"]},{"id":"u02","num":"U2","title":"Ley de Gauss y conductores","sections":["u02-mapa","u02-s1","u02-s2","u02-s3","u02-s4","u02-s5","u02-s6","u02-s7","u02-ejemplos","u02-examen","u02-errores","u02-practica","u02-quiz","u02-formulas"],"study":["u02-s1","u02-s2","u02-s3","u02-s4","u02-s5","u02-s6","u02-s7","u02-ejemplos","u02-examen","u02-errores","u02-practica","u02-quiz","u02-formulas"]},{"id":"u03","num":"U3","title":"Potencial eléctrico","sections":["u03-mapa","u03-s1","u03-s2","u03-s3","u03-s4","u03-s5","u03-s6","u03-s7","u03-ejemplos","u03-examen","u03-errores","u03-practica","u03-quiz","u03-formulas"],"study":["u03-s1","u03-s2","u03-s3","u03-s4","u03-s5","u03-s6","u03-s7","u03-ejemplos","u03-examen","u03-errores","u03-practica","u03-quiz","u03-formulas"]},{"id":"u04","num":"U4","title":"Capacitancia y dieléctricos","sections":["u04-mapa","u04-s1","u04-s2","u04-s3","u04-s4","u04-s5","u04-s6","u04-ejemplos","u04-examen","u04-errores","u04-practica","u04-quiz","u04-formulas"],"study":["u04-s1","u04-s2","u04-s3","u04-s4","u04-s5","u04-s6","u04-ejemplos","u04-examen","u04-errores","u04-practica","u04-quiz","u04-formulas"]},{"id":"u05","num":"U5","title":"Corriente, resistencia y fem","sections":["u05-mapa","u05-s1","u05-s2","u05-s3","u05-s4","u05-s5","u05-ejemplos","u05-examen","u05-errores","u05-practica","u05-quiz","u05-formulas"],"study":["u05-s1","u05-s2","u05-s3","u05-s4","u05-s5","u05-ejemplos","u05-examen","u05-errores","u05-practica","u05-quiz","u05-formulas"]},{"id":"u06","num":"U6","title":"Circuitos DC, Kirchhoff y RC","sections":["u06-mapa","u06-s1","u06-s2","u06-s3","u06-s4","u06-s5","u06-ejemplos","u06-examen","u06-errores","u06-practica","u06-quiz","u06-formulas"],"study":["u06-s1","u06-s2","u06-s3","u06-s4","u06-s5","u06-ejemplos","u06-examen","u06-errores","u06-practica","u06-quiz","u06-formulas"]},{"id":"u07","num":"U7","title":"Fuerza magnética","sections":["u07-mapa","u07-s1","u07-s2","u07-s3","u07-s4","u07-s5","u07-s6","u07-s7","u07-ejemplos","u07-examen","u07-errores","u07-practica","u07-quiz","u07-formulas"],"study":["u07-s1","u07-s2","u07-s3","u07-s4","u07-s5","u07-s6","u07-s7","u07-ejemplos","u07-examen","u07-errores","u07-practica","u07-quiz","u07-formulas"]},{"id":"u08","num":"U8","title":"Fuentes de campo magnético","sections":["u08-mapa","u08-s1","u08-s2","u08-s3","u08-s4","u08-s5","u08-s6","u08-ejemplos","u08-examen","u08-errores","u08-practica","u08-quiz","u08-formulas"],"study":["u08-s1","u08-s2","u08-s3","u08-s4","u08-s5","u08-s6","u08-ejemplos","u08-examen","u08-errores","u08-practica","u08-quiz","u08-formulas"]},{"id":"u09","num":"U9","title":"Inducción electromagnética","sections":["u09-mapa","u09-s1","u09-s2","u09-s3","u09-s4","u09-s5","u09-s6","u09-ejemplos","u09-examen","u09-errores","u09-practica","u09-quiz","u09-formulas"],"study":["u09-s1","u09-s2","u09-s3","u09-s4","u09-s5","u09-s6","u09-ejemplos","u09-examen","u09-errores","u09-practica","u09-quiz","u09-formulas"]},{"id":"u10","num":"U10","title":"Inductancia y circuitos RL, LC, RLC","sections":["u10-mapa","u10-s1","u10-s2","u10-s3","u10-s4","u10-s5","u10-s6","u10-ejemplos","u10-examen","u10-errores","u10-practica","u10-quiz","u10-formulas"],"study":["u10-s1","u10-s2","u10-s3","u10-s4","u10-s5","u10-s6","u10-ejemplos","u10-examen","u10-errores","u10-practica","u10-quiz","u10-formulas"]},{"id":"u11","num":"U11","title":"Corriente alterna y ondas EM","sections":["u11-mapa","u11-s1","u11-s2","u11-s3","u11-s4","u11-s5","u11-ejemplos","u11-examen","u11-errores","u11-practica","u11-quiz","u11-formulas"],"study":["u11-s1","u11-s2","u11-s3","u11-s4","u11-s5","u11-ejemplos","u11-examen","u11-errores","u11-practica","u11-quiz","u11-formulas"]},{"id":"s01","num":"S1","title":"Simulacro de examen 1","sections":["s01-instrucciones","s01-enunciados","s01-pauta"],"study":[]},{"id":"s02","num":"S2","title":"Simulacro de examen 2","sections":["s02-instrucciones","s02-enunciados","s02-pauta"],"study":[]},{"id":"s03","num":"S3","title":"Simulacro de examen 3","sections":["s03-instrucciones","s03-enunciados","s03-pauta"],"study":[]},{"id":"s04","num":"S4","title":"Simulacro de examen 4","sections":["s04-instrucciones","s04-enunciados","s04-pauta"],"study":[]},{"id":"s05","num":"S5","title":"Simulacro de examen 5","sections":["s05-instrucciones","s05-enunciados","s05-pauta"],"study":[]},{"id":"s06","num":"S6","title":"Simulacro de examen 6","sections":["s06-instrucciones","s06-enunciados","s06-pauta"],"study":[]},{"id":"s07","num":"S7","title":"Simulacro de examen 7","sections":["s07-instrucciones","s07-enunciados","s07-pauta"],"study":[]},{"id":"s08","num":"S8","title":"Simulacro de examen 8","sections":["s08-instrucciones","s08-enunciados","s08-pauta"],"study":[]},{"id":"s09","num":"S9","title":"Simulacro de examen 9","sections":["s09-instrucciones","s09-enunciados","s09-pauta"],"study":[]},{"id":"s10","num":"S10","title":"Simulacro de examen 10","sections":["s10-instrucciones","s10-enunciados","s10-pauta"],"study":[]},{"id":"s11","num":"S11","title":"Simulacro de examen 11","sections":["s11-instrucciones","s11-enunciados","s11-pauta"],"study":[]},{"id":"s12","num":"S12","title":"Simulacro de examen 12","sections":["s12-instrucciones","s12-enunciados","s12-pauta"],"study":[]}],"ids":{"r01":"r01","r01-mapa":"r01","r01-nota":"r01","r01-carlos":"r01","r01-simulacros":"r01","r01-arquetipos":"r01","r01-estrategia":"r01","r01-memoria":"r01","r01-formulario":"r01","r01-notacion":"r01","u01":"u01","u01-mapa":"u01","u01-s1":"u01","u01-s2":"u01","u01-s3":"u01","u01-s4":"u01","u01-s5":"u01","u01-s6":"u01","u01-ejemplos":"u01","u01-e1":"u01","u01-e2":"u01","u01-e3":"u01","u01-e4":"u01","u01-examen":"u01","u01-x1":"u01","u01-x2":"u01","u01-errores":"u01","u01-practica":"u01","u01-p1":"u01","u01-p2":"u01","u01-p3":"u01","u01-p4":"u01","u01-p5":"u01","u01-quiz":"u01","u01-quiz-1":"u01","u01-formulas":"u01","u02":"u02","u02-mapa":"u02","u02-s1":"u02","u02-s2":"u02","u02-s3":"u02","u02-s4":"u02","u02-s5":"u02","u02-s6":"u02","u02-s7":"u02","u02-ejemplos":"u02","u02-e1":"u02","u02-e2":"u02","u02-e3":"u02","u02-e4":"u02","u02-examen":"u02","u02-x1":"u02","u02-x2":"u02","u02-x3":"u02","u02-errores":"u02","u02-practica":"u02","u02-p1":"u02","u02-p2":"u02","u02-p3":"u02","u02-p4":"u02","u02-p5":"u02","u02-quiz":"u02","u02-quiz-1":"u02","u02-formulas":"u02","u03":"u03","u03-mapa":"u03","u03-s1":"u03","u03-s2":"u03","u03-s3":"u03","u03-s4":"u03","u03-s5":"u03","u03-s6":"u03","u03-s7":"u03","u03-ejemplos":"u03","u03-e1":"u03","u03-e2":"u03","u03-e3":"u03","u03-examen":"u03","u03-x1":"u03","u03-x2":"u03","u03-errores":"u03","u03-practica":"u03","u03-p1":"u03","u03-p2":"u03","u03-p3":"u03","u03-p4":"u03","u03-p5":"u03","u03-quiz":"u03","u03-quiz-1":"u03","u03-formulas":"u03","u04":"u04","u04-mapa":"u04","u04-s1":"u04","u04-s2":"u04","u04-s3":"u04","u04-s4":"u04","u04-s5":"u04","u04-s6":"u04","u04-ejemplos":"u04","u04-e1":"u04","u04-e2":"u04","u04-e3":"u04","u04-examen":"u04","u04-x1":"u04","u04-x2":"u04","u04-errores":"u04","u04-practica":"u04","u04-p1":"u04","u04-p2":"u04","u04-p3":"u04","u04-p4":"u04","u04-p5":"u04","u04-quiz":"u04","u04-quiz-1":"u04","u04-formulas":"u04","u05":"u05","u05-mapa":"u05","u05-s1":"u05","u05-s2":"u05","u05-s3":"u05","u05-s4":"u05","u05-s5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-examen":"u05","u05-x1":"u05","u05-x2":"u05","u05-errores":"u05","u05-practica":"u05","u05-p1":"u05","u05-p2":"u05","u05-p3":"u05","u05-p4":"u05","u05-quiz":"u05","u05-quiz-1":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-s1":"u06","u06-s2":"u06","u06-s3":"u06","u06-s4":"u06","u06-s5":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-examen":"u06","u06-x1":"u06","u06-x2":"u06","u06-x3":"u06","u06-x4":"u06","u06-errores":"u06","u06-practica":"u06","u06-p1":"u06","u06-p2":"u06","u06-p3":"u06","u06-p4":"u06","u06-quiz":"u06","u06-quiz-1":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-s1":"u07","u07-s2":"u07","u07-s3":"u07","u07-s4":"u07","u07-s5":"u07","u07-s6":"u07","u07-s7":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-examen":"u07","u07-x1":"u07","u07-x2":"u07","u07-x3":"u07","u07-x4":"u07","u07-errores":"u07","u07-practica":"u07","u07-p1":"u07","u07-p2":"u07","u07-p3":"u07","u07-p4":"u07","u07-p5":"u07","u07-quiz":"u07","u07-quiz-1":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-s1":"u08","u08-s2":"u08","u08-s3":"u08","u08-s4":"u08","u08-s5":"u08","u08-s6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-examen":"u08","u08-x1":"u08","u08-x2":"u08","u08-x3":"u08","u08-x4":"u08","u08-errores":"u08","u08-practica":"u08","u08-p1":"u08","u08-p2":"u08","u08-p3":"u08","u08-p4":"u08","u08-p5":"u08","u08-quiz":"u08","u08-quiz-1":"u08","u08-formulas":"u08","u09":"u09","u09-mapa":"u09","u09-s1":"u09","u09-s2":"u09","u09-s3":"u09","u09-s4":"u09","u09-s5":"u09","u09-s6":"u09","u09-ejemplos":"u09","u09-e1":"u09","u09-e2":"u09","u09-e3":"u09","u09-e4":"u09","u09-examen":"u09","u09-x1":"u09","u09-x2":"u09","u09-x3":"u09","u09-x4":"u09","u09-errores":"u09","u09-practica":"u09","u09-p1":"u09","u09-p2":"u09","u09-p3":"u09","u09-p4":"u09","u09-p5":"u09","u09-p6":"u09","u09-p7":"u09","u09-quiz":"u09","u09-quiz-1":"u09","u09-formulas":"u09","u10":"u10","u10-mapa":"u10","u10-s1":"u10","u10-s2":"u10","u10-s3":"u10","u10-s4":"u10","u10-s5":"u10","u10-s6":"u10","u10-ejemplos":"u10","u10-e1":"u10","u10-e2":"u10","u10-e3":"u10","u10-e4":"u10","u10-examen":"u10","u10-x1":"u10","u10-x2":"u10","u10-x3":"u10","u10-errores":"u10","u10-practica":"u10","u10-p1":"u10","u10-p2":"u10","u10-p3":"u10","u10-p4":"u10","u10-p5":"u10","u10-quiz":"u10","u10-quiz-1":"u10","u10-formulas":"u10","u11":"u11","u11-mapa":"u11","u11-s1":"u11","u11-s2":"u11","u11-s3":"u11","u11-s4":"u11","u11-s5":"u11","u11-ejemplos":"u11","u11-e1":"u11","u11-e2":"u11","u11-e3":"u11","u11-e4":"u11","u11-examen":"u11","u11-x1":"u11","u11-x2":"u11","u11-x3":"u11","u11-errores":"u11","u11-practica":"u11","u11-p1":"u11","u11-p2":"u11","u11-p3":"u11","u11-p4":"u11","u11-p5":"u11","u11-quiz":"u11","u11-quiz-1":"u11","u11-formulas":"u11","s01":"s01","s01-sim":"s01","s01-instrucciones":"s01","s01-enunciados":"s01","s01-e-p1a":"s01","s01-e-p1b":"s01","s01-e-p2":"s01","s01-e-p3":"s01","s01-pauta":"s01","s01-p1a":"s01","s01-p1b":"s01","s01-p2":"s01","s01-p3":"s01","s02":"s02","s02-sim":"s02","s02-instrucciones":"s02","s02-enunciados":"s02","s02-e1a":"s02","s02-e1b":"s02","s02-e2":"s02","s02-e3":"s02","s02-pauta":"s02","s02-p1a":"s02","s02-p1b":"s02","s02-p2":"s02","s02-p3":"s02","s03":"s03","s03-sim":"s03","s03-instrucciones":"s03","s03-enunciados":"s03","s03-e-p1":"s03","s03-e-p2":"s03","s03-e-p3":"s03","s03-e-p4":"s03","s03-pauta":"s03","s03-p1":"s03","s03-p2":"s03","s03-p3":"s03","s03-p4":"s03","s04":"s04","s04-sim":"s04","s04-instrucciones":"s04","s04-enunciados":"s04","s04-e-p1":"s04","s04-e-p2":"s04","s04-e-p3":"s04","s04-e-p4":"s04","s04-pauta":"s04","s04-p1":"s04","s04-p2":"s04","s04-p3":"s04","s04-p4":"s04","s05":"s05","s05-sim":"s05","s05-instrucciones":"s05","s05-enunciados":"s05","s05-e-p1":"s05","s05-e-p2":"s05","s05-e-p3":"s05","s05-e-p4":"s05","s05-pauta":"s05","s05-p1":"s05","s05-p2":"s05","s05-p3":"s05","s05-p4":"s05","s06":"s06","s06-sim":"s06","s06-instrucciones":"s06","s06-enunciados":"s06","s06-e-p1":"s06","s06-e-p2":"s06","s06-e-p3":"s06","s06-e-p4":"s06","s06-pauta":"s06","s06-p1":"s06","s06-p2":"s06","s06-p3":"s06","s06-p4":"s06","s07":"s07","s07-sim":"s07","s07-instrucciones":"s07","s07-enunciados":"s07","s07-e-p1":"s07","s07-e-p2":"s07","s07-e-p3":"s07","s07-e-p4":"s07","s07-pauta":"s07","s07-p1":"s07","s07-p2":"s07","s07-p3":"s07","s07-p4":"s07","s08":"s08","s08-sim":"s08","s08-instrucciones":"s08","s08-enunciados":"s08","s08-e-p1":"s08","s08-e-p2":"s08","s08-e-p3":"s08","s08-e-p4":"s08","s08-pauta":"s08","s08-p1":"s08","s08-p2":"s08","s08-p3":"s08","s08-p4":"s08","s09":"s09","s09-sim":"s09","s09-instrucciones":"s09","s09-enunciados":"s09","s09-e-p1":"s09","s09-e-p2":"s09","s09-e-p3":"s09","s09-e-p4":"s09","s09-pauta":"s09","s09-p1":"s09","s09-p2":"s09","s09-p3":"s09","s09-p4":"s09","s10":"s10","s10-sim":"s10","s10-instrucciones":"s10","s10-enunciados":"s10","s10-e-p1":"s10","s10-e-p2":"s10","s10-e-p3":"s10","s10-e-p4":"s10","s10-pauta":"s10","s10-p1":"s10","s10-p2":"s10","s10-p3":"s10","s10-p4":"s10","s11":"s11","s11-sim":"s11","s11-instrucciones":"s11","s11-enunciados":"s11","s11-e-p1":"s11","s11-e-p2":"s11","s11-e-p3":"s11","s11-e-p4":"s11","s11-pauta":"s11","s11-p1":"s11","s11-p2":"s11","s11-p3":"s11","s11-p4":"s11","s12":"s12","s12-sim":"s12","s12-instrucciones":"s12","s12-enunciados":"s12","s12-e-p1":"s12","s12-e-p2":"s12","s12-e-p3":"s12","s12-e-p4":"s12","s12-pauta":"s12","s12-p1":"s12","s12-p2":"s12","s12-p3":"s12","s12-p4":"s12"}}</script>
+<script type="application/json" id="guide-data">{"units":[{"id":"x00","num":"★","title":"Guía exprés P3 y P4: fórmulas y flujo","sections":["x00-uso","x00-p3","x00-p3-f","x00-p3-t","x00-p4-trans","x00-edo","x00-p4-ca","x00-p4-t","x00-datos","x00-memoria","x00-hoja"],"study":[]},{"id":"r01","num":"R","title":"Mapa del examen, formulario y notación","sections":["r01-mapa","r01-simulacros","r01-arquetipos","r01-estrategia","r01-memoria","r01-formulario","r01-notacion"],"study":[]},{"id":"u01","num":"U1","title":"Carga, Coulomb y campo eléctrico","sections":["u01-mapa","u01-s1","u01-s2","u01-s3","u01-s4","u01-s5","u01-s6","u01-ejemplos","u01-examen","u01-errores","u01-practica","u01-quiz","u01-formulas"],"study":["u01-s1","u01-s2","u01-s3","u01-s4","u01-s5","u01-s6","u01-ejemplos","u01-examen","u01-errores","u01-practica","u01-quiz","u01-formulas"]},{"id":"u02","num":"U2","title":"Ley de Gauss y conductores","sections":["u02-mapa","u02-s1","u02-s2","u02-s3","u02-s4","u02-s5","u02-s6","u02-s7","u02-ejemplos","u02-examen","u02-errores","u02-practica","u02-quiz","u02-formulas"],"study":["u02-s1","u02-s2","u02-s3","u02-s4","u02-s5","u02-s6","u02-s7","u02-ejemplos","u02-examen","u02-errores","u02-practica","u02-quiz","u02-formulas"]},{"id":"u03","num":"U3","title":"Potencial eléctrico","sections":["u03-mapa","u03-s1","u03-s2","u03-s3","u03-s4","u03-s5","u03-s6","u03-s7","u03-ejemplos","u03-examen","u03-errores","u03-practica","u03-quiz","u03-formulas"],"study":["u03-s1","u03-s2","u03-s3","u03-s4","u03-s5","u03-s6","u03-s7","u03-ejemplos","u03-examen","u03-errores","u03-practica","u03-quiz","u03-formulas"]},{"id":"u04","num":"U4","title":"Capacitancia y dieléctricos","sections":["u04-mapa","u04-s1","u04-s2","u04-s3","u04-s4","u04-s5","u04-s6","u04-ejemplos","u04-examen","u04-errores","u04-practica","u04-quiz","u04-formulas"],"study":["u04-s1","u04-s2","u04-s3","u04-s4","u04-s5","u04-s6","u04-ejemplos","u04-examen","u04-errores","u04-practica","u04-quiz","u04-formulas"]},{"id":"u05","num":"U5","title":"Corriente, resistencia y fem","sections":["u05-mapa","u05-s1","u05-s2","u05-s3","u05-s4","u05-s5","u05-ejemplos","u05-examen","u05-errores","u05-practica","u05-quiz","u05-formulas"],"study":["u05-s1","u05-s2","u05-s3","u05-s4","u05-s5","u05-ejemplos","u05-examen","u05-errores","u05-practica","u05-quiz","u05-formulas"]},{"id":"u06","num":"U6","title":"Circuitos DC, Kirchhoff y RC","sections":["u06-mapa","u06-s1","u06-s2","u06-s3","u06-s4","u06-s5","u06-ejemplos","u06-examen","u06-errores","u06-practica","u06-quiz","u06-formulas"],"study":["u06-s1","u06-s2","u06-s3","u06-s4","u06-s5","u06-ejemplos","u06-examen","u06-errores","u06-practica","u06-quiz","u06-formulas"]},{"id":"u07","num":"U7","title":"Fuerza magnética","sections":["u07-mapa","u07-s1","u07-s2","u07-s3","u07-s4","u07-s5","u07-s6","u07-s7","u07-ejemplos","u07-examen","u07-errores","u07-practica","u07-quiz","u07-formulas"],"study":["u07-s1","u07-s2","u07-s3","u07-s4","u07-s5","u07-s6","u07-s7","u07-ejemplos","u07-examen","u07-errores","u07-practica","u07-quiz","u07-formulas"]},{"id":"u08","num":"U8","title":"Fuentes de campo magnético","sections":["u08-mapa","u08-s1","u08-s2","u08-s3","u08-s4","u08-s5","u08-s6","u08-ejemplos","u08-examen","u08-errores","u08-practica","u08-quiz","u08-formulas"],"study":["u08-s1","u08-s2","u08-s3","u08-s4","u08-s5","u08-s6","u08-ejemplos","u08-examen","u08-errores","u08-practica","u08-quiz","u08-formulas"]},{"id":"u09","num":"U9","title":"Inducción electromagnética","sections":["u09-mapa","u09-s1","u09-s2","u09-s3","u09-s4","u09-s5","u09-s6","u09-ejemplos","u09-examen","u09-errores","u09-practica","u09-quiz","u09-formulas"],"study":["u09-s1","u09-s2","u09-s3","u09-s4","u09-s5","u09-s6","u09-ejemplos","u09-examen","u09-errores","u09-practica","u09-quiz","u09-formulas"]},{"id":"u10","num":"U10","title":"Inductancia y circuitos RL, LC, RLC","sections":["u10-mapa","u10-s1","u10-s2","u10-s3","u10-s4","u10-s5","u10-s6","u10-ejemplos","u10-examen","u10-errores","u10-practica","u10-quiz","u10-formulas"],"study":["u10-s1","u10-s2","u10-s3","u10-s4","u10-s5","u10-s6","u10-ejemplos","u10-examen","u10-errores","u10-practica","u10-quiz","u10-formulas"]},{"id":"u11","num":"U11","title":"Corriente alterna y ondas EM","sections":["u11-mapa","u11-s1","u11-s2","u11-s3","u11-s4","u11-s5","u11-ejemplos","u11-examen","u11-errores","u11-practica","u11-quiz","u11-formulas"],"study":["u11-s1","u11-s2","u11-s3","u11-s4","u11-s5","u11-ejemplos","u11-examen","u11-errores","u11-practica","u11-quiz","u11-formulas"]},{"id":"s01","num":"S1","title":"Simulacro de examen 1","sections":["s01-instrucciones","s01-enunciados","s01-pauta"],"study":[]},{"id":"s02","num":"S2","title":"Simulacro de examen 2","sections":["s02-instrucciones","s02-enunciados","s02-pauta"],"study":[]},{"id":"s03","num":"S3","title":"Simulacro de examen 3","sections":["s03-instrucciones","s03-enunciados","s03-pauta"],"study":[]},{"id":"s04","num":"S4","title":"Simulacro de examen 4","sections":["s04-instrucciones","s04-enunciados","s04-pauta"],"study":[]},{"id":"s05","num":"S5","title":"Simulacro de examen 5","sections":["s05-instrucciones","s05-enunciados","s05-pauta"],"study":[]},{"id":"s06","num":"S6","title":"Simulacro de examen 6","sections":["s06-instrucciones","s06-enunciados","s06-pauta"],"study":[]},{"id":"s07","num":"S7","title":"Simulacro de examen 7","sections":["s07-instrucciones","s07-enunciados","s07-pauta"],"study":[]},{"id":"s08","num":"S8","title":"Simulacro de examen 8","sections":["s08-instrucciones","s08-enunciados","s08-pauta"],"study":[]},{"id":"s09","num":"S9","title":"Simulacro de examen 9","sections":["s09-instrucciones","s09-enunciados","s09-pauta"],"study":[]},{"id":"s10","num":"S10","title":"Simulacro de examen 10","sections":["s10-instrucciones","s10-enunciados","s10-pauta"],"study":[]},{"id":"s11","num":"S11","title":"Simulacro de examen 11","sections":["s11-instrucciones","s11-enunciados","s11-pauta"],"study":[]},{"id":"s12","num":"S12","title":"Simulacro de examen 12","sections":["s12-instrucciones","s12-enunciados","s12-pauta"],"study":[]}],"ids":{"x00":"x00","x00-uso":"x00","x00-p3":"x00","x00-p3-f":"x00","x00-p3-t":"x00","x00-p4-trans":"x00","x00-edo":"x00","x00-p4-ca":"x00","x00-p4-t":"x00","x00-datos":"x00","x00-memoria":"x00","x00-hoja":"x00","r01":"r01","r01-mapa":"r01","r01-nota":"r01","r01-carlos":"r01","r01-simulacros":"r01","r01-arquetipos":"r01","r01-estrategia":"r01","r01-memoria":"r01","r01-formulario":"r01","r01-notacion":"r01","u01":"u01","u01-mapa":"u01","u01-s1":"u01","u01-s2":"u01","u01-s3":"u01","u01-s4":"u01","u01-s5":"u01","u01-s6":"u01","u01-ejemplos":"u01","u01-e1":"u01","u01-e2":"u01","u01-e3":"u01","u01-e4":"u01","u01-examen":"u01","u01-x1":"u01","u01-x2":"u01","u01-errores":"u01","u01-practica":"u01","u01-p1":"u01","u01-p2":"u01","u01-p3":"u01","u01-p4":"u01","u01-p5":"u01","u01-quiz":"u01","u01-quiz-1":"u01","u01-formulas":"u01","u02":"u02","u02-mapa":"u02","u02-s1":"u02","u02-s2":"u02","u02-s3":"u02","u02-s4":"u02","u02-s5":"u02","u02-s6":"u02","u02-s7":"u02","u02-ejemplos":"u02","u02-e1":"u02","u02-e2":"u02","u02-e3":"u02","u02-e4":"u02","u02-examen":"u02","u02-x1":"u02","u02-x2":"u02","u02-x3":"u02","u02-errores":"u02","u02-practica":"u02","u02-p1":"u02","u02-p2":"u02","u02-p3":"u02","u02-p4":"u02","u02-p5":"u02","u02-quiz":"u02","u02-quiz-1":"u02","u02-formulas":"u02","u03":"u03","u03-mapa":"u03","u03-s1":"u03","u03-s2":"u03","u03-s3":"u03","u03-s4":"u03","u03-s5":"u03","u03-s6":"u03","u03-s7":"u03","u03-ejemplos":"u03","u03-e1":"u03","u03-e2":"u03","u03-e3":"u03","u03-examen":"u03","u03-x1":"u03","u03-x2":"u03","u03-errores":"u03","u03-practica":"u03","u03-p1":"u03","u03-p2":"u03","u03-p3":"u03","u03-p4":"u03","u03-p5":"u03","u03-quiz":"u03","u03-quiz-1":"u03","u03-formulas":"u03","u04":"u04","u04-mapa":"u04","u04-s1":"u04","u04-s2":"u04","u04-s3":"u04","u04-s4":"u04","u04-s5":"u04","u04-s6":"u04","u04-ejemplos":"u04","u04-e1":"u04","u04-e2":"u04","u04-e3":"u04","u04-examen":"u04","u04-x1":"u04","u04-x2":"u04","u04-errores":"u04","u04-practica":"u04","u04-p1":"u04","u04-p2":"u04","u04-p3":"u04","u04-p4":"u04","u04-p5":"u04","u04-quiz":"u04","u04-quiz-1":"u04","u04-formulas":"u04","u05":"u05","u05-mapa":"u05","u05-s1":"u05","u05-s2":"u05","u05-s3":"u05","u05-s4":"u05","u05-s5":"u05","u05-ejemplos":"u05","u05-e1":"u05","u05-e2":"u05","u05-e3":"u05","u05-examen":"u05","u05-x1":"u05","u05-x2":"u05","u05-errores":"u05","u05-practica":"u05","u05-p1":"u05","u05-p2":"u05","u05-p3":"u05","u05-p4":"u05","u05-quiz":"u05","u05-quiz-1":"u05","u05-formulas":"u05","u06":"u06","u06-mapa":"u06","u06-s1":"u06","u06-s2":"u06","u06-s3":"u06","u06-s4":"u06","u06-s5":"u06","u06-ejemplos":"u06","u06-e1":"u06","u06-e2":"u06","u06-e3":"u06","u06-examen":"u06","u06-x1":"u06","u06-x2":"u06","u06-x3":"u06","u06-x4":"u06","u06-errores":"u06","u06-practica":"u06","u06-p1":"u06","u06-p2":"u06","u06-p3":"u06","u06-p4":"u06","u06-quiz":"u06","u06-quiz-1":"u06","u06-formulas":"u06","u07":"u07","u07-mapa":"u07","u07-s1":"u07","u07-s2":"u07","u07-s3":"u07","u07-s4":"u07","u07-s5":"u07","u07-s6":"u07","u07-s7":"u07","u07-ejemplos":"u07","u07-e1":"u07","u07-e2":"u07","u07-e3":"u07","u07-e4":"u07","u07-examen":"u07","u07-x1":"u07","u07-x2":"u07","u07-x3":"u07","u07-x4":"u07","u07-errores":"u07","u07-practica":"u07","u07-p1":"u07","u07-p2":"u07","u07-p3":"u07","u07-p4":"u07","u07-p5":"u07","u07-quiz":"u07","u07-quiz-1":"u07","u07-formulas":"u07","u08":"u08","u08-mapa":"u08","u08-s1":"u08","u08-s2":"u08","u08-s3":"u08","u08-s4":"u08","u08-s5":"u08","u08-s6":"u08","u08-ejemplos":"u08","u08-e1":"u08","u08-e2":"u08","u08-e3":"u08","u08-e4":"u08","u08-examen":"u08","u08-x1":"u08","u08-x2":"u08","u08-x3":"u08","u08-x4":"u08","u08-errores":"u08","u08-practica":"u08","u08-p1":"u08","u08-p2":"u08","u08-p3":"u08","u08-p4":"u08","u08-p5":"u08","u08-quiz":"u08","u08-quiz-1":"u08","u08-formulas":"u08","u09":"u09","u09-mapa":"u09","u09-s1":"u09","u09-s2":"u09","u09-s3":"u09","u09-s4":"u09","u09-s5":"u09","u09-s6":"u09","u09-ejemplos":"u09","u09-e1":"u09","u09-e2":"u09","u09-e3":"u09","u09-e4":"u09","u09-examen":"u09","u09-x1":"u09","u09-x2":"u09","u09-x3":"u09","u09-x4":"u09","u09-errores":"u09","u09-practica":"u09","u09-p1":"u09","u09-p2":"u09","u09-p3":"u09","u09-p4":"u09","u09-p5":"u09","u09-p6":"u09","u09-p7":"u09","u09-quiz":"u09","u09-quiz-1":"u09","u09-formulas":"u09","u10":"u10","u10-mapa":"u10","u10-s1":"u10","u10-s2":"u10","u10-s3":"u10","u10-s4":"u10","u10-s5":"u10","u10-s6":"u10","u10-ejemplos":"u10","u10-e1":"u10","u10-e2":"u10","u10-e3":"u10","u10-e4":"u10","u10-examen":"u10","u10-x1":"u10","u10-x2":"u10","u10-x3":"u10","u10-errores":"u10","u10-practica":"u10","u10-p1":"u10","u10-p2":"u10","u10-p3":"u10","u10-p4":"u10","u10-p5":"u10","u10-quiz":"u10","u10-quiz-1":"u10","u10-formulas":"u10","u11":"u11","u11-mapa":"u11","u11-s1":"u11","u11-s2":"u11","u11-s3":"u11","u11-s4":"u11","u11-s5":"u11","u11-ejemplos":"u11","u11-e1":"u11","u11-e2":"u11","u11-e3":"u11","u11-e4":"u11","u11-examen":"u11","u11-x1":"u11","u11-x2":"u11","u11-x3":"u11","u11-errores":"u11","u11-practica":"u11","u11-p1":"u11","u11-p2":"u11","u11-p3":"u11","u11-p4":"u11","u11-p5":"u11","u11-quiz":"u11","u11-quiz-1":"u11","u11-formulas":"u11","s01":"s01","s01-sim":"s01","s01-instrucciones":"s01","s01-enunciados":"s01","s01-e-p1a":"s01","s01-e-p1b":"s01","s01-e-p2":"s01","s01-e-p3":"s01","s01-pauta":"s01","s01-p1a":"s01","s01-p1b":"s01","s01-p2":"s01","s01-p3":"s01","s02":"s02","s02-sim":"s02","s02-instrucciones":"s02","s02-enunciados":"s02","s02-e1a":"s02","s02-e1b":"s02","s02-e2":"s02","s02-e3":"s02","s02-pauta":"s02","s02-p1a":"s02","s02-p1b":"s02","s02-p2":"s02","s02-p3":"s02","s03":"s03","s03-sim":"s03","s03-instrucciones":"s03","s03-enunciados":"s03","s03-e-p1":"s03","s03-e-p2":"s03","s03-e-p3":"s03","s03-e-p4":"s03","s03-pauta":"s03","s03-p1":"s03","s03-p2":"s03","s03-p3":"s03","s03-p4":"s03","s04":"s04","s04-sim":"s04","s04-instrucciones":"s04","s04-enunciados":"s04","s04-e-p1":"s04","s04-e-p2":"s04","s04-e-p3":"s04","s04-e-p4":"s04","s04-pauta":"s04","s04-p1":"s04","s04-p2":"s04","s04-p3":"s04","s04-p4":"s04","s05":"s05","s05-sim":"s05","s05-instrucciones":"s05","s05-enunciados":"s05","s05-e-p1":"s05","s05-e-p2":"s05","s05-e-p3":"s05","s05-e-p4":"s05","s05-pauta":"s05","s05-p1":"s05","s05-p2":"s05","s05-p3":"s05","s05-p4":"s05","s06":"s06","s06-sim":"s06","s06-instrucciones":"s06","s06-enunciados":"s06","s06-e-p1":"s06","s06-e-p2":"s06","s06-e-p3":"s06","s06-e-p4":"s06","s06-pauta":"s06","s06-p1":"s06","s06-p2":"s06","s06-p3":"s06","s06-p4":"s06","s07":"s07","s07-sim":"s07","s07-instrucciones":"s07","s07-enunciados":"s07","s07-e-p1":"s07","s07-e-p2":"s07","s07-e-p3":"s07","s07-e-p4":"s07","s07-pauta":"s07","s07-p1":"s07","s07-p2":"s07","s07-p3":"s07","s07-p4":"s07","s08":"s08","s08-sim":"s08","s08-instrucciones":"s08","s08-enunciados":"s08","s08-e-p1":"s08","s08-e-p2":"s08","s08-e-p3":"s08","s08-e-p4":"s08","s08-pauta":"s08","s08-p1":"s08","s08-p2":"s08","s08-p3":"s08","s08-p4":"s08","s09":"s09","s09-sim":"s09","s09-instrucciones":"s09","s09-enunciados":"s09","s09-e-p1":"s09","s09-e-p2":"s09","s09-e-p3":"s09","s09-e-p4":"s09","s09-pauta":"s09","s09-p1":"s09","s09-p2":"s09","s09-p3":"s09","s09-p4":"s09","s10":"s10","s10-sim":"s10","s10-instrucciones":"s10","s10-enunciados":"s10","s10-e-p1":"s10","s10-e-p2":"s10","s10-e-p3":"s10","s10-e-p4":"s10","s10-pauta":"s10","s10-p1":"s10","s10-p2":"s10","s10-p3":"s10","s10-p4":"s10","s11":"s11","s11-sim":"s11","s11-instrucciones":"s11","s11-enunciados":"s11","s11-e-p1":"s11","s11-e-p2":"s11","s11-e-p3":"s11","s11-e-p4":"s11","s11-pauta":"s11","s11-p1":"s11","s11-p2":"s11","s11-p3":"s11","s11-p4":"s11","s12":"s12","s12-sim":"s12","s12-instrucciones":"s12","s12-enunciados":"s12","s12-e-p1":"s12","s12-e-p2":"s12","s12-e-p3":"s12","s12-e-p4":"s12","s12-pauta":"s12","s12-p1":"s12","s12-p2":"s12","s12-p3":"s12","s12-p4":"s12"}}</script>
 </main>
 </div>
 <script>
@@ -12826,6 +13574,70 @@ window.MathJax = {
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
   else build();
+})();
+
+/* Immersive reading mode for the express guide: hides navigation chrome, centers the column,
+   tries fullscreen and shows a reading-progress bar. Toggle with any [data-immersive] button; Esc exits. */
+(function () {
+  "use strict";
+  var KEY = "fis1533-immersive";
+  var root = document.documentElement;
+  var exitBtn, bar;
+
+  function ensureChrome() {
+    if (exitBtn) return;
+    exitBtn = document.createElement("button");
+    exitBtn.type = "button";
+    exitBtn.className = "xp-exit";
+    exitBtn.textContent = "Salir del modo inmersivo";
+    exitBtn.addEventListener("click", function () { set(false); });
+    bar = document.createElement("div");
+    bar.className = "xp-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    document.body.appendChild(exitBtn);
+  }
+
+  function progress() {
+    if (!bar || !root.classList.contains("xp-immersive")) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+  }
+
+  function set(on) {
+    ensureChrome();
+    root.classList.toggle("xp-immersive", on);
+    try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) { /* storage blocked */ }
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    try {
+      if (on && !fs && root.requestFullscreen) root.requestFullscreen().catch(function () {});
+      else if (!on && fs && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    } catch (e) { /* fullscreen unsupported (iOS Safari): the layout change alone is enough */ }
+    document.querySelectorAll("[data-immersive]").forEach(function (b) { b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    progress();
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-immersive]");
+    if (b) { e.preventDefault(); set(!root.classList.contains("xp-immersive")); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && root.classList.contains("xp-immersive")) set(false);
+  });
+  document.addEventListener("fullscreenchange", function () {
+    // Leaving fullscreen with the system gesture keeps the calm layout; only the button or Esc exits it.
+    progress();
+  });
+  window.addEventListener("scroll", progress, { passive: true });
+  window.addEventListener("resize", progress);
+
+  function boot() {
+    var saved = false;
+    try { saved = localStorage.getItem(KEY) === "1"; } catch (e) { /* storage blocked */ }
+    if (saved) { ensureChrome(); root.classList.add("xp-immersive"); progress(); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
 })();
 
 </script>

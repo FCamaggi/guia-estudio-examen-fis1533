@@ -1,5 +1,12 @@
 [
   {
+    "id": "x00",
+    "num": "★",
+    "title": "Guía exprés P3 y P4: fórmulas y flujo",
+    "file": "x00-guia-expres.html",
+    "block": "★ Día del examen"
+  },
+  {
     "id": "r01",
     "num": "R",
     "title": "Mapa del examen, formulario y notación",
